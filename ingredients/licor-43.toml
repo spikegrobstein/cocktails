@@ -1,0 +1,5 @@
+id = "licor-43"
+name = "Licor 43"
+aliases = ["Licor43", "43", "Cuarenta y Tres"]
+parents = ["liqueur"]
+description = "A sweet Spanish liqueur with vanilla and citrus character."

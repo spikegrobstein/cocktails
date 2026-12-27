@@ -1,0 +1,12 @@
+id = "white-lady"
+name = "White Lady"
+description = "A citrusy gin-and-orange-liqueur sour, made without egg white."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "cointreau", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a chilled cocktail glass.",
+]

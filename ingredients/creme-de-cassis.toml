@@ -1,0 +1,5 @@
+id = "creme-de-cassis"
+name = "Crème de cassis"
+aliases = ["creme de cassis", "cassis", "blackcurrant liqueur"]
+parents = ["liqueur"]
+description = "A sweet blackcurrant liqueur."

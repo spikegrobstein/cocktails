@@ -1,0 +1,9 @@
+id = "dry-martini"
+name = "Dry Martini"
+description = "A crisp gin-and-dry-vermouth sipper."
+ingredients = [
+  { ingredient = "gin", amount = "2.5", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a chilled cocktail glass."]

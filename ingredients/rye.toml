@@ -1,0 +1,8 @@
+id = "rye"
+name = "Rye whiskey"
+aliases = ["rye whiskey", "rye whisky"]
+parents = ["whiskey"]
+description = "Rye-forward whiskey, typically bringing a spicy character to cocktails."
+substitutions = [
+  { ingredient = "bourbon", notes = "Often suitable in Manhattans, Old Fashioneds, and Boulevardiers; generally gives a rounder, sweeter impression." },
+]

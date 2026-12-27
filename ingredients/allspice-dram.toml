@@ -1,0 +1,5 @@
+id = "allspice-dram"
+name = "Allspice dram"
+aliases = ["pimento dram", "allspice liqueur"]
+parents = ["liqueur"]
+description = "A sweet, intensely allspice-flavored liqueur."

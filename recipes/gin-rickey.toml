@@ -1,0 +1,12 @@
+id = "gin-rickey"
+name = "Gin Rickey"
+description = "Dry, fizzy, and tart; no added syrup."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "4", unit = "fl_oz" },
+]
+instructions = [
+  "Add gin and lime juice to a tall glass filled with ice.",
+  "Top with club soda and stir gently.",
+]

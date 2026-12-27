@@ -1,0 +1,6 @@
+id = "champagne"
+name = "Champagne"
+description = "Sparkling wine from Champagne; a dry brut style suits these recipes."
+substitutions = [
+  { ingredient = "prosecco", notes = "A dry prosecco makes a sparkling-wine variation of a French 75, with different flavor and texture." },
+]

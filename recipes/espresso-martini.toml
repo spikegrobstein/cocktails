@@ -1,0 +1,14 @@
+id = "espresso-martini"
+name = "Espresso Martini"
+description = "Coffee-forward with a foamy top."
+notes = ["Strong brewed coffee works, but generally produces less foam. Omit syrup if your coffee liqueur is very sweet."]
+ingredients = [
+  { ingredient = "vodka", amount = "2", unit = "fl_oz" },
+  { ingredient = "coffee-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "espresso", amount = "1", unit = "fl_oz", preparation = "freshly brewed, cooled briefly" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything hard with plenty of ice.",
+  "Fine-strain into a chilled cocktail glass.",
+]

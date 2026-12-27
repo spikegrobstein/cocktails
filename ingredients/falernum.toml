@@ -1,0 +1,5 @@
+id = "falernum"
+name = "Falernum"
+parents = ["liqueur"]
+description = "A spiced Caribbean liqueur with lime, ginger, and clove character."
+notes = ["These recipes assume a liqueur-style falernum. Nonalcoholic falernum syrups can differ substantially in sweetness."]

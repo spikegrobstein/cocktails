@@ -1,0 +1,14 @@
+id = "mexican-firing-squad"
+name = "Mexican Firing Squad"
+description = "A tequila sour with pomegranate sweetness and aromatic bitters."
+notes = ["Grenadine sweetness varies; start with 1/2 oz if yours is very sweet."]
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "grenadine", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a rocks glass over fresh ice.",
+]

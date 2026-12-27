@@ -1,0 +1,10 @@
+id = "lemon-drop"
+name = "Lemon Drop"
+description = "A bright vodka sour with orange liqueur."
+ingredients = [
+  { ingredient = "vodka", amount = "2", unit = "fl_oz" },
+  { ingredient = "cointreau", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

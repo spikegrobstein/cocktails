@@ -1,0 +1,14 @@
+id = "el-diablo"
+name = "El Diablo"
+description = "Tequila, blackcurrant, lime, and spicy ginger."
+ingredients = [
+  { ingredient = "tequila", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "creme-de-cassis", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "ginger-beer", amount = "3", unit = "fl_oz" },
+]
+instructions = [
+  "Shake tequila, cassis, and lime juice with ice.",
+  "Strain into a tall glass filled with fresh ice.",
+  "Top with ginger beer and stir gently.",
+]

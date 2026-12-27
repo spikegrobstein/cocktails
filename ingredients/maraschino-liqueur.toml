@@ -1,0 +1,6 @@
+id = "maraschino-liqueur"
+name = "Maraschino liqueur"
+aliases = ["maraschino"]
+parents = ["liqueur"]
+description = "A clear cherry liqueur with distinctive cherry-pit character."
+notes = ["Not maraschino cherry syrup or a generic sweet cherry liqueur."]

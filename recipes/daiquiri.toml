@@ -1,0 +1,12 @@
+id = "daiquiri"
+name = "Daiquiri"
+description = "The classic shaken rum sour, not a frozen drink. Jamaican rum makes it funkier."
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a chilled cocktail glass.",
+]

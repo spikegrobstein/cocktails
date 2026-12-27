@@ -1,0 +1,11 @@
+id = "siesta"
+name = "Siesta"
+description = "A tequila sour with grapefruit and a little Campari bitterness."
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "campari", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "grapefruit-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

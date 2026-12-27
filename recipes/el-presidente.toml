@@ -1,0 +1,11 @@
+id = "el-presidente"
+name = "El Presidente"
+description = "A stirred rum-and-vermouth drink with orange and pomegranate accents."
+notes = ["This dry-vermouth specification differs from versions made with blanc vermouth."]
+ingredients = [
+  { ingredient = "white-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "dry-curacao", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "grenadine", amount = "0.125", unit = "fl_oz" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a chilled cocktail glass."]

@@ -1,0 +1,11 @@
+id = "lions-tail"
+name = "Lion's Tail"
+description = "Bourbon and lime with warming allspice."
+ingredients = [
+  { ingredient = "bourbon", amount = "2", unit = "fl_oz" },
+  { ingredient = "allspice-dram", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

@@ -1,0 +1,5 @@
+id = "dark-rum"
+name = "Dark rum"
+parents = ["rum"]
+description = "A broad commercial style of dark-colored rum."
+notes = ["Color alone does not establish age or flavor; choose a standard-strength style appropriate to the recipe."]

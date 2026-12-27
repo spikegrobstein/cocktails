@@ -1,0 +1,10 @@
+id = "ginger-syrup"
+name = "Ginger syrup"
+description = "A sweet, spicy syrup made with fresh ginger."
+instructions = [
+  "Combine 100 grams sliced fresh ginger, 100 grams white sugar, and 100 milliliters water in a small pan.",
+  "Bring to a gentle simmer, cover, and cook for 10 minutes.",
+  "Remove from the heat, leave covered for 20 minutes, then strain and cool.",
+  "Refrigerate in a clean, covered container.",
+]
+notes = ["Ginger heat varies; adjust the drink to taste."]

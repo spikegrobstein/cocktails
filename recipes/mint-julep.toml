@@ -1,0 +1,13 @@
+id = "mint-julep"
+name = "Mint Julep"
+description = "Cold, minty, and bourbon-forward."
+ingredients = [
+  { ingredient = "bourbon", amount = "2", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "mint", amount = "8", unit = "leaf" },
+]
+instructions = [
+  "Gently press mint and syrup in a rocks glass or julep cup.",
+  "Add bourbon and fill with crushed ice.",
+  "Stir until the glass is cold, then mound more crushed ice on top.",
+]

@@ -1,0 +1,12 @@
+id = "tequila-and-tonic"
+name = "Tequila and Tonic"
+description = "A crisp alternative to a gin and tonic."
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "tonic-water", amount = "4", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.25", unit = "fl_oz" },
+]
+instructions = [
+  "Add tequila and lime juice to a tall glass filled with ice.",
+  "Top with tonic and stir gently.",
+]

@@ -1,0 +1,4 @@
+id = "drambuie"
+name = "Drambuie"
+parents = ["liqueur"]
+description = "A Scotch-based honey and herbal liqueur."

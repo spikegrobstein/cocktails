@@ -1,0 +1,15 @@
+id = "jamaican-mojito"
+name = "Jamaican Rum Mojito"
+description = "A funkier variation on the usual white-rum Mojito."
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "mint", amount = "8", unit = "leaf" },
+  { ingredient = "club-soda", amount = "2", unit = "fl_oz" },
+]
+instructions = [
+  "Gently press mint with syrup in a tall glass.",
+  "Add rum and lime juice, then fill with ice.",
+  "Top with club soda and stir gently.",
+]

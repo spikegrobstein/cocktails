@@ -1,0 +1,6 @@
+id = "apricot-liqueur"
+name = "Apricot liqueur"
+aliases = ["apricot brandy liqueur"]
+parents = ["liqueur"]
+description = "Sweet apricot-flavored liqueur."
+notes = ["Not unsweetened apricot eau-de-vie; check the product rather than relying on the word brandy."]

@@ -1,0 +1,5 @@
+id = "grand-marnier"
+name = "Grand Marnier Cordon Rouge"
+aliases = ["Grand Marnier"]
+parents = ["orange-liqueur"]
+description = "A Cognac-based orange liqueur, distinct from triple sec."

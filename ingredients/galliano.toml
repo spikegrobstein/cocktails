@@ -1,0 +1,6 @@
+id = "galliano"
+name = "Galliano L'Autentico"
+aliases = ["Galliano", "Galliano LAutentico"]
+parents = ["liqueur"]
+description = "The yellow vanilla-and-anise herbal liqueur."
+notes = ["Specifies L'Autentico, not other products sold under the Galliano brand."]

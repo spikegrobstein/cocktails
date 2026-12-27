@@ -1,0 +1,5 @@
+id = "creme-de-mure"
+name = "Crème de mûre"
+aliases = ["creme de mure", "blackberry liqueur"]
+parents = ["liqueur"]
+description = "A sweet blackberry liqueur used in the Bramble."

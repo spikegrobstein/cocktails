@@ -1,0 +1,10 @@
+id = "new-york-sour"
+name = "New York Sour"
+description = "A whiskey sour with a dry red-wine float, made without egg."
+ingredients = [
+  { ingredient = "bourbon", alternatives = ["rye"], amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "dry-red-wine", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake whiskey, lemon juice, and syrup with ice.", "Strain into a rocks glass over fresh ice.", "Slowly pour wine over the back of a spoon to float it on top."]

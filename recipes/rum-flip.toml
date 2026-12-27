@@ -1,0 +1,9 @@
+id = "rum-flip"
+name = "Rum Flip"
+description = "A creamy-textured rum drink made with a whole egg, without dairy."
+ingredients = [
+  { ingredient = "aged-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "whole-egg", amount = "1", unit = "piece", preparation = "pasteurized, shell removed" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake everything without ice to emulsify.", "Add ice and shake hard until cold.", "Fine-strain into a chilled cocktail glass."]

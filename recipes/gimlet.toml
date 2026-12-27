@@ -1,0 +1,12 @@
+id = "gimlet"
+name = "Gimlet"
+description = "A fresh-lime version: bright, tart, and simple."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a chilled cocktail glass.",
+]

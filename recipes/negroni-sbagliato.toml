@@ -1,0 +1,9 @@
+id = "negroni-sbagliato"
+name = "Negroni Sbagliato"
+description = "A bubbly Negroni relative that replaces gin with prosecco."
+ingredients = [
+  { ingredient = "campari", amount = "1", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "1", unit = "fl_oz" },
+  { ingredient = "prosecco", amount = "2", unit = "fl_oz" },
+]
+instructions = ["Add Campari and vermouth to a rocks glass filled with ice.", "Top with cold prosecco and stir gently."]

@@ -1,0 +1,9 @@
+id = "brandy-alexander"
+name = "Brandy Alexander"
+description = "Equal parts brandy, chocolate liqueur, and cream."
+ingredients = [
+  { ingredient = "cognac", amount = "1", unit = "fl_oz" },
+  { ingredient = "dark-creme-de-cacao", amount = "1", unit = "fl_oz" },
+  { ingredient = "heavy-cream", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

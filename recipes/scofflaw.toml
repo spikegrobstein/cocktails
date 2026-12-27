@@ -1,0 +1,11 @@
+id = "scofflaw"
+name = "Scofflaw"
+description = "A rye-and-dry-vermouth sour with grenadine."
+ingredients = [
+  { ingredient = "rye", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "1", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "grenadine", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

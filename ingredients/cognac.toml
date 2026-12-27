@@ -1,0 +1,4 @@
+id = "cognac"
+name = "Cognac"
+parents = ["brandy"]
+description = "Grape brandy from the Cognac region of France."

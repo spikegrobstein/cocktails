@@ -1,0 +1,9 @@
+id = "cynar"
+name = "Cynar"
+aliases = ["regular Cynar", "Cynar 33 proof"]
+parents = ["amaro"]
+description = "The standard 16.5% ABV artichoke-based amaro."
+notes = ["Cynar 70 is a separate, stronger product, not an alias."]
+substitutions = [
+  { ingredient = "cynar-70", notes = "Use a recipe specifically adapted for Cynar 70 or rebalance the drink; do not assume a one-for-one substitution." },
+]

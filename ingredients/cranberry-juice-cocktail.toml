@@ -1,0 +1,5 @@
+id = "cranberry-juice-cocktail"
+name = "Cranberry juice cocktail"
+aliases = ["sweetened cranberry juice"]
+description = "Sweetened cranberry juice cocktail, as used in the Cosmopolitan."
+notes = ["Unsweetened pure cranberry juice is not equivalent and will require rebalancing."]

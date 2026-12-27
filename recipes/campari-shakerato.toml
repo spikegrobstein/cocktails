@@ -1,0 +1,10 @@
+id = "campari-shakerato"
+name = "Campari Shakerato"
+description = "Just Campari, shaken hard for a cold, aerated aperitif."
+ingredients = [
+  { ingredient = "campari", amount = "2", unit = "fl_oz" },
+]
+instructions = [
+  "Shake Campari hard with plenty of ice for about 15 seconds.",
+  "Strain into a small chilled cocktail glass and serve immediately.",
+]

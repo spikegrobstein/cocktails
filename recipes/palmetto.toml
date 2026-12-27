@@ -1,0 +1,13 @@
+id = "palmetto"
+name = "Palmetto"
+description = "A rum-and-vermouth sipper, with Jamaican rum for extra character."
+notes = ["Aromatic bitters work for a house variation."]
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "orange-bitters", amount = "2", unit = "dash" },
+]
+instructions = [
+  "Stir everything with ice until well chilled.",
+  "Strain into a chilled cocktail glass.",
+]

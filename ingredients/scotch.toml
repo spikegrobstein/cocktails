@@ -1,0 +1,8 @@
+id = "scotch"
+name = "Scotch whisky"
+aliases = ["Scotch", "Scotch whiskey", "Scotch whisky"]
+parents = ["whiskey"]
+description = "Whisky made in Scotland, spanning unpeated and heavily peated styles."
+substitutions = [
+  { ingredient = "bourbon", notes = "Possible as a whiskey variation, but removes Scotch-specific flavor and any peat character. Not appropriate when that character defines the recipe." },
+]

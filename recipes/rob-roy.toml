@@ -1,0 +1,9 @@
+id = "rob-roy"
+name = "Rob Roy"
+description = "A Scotch Manhattan."
+ingredients = [
+  { ingredient = "scotch", amount = "2", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "1", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a chilled cocktail glass."]

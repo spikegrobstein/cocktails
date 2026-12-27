@@ -1,0 +1,6 @@
+id = "sweet-vermouth"
+name = "Sweet vermouth"
+aliases = ["rosso vermouth", "red vermouth"]
+parents = ["vermouth"]
+description = "A sweet style of aromatized fortified wine."
+notes = ["Keep refrigerated after opening. Not interchangeable with dry vermouth."]

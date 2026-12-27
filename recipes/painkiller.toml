@@ -1,0 +1,10 @@
+id = "painkiller"
+name = "Painkiller"
+description = "A rich tropical drink with rum, pineapple, orange, and coconut."
+ingredients = [
+  { ingredient = "dark-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "4", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "cream-of-coconut", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Shake everything vigorously with ice.", "Strain into a large glass over fresh ice."]

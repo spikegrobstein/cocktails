@@ -1,0 +1,6 @@
+id = "coffee-liqueur"
+name = "Coffee liqueur"
+aliases = ["coffee liquor", "coffee liqeur"]
+parents = ["liqueur"]
+description = "A sweetened coffee-flavored liqueur."
+notes = ["Products vary in sweetness, coffee intensity, and alcohol strength."]

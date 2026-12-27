@@ -1,90 +1,144 @@
 # Cocktails
 
-50 easy cocktails based on the home bar. Each recipe makes one drink and uses no more than six ingredients, excluding ice. No garnish shopping required.
+An everyday recipe box, biased toward the kinds of bottles we tend to keep around—not a record of what's currently on hand.
 
-## Home bar
+100 cocktails, each serving one and using no more than six ingredients, excluding ice. House-style drinks and ingredient adaptations are identified in their recipe notes.
 
-Campari, Cynar, Dolin sweet vermouth, Jamaican rum, bourbon, rye, tequila, Licor 43, Skrewball peanut butter whiskey, coffee liqueur, vodka, gin, Cointreau, bitters, lemons, limes, ginger ale, and tonic water.
+Recipes live in [`recipes/`](recipes/) as human-readable TOML files. See [FORMAT.md](FORMAT.md) for the data format and editing conventions.
 
-Assumptions:
+Ingredient display names, aliases, categories, substitution notes, and preparation instructions live in [`ingredients/`](ingredients/), with one TOML file per ingredient. For example: [triple sec](ingredients/triple-sec.toml), [Cointreau](ingredients/cointreau.toml), [simple syrup](ingredients/simple-syrup.toml), and [honey syrup](ingredients/honey-syrup.toml).
+
+## Gin
+
+ * [Aviation](recipes/aviation.toml)
+ * [Basil Gin Gimlet](recipes/basil-gin-gimlet.toml)
+ * [Bee's Knees](recipes/bees-knees.toml)
+ * [Bijou](recipes/bijou.toml)
+ * [Bramble](recipes/bramble.toml)
+ * [Clover Club](recipes/clover-club.toml)
+ * [Dry Martini](recipes/dry-martini.toml)
+ * [French 75](recipes/french-75.toml)
+ * [Gimlet](recipes/gimlet.toml)
+ * [Gin and Tonic](recipes/gin-and-tonic.toml)
+ * [Gin Buck](recipes/gin-buck.toml)
+ * [Gin Basil Smash](recipes/gin-basil-smash.toml)
+ * [Gin Cucumber Mint](recipes/gin-mint-cucumber.toml)
+ * [Gin Rickey](recipes/gin-rickey.toml)
+ * [Gin Sour](recipes/gin-sour.toml)
+ * [Hanky Panky](recipes/hanky-panky.toml)
+ * [Last Word](recipes/last-word.toml)
+ * [Negroni](recipes/negroni.toml)
+ * [Perfect Martini](recipes/perfect-martini.toml)
+ * [Southside](recipes/southside.toml)
+ * [Tom Collins](recipes/tom-collins.toml)
+ * [White Lady](recipes/white-lady.toml)
+
+## Whiskey
+
+ * [Bobby Burns](recipes/bobby-burns.toml)
+ * [Boulevardier](recipes/boulevardier.toml)
+ * [Brown Derby](recipes/brown-derby.toml)
+ * [Gold Rush](recipes/gold-rush.toml)
+ * [Lion's Tail](recipes/lions-tail.toml)
+ * [Little Italy](recipes/little-italy.toml)
+ * [Manhattan](recipes/manhattan.toml)
+ * [Mint Julep](recipes/mint-julep.toml)
+ * [New York Sour](recipes/new-york-sour.toml)
+ * [Old Fashioned](recipes/old-fashioned.toml)
+ * [Old Pal](recipes/old-pal.toml)
+ * [Paper Plane](recipes/paper-plane.toml)
+ * [Peanut Butter Whiskey Sour](recipes/peanut-butter-whiskey-sour.toml)
+ * [Penicillin](recipes/penicillin.toml)
+ * [Revolver](recipes/revolver.toml)
+ * [Rob Roy](recipes/rob-roy.toml)
+ * [Rusty Nail](recipes/rusty-nail.toml)
+ * [Scofflaw](recipes/scofflaw.toml)
+ * [Sin Cyn](recipes/sin-cyn.toml)
+ * [Toronto](recipes/toronto.toml)
+ * [Whiskey Ginger](recipes/whiskey-ginger.toml)
+ * [Whiskey Sour](recipes/whiskey-sour.toml)
+
+## Rum
+
+ * [Artichoke Hold](recipes/artichoke-hold.toml)
+ * [Corn 'n' Oil](recipes/corn-n-oil.toml)
+ * [Daiquiri](recipes/daiquiri.toml)
+ * [Dark 'n' Stormy](recipes/dark-n-stormy.toml)
+ * [El Presidente](recipes/el-presidente.toml)
+ * [Hemingway Daiquiri](recipes/hemingway-daiquiri.toml)
+ * [Hotel Nacional](recipes/hotel-nacional.toml)
+ * [Hurricane](recipes/hurricane.toml)
+ * [Jamaican Rum and Cynar Sour](recipes/rum-cynar-sour.toml)
+ * [Jamaican Rum Mojito](recipes/jamaican-mojito.toml)
+ * [Jungle Bird](recipes/jungle-bird.toml)
+ * [Kingston Negroni](recipes/kingston-negroni.toml)
+ * [Mai Tai](recipes/mai-tai.toml)
+ * [Mary Pickford](recipes/mary-pickford.toml)
+ * [Painkiller](recipes/painkiller.toml)
+ * [Palmetto](recipes/palmetto.toml)
+ * [Rum Buck](recipes/rum-buck.toml)
+ * [Rum Flip](recipes/rum-flip.toml)
+ * [Rum Old Fashioned](recipes/rum-old-fashioned.toml)
+
+## Tequila and mezcal
+
+ * [Division Bell](recipes/division-bell.toml)
+ * [El Diablo](recipes/el-diablo.toml)
+ * [Margarita](recipes/margarita.toml)
+ * [Mexican Firing Squad](recipes/mexican-firing-squad.toml)
+ * [Naked and Famous](recipes/naked-and-famous.toml)
+ * [Oaxaca Old Fashioned](recipes/oaxaca-old-fashioned.toml)
+ * [Paloma](recipes/paloma.toml)
+ * [Ranch Water](recipes/ranch-water.toml)
+ * [Rosita](recipes/rosita.toml)
+ * [Siesta](recipes/siesta.toml)
+ * [Tequila and Tonic](recipes/tequila-and-tonic.toml)
+ * [Tequila Sour](recipes/tequila-sour.toml)
+
+## Vodka
+
+ * [Black Russian](recipes/black-russian.toml)
+ * [Cape Codder](recipes/cape-codder.toml)
+ * [Cosmopolitan](recipes/cosmopolitan.toml)
+ * [Espresso Martini](recipes/espresso-martini.toml)
+ * [Kamikaze](recipes/kamikaze.toml)
+ * [Lemon Drop](recipes/lemon-drop.toml)
+ * [Moscow Mule](recipes/moscow-mule.toml)
+ * [Sea Breeze](recipes/sea-breeze.toml)
+ * [Vodka and Tonic](recipes/vodka-and-tonic.toml)
+ * [White Russian](recipes/white-russian.toml)
+
+## Brandy
+
+ * [Brandy Alexander](recipes/brandy-alexander.toml)
+ * [Sidecar](recipes/sidecar.toml)
+
+## Amaro and liqueur
+
+ * [Americano](recipes/americano.toml)
+ * [B-52](recipes/b-52.toml)
+ * [Bitter Giuseppe](recipes/bitter-giuseppe.toml)
+ * [Campari and Tonic](recipes/campari-and-tonic.toml)
+ * [Campari Shakerato](recipes/campari-shakerato.toml)
+ * [Carajillo](recipes/carajillo.toml)
+ * [Cynar Julep](recipes/cynar-julep.toml)
+ * [Cynar Sour](recipes/cynar-sour.toml)
+ * [Cynar Spritz](recipes/cynar-spritz.toml)
+ * [Ferrari](recipes/ferrari.toml)
+ * [Golden Dream](recipes/golden-dream.toml)
+ * [Licor 43 Sour](recipes/licor-43-sour.toml)
+ * [Negroni Sbagliato](recipes/negroni-sbagliato.toml)
+
+## Recipe conventions
 
  * Simple syrup is **1:1 sugar to water**. Dissolve equal amounts and cool before using.
  * Juices are freshly squeezed unless otherwise specified.
- * "Aromatic bitters" means Angostura-style bitters. The ready-now list assumes that's what you have; orange bitters are listed separately where needed.
- * Recipes using Cynar assume the standard bottling, not Cynar 70.
- * Jamaican rum varies enormously. These measures assume roughly **40–46% ABV rum**, not an overproof bottling.
+ * "Aromatic bitters" means Angostura-style bitters; orange bitters are specified separately.
+ * Check each recipe's Cynar reference: **Cynar (16.5% ABV)** and **Cynar 70 (35% ABV)** are separate ingredients, not exact substitutes.
+ * Jamaican rum measures assume roughly **40–46% ABV rum**, not an overproof bottling.
  * Keep opened vermouth refrigerated.
  * Club soda is unsweetened sparkling water; tonic and ginger ale aren't direct substitutes.
-
-House-style drinks and ingredient adaptations are identified in their recipe notes.
-
-## Make now — 26
-
-| Cocktail | Base | What it's like |
-| --- | --- | --- |
-| [Gin Sour](gin-sour-md) | Gin | Simple lemon sour |
-| [Whiskey Sour](whiskey-sour.md) | Whiskey | Classic lemon sour, no egg |
-| [Negroni](negroni.md) | Gin | Bitter, herbal sipper |
-| [Gin and Tonic](gin-and-tonic.md) | Gin | Crisp and refreshing |
-| [Gimlet](gimlet.md) | Gin | Fresh lime sour |
-| [White Lady](white-lady.md) | Gin | Orange and lemon, no egg |
-| [Gin Buck](gin-buck.md) | Gin | Ginger ale and lemon |
-| [Boulevardier](boulevardier.md) | Whiskey | Rich, bittersweet sipper |
-| [Manhattan](manhattan.md) | Rye | Spicy and vermouth-forward |
-| [Old Fashioned](old-fashioned.md) | Whiskey | Spirit-forward and lightly sweet |
-| [Whiskey Ginger](whiskey-ginger.md) | Whiskey | Easy ginger highball |
-| [Daiquiri](daiquiri.md) | Rum | Funky lime sour |
-| [Rum Old Fashioned](rum-old-fashioned.md) | Rum | Rum-forward sipper |
-| [Kingston Negroni](kingston-negroni.md) | Rum | Funky and bittersweet |
-| [Jamaican Rum and Cynar Sour](rum-cynar-sour.md) | Rum / Cynar | Earthy and citrusy |
-| [Rum Buck](rum-buck.md) | Rum | Ginger ale and lime |
-| [Margarita](margarita.md) | Tequila | Lime and orange |
-| [Tequila Sour](tequila-sour.md) | Tequila | Lemon sour, no egg |
-| [Tequila and Tonic](tequila-and-tonic.md) | Tequila | Crisp and citrusy |
-| [Black Russian](black-russian.md) | Vodka | Sweet coffee sipper |
-| [Vodka and Tonic](vodka-and-tonic.md) | Vodka | Clean and fizzy |
-| [Cynar Sour](cynar-sour.md) | Cynar | Earthy, bittersweet sour |
-| [Campari and Tonic](campari-and-tonic.md) | Campari | Bitter and refreshing |
-| [Campari Shakerato](campari-shakerato.md) | Campari | Cold and aerated |
-| [Licor 43 Sour](licor-43-sour.md) | Licor 43 / vodka | Vanilla and lemon |
-| [Peanut Butter Whiskey Sour](peanut-butter-whiskey-sour.md) | Skrewball / bourbon | Nutty lemon sour |
-
-## Pick up one or two things — 24
-
-| Cocktail | Missing ingredients |
-| --- | --- |
-| [Basil Gin Gimlet](basil-gin-gimlet.md) | Basil |
-| [Gin Cucumber Mint](gin-mint-cucumber.md) | Cucumber, mint |
-| [Bee's Knees](bees-knees.md) | Honey |
-| [Tom Collins](tom-collins.md) | Club soda |
-| [Southside](southside.md) | Mint |
-| [Gin Rickey](gin-rickey.md) | Club soda |
-| [Gold Rush](gold-rush.md) | Honey |
-| [Mint Julep](mint-julep.md) | Mint |
-| [Paper Plane](paper-plane.md) | Aperol, Amaro Nonino |
-| [Brown Derby](brown-derby.md) | Grapefruit juice, honey |
-| [Revolver](revolver.md) | Orange bitters; aromatic bitters work for a variation |
-| [Jungle Bird](jungle-bird.md) | Pineapple juice |
-| [Jamaican Rum Mojito](jamaican-mojito.md) | Mint, club soda |
-| [Palmetto](palmetto.md) | Orange bitters; aromatic bitters work for a variation |
-| [Paloma](paloma.md) | Grapefruit soda |
-| [El Diablo](el-diablo.md) | Creme de cassis, ginger beer |
-| [Mexican Firing Squad](mexican-firing-squad.md) | Grenadine |
-| [Rosita](rosita.md) | Dry vermouth |
-| [Espresso Martini](espresso-martini.md) | Espresso or strong coffee |
-| [White Russian](white-russian.md) | Heavy cream |
-| [Cosmopolitan](cosmopolitan.md) | Cranberry juice cocktail |
-| [Americano](americano.md) | Club soda |
-| [Cynar Spritz](cynar-spritz.md) | Prosecco, club soda |
-| [Carajillo](carajillo.md) | Espresso or strong coffee |
-
-## Best small shopping trip
-
- * **Club soda:** Tom Collins, Gin Rickey, Americano; also part of the Mojito and Cynar Spritz.
- * **Mint:** Southside, Mint Julep; add club soda for the Mojito, or cucumber for Gin Cucumber Mint.
- * **Honey:** Bee's Knees and Gold Rush; add grapefruit juice for a Brown Derby.
- * **Pineapple juice:** Jungle Bird.
- * **Coffee:** Espresso Martini and Carajillo, if you don't already have it.
+ * For uncooked egg drinks, use pasteurized eggs or egg whites. Alcohol does not reliably make raw egg safe.
 
 ## Mixing notes
 

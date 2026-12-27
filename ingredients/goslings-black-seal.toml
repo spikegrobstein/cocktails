@@ -1,0 +1,6 @@
+id = "goslings-black-seal"
+name = "Goslings Black Seal Rum"
+aliases = ["Gosling's Black Seal", "Goslings Black Seal"]
+parents = ["dark-rum"]
+description = "The Bermuda dark rum specified in a Dark 'n' Stormy."
+notes = ["Use the standard-strength bottling, not the overproof version."]

@@ -1,0 +1,5 @@
+id = "yellow-chartreuse"
+name = "Yellow Chartreuse"
+parents = ["liqueur"]
+description = "A sweet herbal yellow liqueur, gentler than Green Chartreuse."
+notes = ["Green Chartreuse is not an exact replacement."]

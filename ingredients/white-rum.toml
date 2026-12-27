@@ -1,0 +1,6 @@
+id = "white-rum"
+name = "White rum"
+aliases = ["light rum"]
+parents = ["rum"]
+description = "A light-colored rum style, often used in citrus and fruit cocktails."
+notes = ["These recipes assume standard-strength rum, not an overproof bottling."]

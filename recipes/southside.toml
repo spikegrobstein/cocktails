@@ -1,0 +1,14 @@
+id = "southside"
+name = "Southside"
+description = "A minty gin sour."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "mint", amount = "6", unit = "leaf" },
+]
+instructions = [
+  "Gently press mint with syrup in a shaker; don't grind it.",
+  "Add gin, lime juice, and ice.",
+  "Shake and fine-strain into a chilled cocktail glass.",
+]

@@ -1,0 +1,4 @@
+id = "tonic-water"
+name = "Tonic water"
+description = "A carbonated, quinine-bittered mixer, usually sweetened."
+notes = ["Not interchangeable with unsweetened club soda."]

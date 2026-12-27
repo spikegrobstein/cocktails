@@ -1,0 +1,9 @@
+id = "ranch-water"
+name = "Ranch Water"
+description = "A dry tequila-and-lime sparkling highball."
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "sparkling-mineral-water", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Add tequila and lime juice to a tall glass filled with ice.", "Top with cold sparkling mineral water and stir gently."]

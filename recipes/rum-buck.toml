@@ -1,0 +1,12 @@
+id = "rum-buck"
+name = "Rum Buck"
+description = "Jamaican rum, lime, and ginger ale."
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "ginger-ale", amount = "4", unit = "fl_oz" },
+]
+instructions = [
+  "Add rum and lime juice to a tall glass filled with ice.",
+  "Top with ginger ale and stir gently.",
+]

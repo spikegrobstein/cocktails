@@ -1,0 +1,14 @@
+id = "tom-collins"
+name = "Tom Collins"
+description = "Fizzy gin lemonade."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "2", unit = "fl_oz" },
+]
+instructions = [
+  "Shake gin, lemon juice, and syrup with ice.",
+  "Strain into a tall glass filled with fresh ice.",
+  "Top with club soda and stir gently.",
+]

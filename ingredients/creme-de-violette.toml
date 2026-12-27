@@ -1,0 +1,5 @@
+id = "creme-de-violette"
+name = "Crème de violette"
+aliases = ["creme de violette", "violet liqueur"]
+parents = ["liqueur"]
+description = "A floral violet liqueur; small measures can have a strong effect."

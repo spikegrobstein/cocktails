@@ -1,0 +1,10 @@
+id = "aviation"
+name = "Aviation"
+description = "A floral gin sour with cherry and violet liqueurs."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "creme-de-violette", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

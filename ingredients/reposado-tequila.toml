@@ -1,0 +1,5 @@
+id = "reposado-tequila"
+name = "Reposado tequila"
+aliases = ["tequila reposado"]
+parents = ["tequila"]
+description = "Barrel-rested tequila with some oak influence."

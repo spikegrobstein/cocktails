@@ -1,0 +1,8 @@
+id = "dry-curacao"
+name = "Dry curaçao"
+aliases = ["dry curacao", "dry orange curacao"]
+parents = ["orange-liqueur"]
+description = "A dry-style orange curaçao, often made with a brandy base."
+substitutions = [
+  { ingredient = "cointreau", notes = "Can work in a Mai Tai or El Presidente variation; flavor, sweetness, and base spirit differ." },
+]

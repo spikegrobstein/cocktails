@@ -1,0 +1,6 @@
+id = "ginger-ale"
+name = "Ginger ale"
+description = "A sweet, carbonated ginger soft drink."
+substitutions = [
+  { ingredient = "ginger-beer", notes = "Works as a spicier variation in bucks and ginger highballs; sweetness and ginger intensity vary." },
+]

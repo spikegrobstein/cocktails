@@ -1,0 +1,5 @@
+id = "benedictine"
+name = "Bénédictine"
+aliases = ["Benedictine", "Benedictine DOM"]
+parents = ["liqueur"]
+description = "A sweet, herbal French liqueur."

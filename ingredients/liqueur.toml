@@ -1,0 +1,4 @@
+id = "liqueur"
+name = "Liqueur"
+description = "A broad category of sweetened, flavored alcoholic drinks."
+notes = ["This category is for browsing and taxonomy, not a blanket substitution rule."]

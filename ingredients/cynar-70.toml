@@ -1,0 +1,9 @@
+id = "cynar-70"
+name = "Cynar 70"
+aliases = ["Cynar 70 proof"]
+parents = ["amaro"]
+description = "The 35% ABV, 70-proof version of Cynar."
+notes = ["Not an alias or a direct measure-for-measure equivalent of standard Cynar."]
+substitutions = [
+  { ingredient = "cynar", notes = "Use a regular-Cynar specification or rebalance for its lower strength; no automatic conversion ratio is assumed." },
+]

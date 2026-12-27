@@ -1,0 +1,5 @@
+id = "grapefruit-juice"
+name = "Grapefruit juice"
+aliases = ["fresh grapefruit juice"]
+description = "Freshly squeezed grapefruit juice."
+notes = ["Not interchangeable with sweetened, carbonated grapefruit soda."]

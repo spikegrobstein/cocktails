@@ -1,0 +1,5 @@
+id = "aged-rum"
+name = "Aged rum"
+parents = ["rum"]
+description = "Barrel-aged rum; flavor varies by origin and production style."
+notes = ["Use standard-strength rum unless a recipe specifies otherwise."]

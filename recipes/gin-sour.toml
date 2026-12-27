@@ -1,0 +1,14 @@
+id = "gin-sour"
+name = "Gin Sour"
+sources = ["https://www.masterclass.com/articles/classic-gin-sour-recipe"]
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "add all to shaker",
+  "add ice",
+  "shake",
+  "strain into glass",
+]

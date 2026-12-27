@@ -1,0 +1,5 @@
+id = "lime-juice"
+name = "Lime juice"
+aliases = ["fresh lime juice", "freshly squeezed lime juice"]
+description = "Freshly squeezed lime juice."
+notes = ["Lemon juice is not an exact flavor replacement; use a recipe variation or rebalance if swapping."]

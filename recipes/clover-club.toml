@@ -1,0 +1,10 @@
+id = "clover-club"
+name = "Clover Club"
+description = "A silky gin sour sweetened with raspberry syrup."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "raspberry-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "egg-white", amount = "1", unit = "piece", preparation = "from a pasteurized egg" },
+]
+instructions = ["Shake everything without ice to aerate.", "Add ice and shake again until cold.", "Fine-strain into a chilled cocktail glass."]

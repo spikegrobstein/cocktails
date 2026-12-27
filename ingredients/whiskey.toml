@@ -1,0 +1,5 @@
+id = "whiskey"
+name = "Whiskey"
+aliases = ["whisky"]
+description = "A broad grain-spirit category including bourbon, rye, and Scotch."
+notes = ["A category search can include these styles, but they are not automatically interchangeable in every recipe."]

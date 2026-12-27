@@ -1,0 +1,7 @@
+id = "orange-bitters"
+name = "Orange bitters"
+parents = ["bitters"]
+description = "Concentrated orange-led cocktail bitters, used by the dash."
+substitutions = [
+  { ingredient = "aromatic-bitters", notes = "A house variation in a Revolver or Palmetto; changes the citrus-led seasoning to a warmer spice profile." },
+]
