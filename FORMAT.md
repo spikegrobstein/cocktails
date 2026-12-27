@@ -96,3 +96,11 @@ Omit unused optional fields. A prepared ingredient such as simple syrup or honey
 * Do not collapse standard Cynar and Cynar 70 into one identity or invent automatic amount conversions.
 
 Future query behavior should resolve aliases first, traverse parents for category searches, and consider substitutions only in an explicit related/substitution mode.
+
+## Rust loading and validation
+
+The `divebar` crate loads both directories with `Catalog::from_directory(root)`, sorts files by filename, and validates identities, references, taxonomy cycles, decimal amounts, and supported units before constructing its index. TOML deserialization rejects unknown fields.
+
+`Ingredient`, `Recipe`, `RecipeIngredient`, and `Substitution` support Serde serialization and deserialization. Deserializing one record checks its shape; cross-record references and semantic constraints are checked by catalog construction.
+
+`Catalog::recipes_by_ingredient(id)` returns recipes containing that exact ID as a primary ingredient or explicit recipe alternative. Results follow catalog order and never repeat a recipe for the same query.

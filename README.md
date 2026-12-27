@@ -147,3 +147,31 @@ Ingredient display names, aliases, categories, substitution notes, and preparati
  * **Build** fizzy drinks in the serving glass. Add soda, tonic, ginger ale, ginger beer, or prosecco last; never shake carbonation.
  * A fine strainer helps keep mint and basil bits out of the glass.
  * For stronger or sweeter liqueurs, adjust syrup to taste on the next round.
+
+## Rust library
+
+The root Cargo workspace contains [`divebar`](crates/divebar/), a library for loading and validating the TOML catalog. Each type has its own source file.
+
+```rust
+use divebar::Catalog;
+
+fn main() -> Result<(), divebar::CatalogError> {
+    let catalog = Catalog::from_directory(".")?;
+    for recipe in catalog.recipes_by_ingredient("campari") {
+        println!("{}", recipe.name);
+    }
+    Ok(())
+}
+```
+
+Ingredient lookups use exact IDs and include explicit recipe alternatives. They do not yet expand aliases, categories, or general substitutions. Catalog lists are read-only after construction so the index cannot become stale.
+
+From the repository root:
+
+```sh
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo doc --workspace --no-deps
+```
+
+Public API documentation is required by the crate's `deny(missing_docs)` lint. Tests cover data types, validation, loading errors, index behavior, TOML round trips, and collection consistency.
