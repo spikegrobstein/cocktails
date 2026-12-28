@@ -18,9 +18,8 @@ impl App {
     /// Detail scroll extents are recomputed and clamped on every frame/resize.
     pub fn draw(&mut self, frame: &mut Frame<'_>) {
         let area = frame.area();
-        let legend = legend(self);
-        let footer_lines = wrapped(&[legend], usize::from(area.width.max(1)));
-        let footer_height = u16::try_from(footer_lines.len()).unwrap_or(3).min(3);
+        let footer_lines = legend_lines(self, usize::from(area.width));
+        let footer_height = footer_lines.len() as u16;
         let sections = Layout::vertical([
             Constraint::Length(2),
             Constraint::Min(0),
@@ -31,7 +30,9 @@ impl App {
 
         draw_header(frame, sections[0], self);
         frame.render_widget(
-            Paragraph::new(footer_lines).style(accent(self.color)),
+            Paragraph::new(footer_lines)
+                .centered()
+                .style(accent(self.color)),
             sections[3],
         );
 
@@ -325,60 +326,157 @@ fn draw_search(frame: &mut Frame<'_>, area: Rect, app: &App) {
     }
 }
 
-/// Construct wrapped, unstyled lines before rendering so detail extents are exact.
-fn wrapped(lines: &[String], width: usize) -> Vec<Line<'static>> {
-    lines
-        .iter()
-        .flat_map(|line| {
-            if line.is_empty() {
-                vec![Line::from(String::new())]
-            } else {
-                textwrap::wrap(line, width.max(1))
-                    .into_iter()
-                    .map(|part| Line::from(part.into_owned()))
-                    .collect()
-            }
-        })
-        .collect()
-}
-
-/// Return the footer keys applicable to the current overlay/focus state.
-fn legend(app: &App) -> String {
+/// Return complete key/action items, with shorter wording for narrow viewports.
+///
+/// Compact hints omit redundant alternate bindings; no action is omitted.
+fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
     if app.search.is_some() {
-        return "Type Fuzzy find · ↑↓/Ctrl+j/k Select · Enter Apply · Esc Cancel · Ctrl+u Clear · Ctrl+c Quit".into();
+        return if compact {
+            vec![
+                "Type Find",
+                "Ctrl+j/k Move",
+                "Enter Apply",
+                "Esc Cancel",
+                "Ctrl+u Clear",
+                "Ctrl+c Quit",
+            ]
+        } else {
+            vec![
+                "Type Fuzzy find",
+                "↑↓/Ctrl+j/k Select",
+                "Enter Apply",
+                "Esc Cancel",
+                "Ctrl+u Clear",
+                "Ctrl+c Quit",
+            ]
+        };
     }
 
     if app.modal.is_some() {
-        return "↑↓/j/k / PgUp/PgDn Scroll · Home/End Jump · Esc Close recipe · q Quit".into();
+        return if compact {
+            vec![
+                "j/k Scroll",
+                "PgUp/Dn Page",
+                "Home/End Jump",
+                "Esc Close",
+                "q Quit",
+            ]
+        } else {
+            vec![
+                "↑↓/j/k Scroll",
+                "PgUp/PgDn Page",
+                "Home/End Jump",
+                "Esc Close recipe",
+                "q Quit",
+            ]
+        };
     }
 
-    let mut text = match app.mode {
-        Mode::Ingredients => {
-            "↑↓/j/k Select · r/→/Enter Recipes · / Search · s Sort · S Reverse · 2 Recipes mode"
-                .to_owned()
-        }
-        Mode::IngredientRecipes => {
-            "↑↓/j/k Select recipe · Enter Open · Esc/← Ingredients · / Search · s Sort · S Reverse"
-                .to_owned()
-        }
-        Mode::Recipes => {
-            "↑↓/j/k Select · Enter Open · / Search · s Sort · S Reverse · 1 Ingredients mode"
-                .to_owned()
-        }
+    let mut items = match (app.mode, compact) {
+        (Mode::Ingredients, false) => vec![
+            "↑↓/j/k Select",
+            "r/→/Enter Recipes",
+            "/ Search",
+            "s Sort",
+            "S Reverse",
+            "2 Recipes mode",
+        ],
+        (Mode::Ingredients, true) => vec![
+            "j/k Move",
+            "r Recipes",
+            "/ Find",
+            "s Sort",
+            "S Reverse",
+            "2 Mode",
+        ],
+        (Mode::IngredientRecipes, false) => vec![
+            "↑↓/j/k Select recipe",
+            "Enter Open",
+            "Esc/← Ingredients",
+            "/ Search",
+            "s Sort",
+            "S Reverse",
+        ],
+        (Mode::IngredientRecipes, true) => vec![
+            "j/k Move",
+            "Enter Open",
+            "Esc Back",
+            "/ Find",
+            "s Sort",
+            "S Reverse",
+        ],
+        (Mode::Recipes, false) => vec![
+            "↑↓/j/k Select",
+            "Enter Open",
+            "/ Search",
+            "s Sort",
+            "S Reverse",
+            "1 Ingredients mode",
+        ],
+        (Mode::Recipes, true) => vec![
+            "j/k Move",
+            "Enter Open",
+            "/ Find",
+            "s Sort",
+            "S Reverse",
+            "1 Mode",
+        ],
     };
 
-    text.push_str(" · PgUp/Dn Details");
+    items.push("PgUp/Dn Details");
 
     if app.mode != Mode::Recipes {
-        text.push_str(" · c Subtypes");
+        items.push("c Subtypes");
     }
     if app.inventory.is_some() {
-        text.push_str(" · a Inventory");
+        items.push(if compact { "a Stock" } else { "a Inventory" });
     }
 
-    text.push_str(" · q Quit");
+    items.push("q Quit");
 
-    text
+    items
+}
+
+/// Center one or two rows of whole hints; prefer full wording over compact labels.
+fn legend_lines(app: &App, width: usize) -> Vec<Line<'static>> {
+    [false, true]
+        .into_iter()
+        .find_map(|compact| split_legend(&legend_items(app, compact), width))
+        .unwrap_or_else(|| {
+            vec![if width > 0 {
+                "…".into()
+            } else {
+                String::new()
+            }]
+        })
+        .into_iter()
+        .map(Line::from)
+        .collect()
+}
+
+/// Fit all hints on one row or choose the most balanced valid two-row split.
+///
+/// Width uses terminal cells, not UTF-8 bytes. Items and their key/action pairs
+/// remain indivisible. Returns none when even two rows cannot hold every item.
+fn split_legend(items: &[&str], width: usize) -> Option<Vec<String>> {
+    let joined = items.join(" · ");
+
+    if UnicodeWidthStr::width(joined.as_str()) <= width {
+        return Some(vec![joined]);
+    }
+
+    (1..items.len())
+        .filter_map(|split| {
+            let first = items[..split].join(" · ");
+            let second = items[split..].join(" · ");
+            let first_width = UnicodeWidthStr::width(first.as_str());
+            let second_width = UnicodeWidthStr::width(second.as_str());
+
+            (first_width <= width && second_width <= width)
+                .then_some((first_width.abs_diff(second_width), vec![first, second]))
+        })
+        .min_by_key(|(difference, _)| *difference)
+        .map(|(_, lines)| lines)
 }
 
 /// Build a rounded panel with a stronger border for the focused list/input.
@@ -419,6 +517,69 @@ mod tests {
     //! Regression checks for styling across wrapped detail lines.
 
     use super::*;
+
+    /// Every usable layout fits its full set of hints on at most two unbroken rows.
+    #[test]
+    fn legends_fit_without_splitting_items() {
+        let catalog = divebar::Catalog::new(vec![], vec![]).unwrap();
+        let inventory = divebar::Inventory::from_text("", &catalog).unwrap();
+        let mut app = App::new(catalog, Some(inventory), false);
+
+        for mode in [Mode::Ingredients, Mode::IngredientRecipes, Mode::Recipes] {
+            app.mode = mode;
+
+            for searching in [false, true] {
+                app.search = searching.then(|| crate::search_session::SearchSession {
+                    query: String::new(),
+                    selected_item: None,
+                });
+
+                for width in 60..=240 {
+                    let lines = legend_lines(&app, width);
+                    let text: Vec<_> = lines.iter().map(ToString::to_string).collect();
+
+                    assert!((1..=2).contains(&lines.len()));
+                    assert!(
+                        text.iter()
+                            .all(|line| UnicodeWidthStr::width(line.as_str()) <= width)
+                    );
+                    assert!(
+                        [false, true].into_iter().any(|compact| {
+                            text.join(" · ") == legend_items(&app, compact).join(" · ")
+                        }),
+                        "lost/split hint at width {width}: {text:?}"
+                    );
+                }
+            }
+        }
+
+        app.search = None;
+        app.modal = Some(crate::recipe_modal::RecipeModal {
+            recipe: 0,
+            scroll: 0,
+            max_scroll: 0,
+        });
+        for width in 40..=120 {
+            assert!(split_legend(&legend_items(&app, true), width).is_some());
+        }
+    }
+
+    /// Whole items wrap at boundaries; terminal width includes wide Unicode characters.
+    #[test]
+    fn legend_split_boundaries() {
+        let items = ["j/k Move", "c Subtypes", "q Quit"];
+        assert_eq!(split_legend(&items, 30), Some(vec![items.join(" · ")]));
+        assert_eq!(
+            split_legend(&items, 19),
+            Some(vec!["j/k Move".into(), "c Subtypes · q Quit".into()])
+        );
+        assert!(split_legend(&["c Subtypes"], 9).is_none());
+        assert!(split_legend(&["界界", "q Quit"], 3).is_none());
+        assert_eq!(
+            split_legend(&["界界", "q Quit"], 6),
+            Some(vec!["界界".into(), "q Quit".into()])
+        );
+    }
 
     /// Every continuation keeps emphasis; wrapping does not lose text or line count.
     #[test]

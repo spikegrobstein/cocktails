@@ -220,6 +220,33 @@ fn initial_ingredient_layout() {
     assert!(text.lines().last().unwrap().contains("Quit"));
 }
 
+/// The footer is centered on each row and never separates a key from its action.
+#[test]
+fn centered_legend_keeps_whole_hints() {
+    let mut app = app();
+
+    for width in [60, 80, 100, 120, 200] {
+        let text = screen(&mut app, width, 30);
+        let rows: Vec<_> = text.lines().collect();
+        let footer = &rows[28..];
+
+        assert!(
+            footer.iter().any(|row| row.contains("c Subtypes")),
+            "{width}"
+        );
+        assert!(footer[1].contains("q Quit"));
+
+        for row in footer.iter().filter(|row| row.contains(" · ")) {
+            let left = row.chars().take_while(|c| *c == ' ').count();
+            let right = row.chars().rev().take_while(|c| *c == ' ').count();
+            assert!(
+                left.abs_diff(right) <= 1,
+                "not centered at width {width}: {row:?}"
+            );
+        }
+    }
+}
+
 /// Ingredient drill-down uses three panes; modal Escape and pane Escape are distinct.
 #[test]
 fn ingredient_recipe_modal_and_escape_stack() {
