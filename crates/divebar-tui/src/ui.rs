@@ -310,24 +310,25 @@ fn wrapped(lines: &[String], width: usize) -> Vec<Line<'static>> {
 /// Return the footer keys applicable to the current overlay/focus state.
 fn legend(app: &App) -> String {
     if app.search.is_some() {
-        return "Type Fuzzy find · ↑↓ Select · Enter Apply · Esc Cancel · Ctrl+u Clear · Ctrl+c Quit".into();
+        return "Type Fuzzy find · ↑↓/Ctrl+j/k Select · Enter Apply · Esc Cancel · Ctrl+u Clear · Ctrl+c Quit".into();
     }
 
     if app.modal.is_some() {
-        return "↑↓ / PgUp/PgDn Scroll · Home/End Jump · Esc Close recipe · q Quit".into();
+        return "↑↓/j/k / PgUp/PgDn Scroll · Home/End Jump · Esc Close recipe · q Quit".into();
     }
 
     let mut text = match app.mode {
         Mode::Ingredients => {
-            "↑↓ Select · r/→/Enter Recipes · / Search · s Sort · S Reverse · 2 Recipes mode"
+            "↑↓/j/k Select · r/→/Enter Recipes · / Search · s Sort · S Reverse · 2 Recipes mode"
                 .to_owned()
         }
         Mode::IngredientRecipes => {
-            "↑↓ Select recipe · Enter Open · Esc/← Ingredients · / Search · s Sort · S Reverse"
+            "↑↓/j/k Select recipe · Enter Open · Esc/← Ingredients · / Search · s Sort · S Reverse"
                 .to_owned()
         }
         Mode::Recipes => {
-            "↑↓ Select · Enter Open · / Search · s Sort · S Reverse · 1 Ingredients mode".to_owned()
+            "↑↓/j/k Select · Enter Open · / Search · s Sort · S Reverse · 1 Ingredients mode"
+                .to_owned()
         }
     };
 

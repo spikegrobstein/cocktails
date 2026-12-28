@@ -36,8 +36,8 @@ impl App {
         if self.modal.is_some() {
             match key.code {
                 KeyCode::Esc => self.modal = None,
-                KeyCode::Down => self.scroll_by(1),
-                KeyCode::Up => self.scroll_by(-1),
+                KeyCode::Down | KeyCode::Char('j') => self.scroll_by(1),
+                KeyCode::Up | KeyCode::Char('k') => self.scroll_by(-1),
                 KeyCode::PageDown => self.scroll_by(10),
                 KeyCode::PageUp => self.scroll_by(-10),
                 KeyCode::Home => self.modal.as_mut().expect("modal is open").scroll = 0,
@@ -52,8 +52,8 @@ impl App {
         }
 
         match key.code {
-            KeyCode::Down => self.move_selection(1),
-            KeyCode::Up => self.move_selection(-1),
+            KeyCode::Down | KeyCode::Char('j') => self.move_selection(1),
+            KeyCode::Up | KeyCode::Char('k') => self.move_selection(-1),
             KeyCode::Home => self.move_selection(isize::MIN),
             KeyCode::End => self.move_selection(isize::MAX),
             KeyCode::PageDown => self.scroll_by(10),
@@ -157,6 +157,12 @@ impl App {
     /// Edit a Unicode query, commit it, or restore the pre-search filter and item.
     fn handle_search(&mut self, key: KeyEvent) {
         match key.code {
+            KeyCode::Char('j') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                self.move_selection(1);
+            }
+            KeyCode::Char('k') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                self.move_selection(-1);
+            }
             KeyCode::Enter => self.search = None,
             KeyCode::Esc => {
                 let original = self.search.take().expect("search is active");

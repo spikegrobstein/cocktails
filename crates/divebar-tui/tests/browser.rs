@@ -567,3 +567,113 @@ fn long_search_cursor_stays_inside_viewport() {
 
     assert!(x < 80 && y < 20);
 }
+/// Vim movement matches arrow navigation in every list and respects list boundaries.
+#[test]
+fn vim_list_navigation() {
+    let mut app = app();
+
+    for mode in [Mode::Ingredients, Mode::IngredientRecipes, Mode::Recipes] {
+        match mode {
+            Mode::Ingredients => {}
+            Mode::IngredientRecipes => {
+                ingredient(&mut app, "gin");
+                key(&mut app, KeyCode::Char('r'));
+            }
+            Mode::Recipes => key(&mut app, KeyCode::Char('2')),
+        }
+
+        key(&mut app, KeyCode::Home);
+        let first = if mode == Mode::Ingredients {
+            app.selected_ingredient().unwrap().id.clone()
+        } else {
+            app.selected_recipe().unwrap().id.clone()
+        };
+
+        key(&mut app, KeyCode::Char('k'));
+        key(&mut app, KeyCode::Char('j'));
+        let next = if mode == Mode::Ingredients {
+            app.selected_ingredient().unwrap().id.clone()
+        } else {
+            app.selected_recipe().unwrap().id.clone()
+        };
+        assert_ne!(first, next);
+
+        key(&mut app, KeyCode::Char('k'));
+        let previous = if mode == Mode::Ingredients {
+            &app.selected_ingredient().unwrap().id
+        } else {
+            &app.selected_recipe().unwrap().id
+        };
+        assert_eq!(&first, previous);
+    }
+}
+
+/// Control movement edits selection, not text; ordinary j/k remain searchable letters.
+#[test]
+fn vim_search_navigation() {
+    let mut app = app();
+
+    for mode in [Mode::Ingredients, Mode::IngredientRecipes, Mode::Recipes] {
+        match mode {
+            Mode::Ingredients => {}
+            Mode::IngredientRecipes => {
+                key(&mut app, KeyCode::Esc);
+                ingredient(&mut app, "gin");
+                key(&mut app, KeyCode::Char('r'));
+            }
+            Mode::Recipes => {
+                key(&mut app, KeyCode::Esc);
+                key(&mut app, KeyCode::Char('2'));
+            }
+        }
+
+        key(&mut app, KeyCode::Home);
+        key(&mut app, KeyCode::Char('/'));
+        let first = app
+            .selected_ingredient()
+            .filter(|_| mode == Mode::Ingredients)
+            .map(|item| item.id.clone())
+            .or_else(|| app.selected_recipe().map(|item| item.id.clone()))
+            .unwrap();
+        let query = app.query().to_owned();
+
+        app.handle_key(KeyEvent::new(KeyCode::Char('j'), KeyModifiers::CONTROL));
+        let next = if mode == Mode::Ingredients {
+            &app.selected_ingredient().unwrap().id
+        } else {
+            &app.selected_recipe().unwrap().id
+        };
+        assert_ne!(&first, next);
+        assert_eq!(app.query(), query);
+        assert!(app.is_searching());
+
+        app.handle_key(KeyEvent::new(KeyCode::Char('k'), KeyModifiers::CONTROL));
+        let previous = if mode == Mode::Ingredients {
+            &app.selected_ingredient().unwrap().id
+        } else {
+            &app.selected_recipe().unwrap().id
+        };
+        assert_eq!(&first, previous);
+        key(&mut app, KeyCode::Char('j'));
+        key(&mut app, KeyCode::Char('k'));
+        assert_eq!(app.query(), format!("{query}jk"));
+    }
+}
+
+/// Modal vim keys scroll the recipe rather than selecting a different underlying row.
+#[test]
+fn vim_modal_scrolling() {
+    let mut app = app();
+    key(&mut app, KeyCode::Char('2'));
+    key(&mut app, KeyCode::Enter);
+    screen(&mut app, 100, 20);
+    let id = app.modal_recipe().unwrap().id.clone();
+
+    key(&mut app, KeyCode::Char('j'));
+    assert_eq!(app.scroll_offset(), 1);
+    key(&mut app, KeyCode::Char('k'));
+    assert_eq!(app.scroll_offset(), 0);
+    key(&mut app, KeyCode::Char('k'));
+    assert_eq!(app.scroll_offset(), 0);
+    assert_eq!(app.modal_recipe().unwrap().id, id);
+}

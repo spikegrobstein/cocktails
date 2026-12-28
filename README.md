@@ -325,13 +325,14 @@ Start with ingredients on the left and ingredient information on the right. Pres
 | Key | Action |
 | --- | --- |
 | `1` / `2` | Browse ingredients / recipes |
-| `↑` / `↓`, Home / End | Select an item, or jump to the first / last |
+| `↑` / `↓` or `k` / `j`, Home / End | Select an item, or jump to the first / last |
 | `r` / `→` / Enter on an ingredient | Browse its recipes |
 | Enter on a recipe | Open the full-screen recipe |
 | `/` | Edit a live fuzzy search in the focused list |
 | Enter / Escape during search | Apply / cancel; Ctrl+u clears the query |
+| Ctrl+j / Ctrl+k during search | Select next / previous without changing the query |
 | `s` / `S` | Cycle sorting / reverse the order |
-| PgUp / PgDn | Scroll details; modal also supports arrows and Home / End |
+| PgUp / PgDn | Scroll details; modal also supports arrows, `j` / `k`, and Home / End |
 | `c` in ingredient browsing | Toggle category descendants in recipe matches and use counts |
 | `a` with a loaded inventory | Toggle availability filtering |
 | Escape | Close modal, return to ingredients, or clear the current filter |
