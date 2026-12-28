@@ -150,7 +150,7 @@ Ingredient display names, aliases, categories, substitution notes, and preparati
 
 ## Rust library
 
-The root Cargo workspace contains [`divebar`](crates/divebar/), a library for loading and validating the TOML catalog. Each type has its own source file.
+The root Cargo workspace contains [`divebar`](crates/divebar/), a library for loading, validating, and querying the TOML catalog, and [`divebar-cli`](crates/divebar-cli/), which builds the `divebar` executable. Each type has its own source file.
 
 ```rust
 use divebar::Catalog;
@@ -164,7 +164,7 @@ fn main() -> Result<(), divebar::CatalogError> {
 }
 ```
 
-Ingredient lookups use exact IDs and include explicit recipe alternatives. They do not yet expand aliases, categories, or general substitutions. Catalog lists are read-only after construction so the index cannot become stale.
+The base ingredient index uses exact IDs and explicit recipe alternatives. Separate library methods resolve names/aliases, search ingredient text, search recipe names fuzzily, optionally expand categories, and rank similar drinks. Catalog lists remain read-only so indexes cannot become stale.
 
 From the repository root:
 
@@ -172,6 +172,74 @@ From the repository root:
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo doc --workspace --no-deps
+cargo run -p divebar-cli -- --output plain validate
 ```
 
 Public API documentation is required by the crate's `deny(missing_docs)` lint. Tests cover data types, validation, loading errors, index behavior, TOML round trips, and collection consistency.
+
+## Command-line browser
+
+Run through Cargo from this directory:
+
+```sh
+cargo run -p divebar-cli -- ingredients list
+cargo run -p divebar-cli -- ingredients search "coffee"
+cargo run -p divebar-cli -- ingredients show triplesec
+cargo run -p divebar-cli -- ingredients recipes campari
+cargo run -p divebar-cli -- recipes using whiskey --include-subtypes
+cargo run -p divebar-cli -- recipes list
+cargo run -p divebar-cli -- recipes search negrnoi
+cargo run -p divebar-cli -- recipes show negroni
+cargo run -p divebar-cli -- recipes similar negroni --limit 5
+cargo run -p divebar-cli -- overview
+cargo run -p divebar-cli -- validate
+```
+
+Or install the executable with `cargo install --path crates/divebar-cli`, then use `divebar` directly.
+
+Global options work before or after subcommands:
+
+* `--output pretty|plain|toml|json` (`-o`): pretty is the default, with box drawing and terminal color. Plain is simple text; JSON and TOML preserve full records and real ingredient arrays.
+* `--color auto|always|never`: controls help and pretty output. Auto colors a terminal but not redirected output; `NO_COLOR` disables automatic color. Plain, JSON, and TOML never add styling.
+* `--ingredients-dir PATH` / `DIVEBAR_INGREDIENTS_DIR`: default `ingredients/`.
+* `--recipes-dir PATH` / `DIVEBAR_RECIPES_DIR`: default `recipes/`.
+* `--inventory-file PATH` / `DIVEBAR_INVENTORY_FILE`: override optional inventory discovery.
+* `--no-inventory` / `DIVEBAR_NO_INVENTORY=true`: disable availability filtering, even if an explicit inventory path is configured.
+
+**All default and relative paths are interpreted independently against the current working directory.** Ingredient/recipe directory overrides do not relocate `Inventory.txt`. Command-line path options take precedence over their environment variables.
+
+Ingredient queries accept IDs, display names, or aliases. Ingredient text search matches all query words against names, aliases, descriptions, and notes. Recipe name search tolerates typos; `show` requires an exact ID/name rather than guessing.
+
+Recipe detail includes similar drinks by default; use `--similar 0` to hide them. Recommendations use discriminatively weighted ingredient overlap, with shared-ingredient explanations—not an opaque promise of matching flavor. Negroni suggestions include Boulevardier.
+
+Help/version requests do not require data files. Success exits 0, catalog/lookup/I/O errors exit 1, and invalid command syntax exits 2. Diagnostics go to stderr, keeping machine output clean.
+
+## Optional inventory filtering
+
+Create an **untracked** `Inventory.txt` in the directory where you run `divebar`, containing canonical ingredient IDs, one per line:
+
+```text
+gin
+campari
+sweet-vermouth
+jamaican-rum
+cynar-70
+lime-juice
+lemon-juice
+simple-syrup
+```
+
+Blank lines and whole-line `#` comments are allowed; duplicate IDs are ignored. Unknown IDs are errors with a file path and line number. Missing default inventory is normal and leaves the whole collection visible; a missing explicitly configured file is an error.
+
+When inventory is active:
+
+* Recipe lists, searches, ingredient-based queries, and similar-drink suggestions include only makeable drinks, filtered **before** result limits.
+* Ingredient lists/searches include supplies and the broader categories those supplies satisfy.
+* Explicit detail views still work for unavailable recipes, and recipe detail labels availability.
+* Overview reports total counts plus inventory item and available-recipe counts.
+* A product satisfies a generic parent requirement: Kahlúa covers coffee liqueur, Cointreau covers triple sec, bourbon covers whiskey. The reverse is not assumed. General substitutions do not count, and Cynar 70 does not satisfy regular Cynar.
+* Every measured requirement or explicit recipe alternative must be supplied. Syrups are not automatically prepared from other supplies; ice is not tracked.
+
+`validate` always checks the **entire catalog**, ignores inventory configuration, and verifies every recipe ingredient/alternative has a definition. It also checks TOML shape, IDs/filenames, decimal amounts, ingredient limits, unambiguous ingredient identities, parent cycles, and substitution references.
+
+See [AGENTS.md](AGENTS.md) for repository documentation, testing, formatting, validator, Clippy, and atomic-commit requirements.

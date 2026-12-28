@@ -95,12 +95,20 @@ Omit unused optional fields. A prepared ingredient such as simple syrup or honey
 * Parent and substitution targets must reference existing ingredient IDs. Parent relationships must be acyclic; substitution relationships can be reciprocal.
 * Do not collapse standard Cynar and Cynar 70 into one identity or invent automatic amount conversions.
 
-Future query behavior should resolve aliases first, traverse parents for category searches, and consider substitutions only in an explicit related/substitution mode.
+Query methods resolve aliases, traverse parents for explicitly requested category searches, and keep substitutions separate. Similar-drink ranking currently uses weighted exact ingredient overlap with explanations, not substitution expansion.
 
 ## Rust loading and validation
 
-The `divebar` crate loads both directories with `Catalog::from_directory(root)`, sorts files by filename, and validates identities, references, taxonomy cycles, decimal amounts, and supported units before constructing its index. TOML deserialization rejects unknown fields.
+The `divebar` crate loads both directories with `Catalog::from_directory(root)` or separately configured paths with `Catalog::from_directories(ingredients, recipes)`. It sorts files by filename and validates identities, unambiguous names/aliases, references, nonblank ingredient advice, taxonomy cycles, decimal amounts, the six-ingredient limit, and supported units before constructing its index. TOML deserialization rejects unknown fields.
 
 `Ingredient`, `Recipe`, `RecipeIngredient`, and `Substitution` support Serde serialization and deserialization. Deserializing one record checks its shape; cross-record references and semantic constraints are checked by catalog construction.
 
 `Catalog::recipes_by_ingredient(id)` returns recipes containing that exact ID as a primary ingredient or explicit recipe alternative. Results follow catalog order and never repeat a recipe for the same query.
+
+## Optional inventory text files
+
+`Inventory.txt` is a separate local input, not a TOML entity and not part of the catalog's source of truth. Each nonblank, non-comment line is one exact canonical ingredient ID. Lines starting with `#` after whitespace are comments; duplicates are ignored. Display names and aliases are not accepted as inventory identifiers.
+
+`Inventory` validates references and precomputes the parent categories that on-hand products satisfy. `can_make(recipe)` requires every ingredient or explicit alternative to be available. Parent matching is directional and does not follow substitutions. These files do not imply quantities, stock consumption, or automatic ingredient preparation.
+
+The CLI discovers `Inventory.txt` in the current working directory, independently of recipe and ingredient paths; its flags/environment can override or disable that file. Catalog validation never depends on inventory.

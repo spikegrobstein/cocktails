@@ -1,0 +1,34 @@
+//! Render the same command response as styled text, plain text, TOML, or JSON.
+
+use divebar::Catalog;
+
+use crate::Result;
+use format::OutputFormat;
+use response::Response;
+
+/// User-selectable output formats.
+pub(crate) mod format;
+/// Complete, unstyled human-readable record rendering.
+mod plain;
+/// Terminal-friendly box drawing and ANSI styling.
+mod pretty;
+/// Serializable command-result envelope.
+pub(crate) mod response;
+
+/// Render a response without writing to a stream.
+///
+/// Only pretty output can contain ANSI escapes. Serialization failures propagate
+/// to the executable's stderr/error handling instead of contaminating stdout.
+pub(crate) fn render(
+    response: &Response<'_>,
+    catalog: &Catalog,
+    format: OutputFormat,
+    color: bool,
+) -> Result<String> {
+    Ok(match format {
+        OutputFormat::Pretty => pretty::render(&plain::render(response, catalog), color),
+        OutputFormat::Plain => plain::render(response, catalog),
+        OutputFormat::Toml => toml::to_string_pretty(response)?,
+        OutputFormat::Json => serde_json::to_string_pretty(response)?,
+    })
+}

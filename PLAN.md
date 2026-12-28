@@ -9,7 +9,7 @@ Build a personal cocktail database with a normalized ingredient model and shared
 3. A Ratatui browser.
 4. A web frontend.
 
-Support searching by ingredient, keyword, and glass type, plus explainable recommendations for similar drinks. The collection is a recipe box, not an inventory system.
+Support searching by ingredient, keyword, and glass type, plus explainable recommendations for similar drinks. The collection is a recipe box; optional local inventory files filter availability without changing recipe definitions or tracking quantities.
 
 The Rust workspace lives in this repository alongside the recipe data. There are 100 recipes in `recipes/` and 87 ingredient definitions in `ingredients/`; see `FORMAT.md` for the current format.
 
@@ -19,8 +19,11 @@ The Rust workspace lives in this repository alongside the recipe data. There are
 * Documented `Ingredient`, `Recipe`, `RecipeIngredient`, `Substitution`, `Catalog`, and error types in separate modules.
 * TOML loading, semantic validation, and an immutable in-memory catalog with an exact ingredient-ID index, including explicit recipe alternatives.
 * Tests for serialization, validation, filesystem failures, index behavior, and the checked-in collection.
+* Shared ingredient text search and alias resolution, optional subtype expansion, fuzzy recipe-name search, and explainable weighted-overlap similarity.
+* A `divebar-cli` workspace member with the `divebar` executable, Clap derive subcommands, four output formats, full-catalog validation, overview stats, and optional inventory filtering.
+* Independent cwd-relative ingredient, recipe, and inventory paths with separate flags/environment overrides.
 
-Alias/category-aware search, keyword and glass search, similarity, and all three interfaces remain planned work.
+Glass metadata/search, richer flavor/structure/proportion similarity, the Ratatui interface, and the web interface remain planned work.
 
 ## Design principles
 
@@ -44,7 +47,7 @@ Suggested eventual workspace:
 Cargo.toml
 crates/
   divebar/               # Existing types, validation, TOML loading, and indexed catalog
-  cocktail-cli/          # clap CLI
+  divebar-cli/           # Existing Clap CLI and executable named divebar
   cocktail-tui/          # Ratatui application
   cocktail-web/          # Axum server and server-rendered pages
 ingredients/
@@ -185,28 +188,28 @@ Compute recipe-to-recipe similarity first, then group by drink and return the be
 
 Return a score breakdown and a plain-language explanation, such as “shares Campari and sweet vermouth; same stirred family; different base spirit.” Scores are ranking signals, not percentages of guaranteed similarity.
 
-Initially calculate candidates on demand; optimize or precompute only after measuring performance.
+Initially calculate candidates on demand; optimize or precompute only after measuring performance. The current implementation uses weighted ingredient overlap; the additional role/family/proportion signals above remain future enhancements.
 
 ## CLI shape
 
 Illustrative commands; finalize naming during implementation:
 
 ```sh
-cocktails search --ingredient gin --ingredient campari
-cocktails search --ingredient whiskey --match category
-cocktails search --ingredient bourbon --match related
-cocktails search --ingredient kahlua
-cocktails search --keyword bitter --glass rocks
-cocktails search --any-ingredient gin --any-ingredient tequila --exclude cream
-cocktails show boulevardier
-cocktails similar negroni --explain
-cocktails ingredients search "coffee liqeur"
-cocktails validate
+divebar ingredients list
+divebar ingredients search "coffee liqeur"
+divebar ingredients recipes campari
+divebar recipes using whiskey --include-subtypes
+divebar recipes list
+divebar recipes search negrnoi
+divebar recipes show boulevardier
+divebar recipes similar negroni
+divebar --output plain validate
+divebar overview
 ```
 
 Support readable terminal output and `--json` with actual arrays and nested records. Keep stdout machine-readable in JSON mode; diagnostics go to stderr. Define stable exit codes and deterministic tie-breaking.
 
-Specify a catalog/data directory via flag/environment/config, with a sensible local default. Report missing or invalid files clearly rather than initiating network access automatically.
+The implemented CLI uses independently configured `--ingredients-dir` and `--recipes-dir` paths, defaulting to cwd-relative directories. Optional `Inventory.txt` is discovered in cwd independently, with its own path and disable overrides. See README for the exact environment variables. Missing or invalid data never triggers automatic network access.
 
 ## Data acquisition and editing
 
@@ -312,4 +315,4 @@ Recommended defaults:
 4. **Existing recipes first; optional external import later.**
 5. **Server-rendered Rust web frontend first**, rather than a full client-side application.
 
-Confirm these choices before beginning the implementation. Authentication, inventory, shopping lists, nutrition, image hosting, account sync, and collaborative editing are outside the initial scope.
+Authentication, quantity-based stock management, shopping lists, nutrition, image hosting, account sync, and collaborative editing remain outside the initial scope. Optional inventory-based availability filtering is implemented.

@@ -1,0 +1,18 @@
+//! Top-level operations exposed by the executable.
+
+use clap::Subcommand;
+
+use super::{ingredients::Ingredients, recipes::Recipes};
+
+/// Subcommands that operate on ingredients, recipes, validation, or app statistics.
+#[derive(Debug, Subcommand)]
+pub(crate) enum Command {
+    /// List, search, and inspect ingredient definitions.
+    Ingredients(Ingredients),
+    /// List, search, and inspect cocktail recipes.
+    Recipes(Recipes),
+    /// Validate every TOML document and all cross-file ingredient references.
+    Validate,
+    /// Show application version and catalog statistics.
+    Overview,
+}

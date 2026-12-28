@@ -1,0 +1,62 @@
+//! Command-line application support for the `divebar` executable.
+//!
+//! The thin binary calls [`run`]. Command parsing and rendering live here so
+//! Rustdoc can document `divebar_cli` separately from the `divebar` domain library.
+
+#![deny(missing_docs)]
+
+use std::{
+    io::{self, Write},
+    process::ExitCode,
+};
+
+use divebar::Catalog;
+
+/// Derive-based command-line interface and subcommand implementations.
+mod cli;
+/// Human-readable and structured rendering of command results.
+mod output;
+
+/// Application result type retaining underlying library, serialization, and I/O errors.
+type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+
+/// Parse options, report failures on stderr, and preserve useful shell exit statuses.
+pub fn run() -> ExitCode {
+    let cli = match cli::Cli::try_from_args(std::env::args_os()) {
+        Ok(cli) => cli,
+        Err(error) => error.exit(),
+    };
+    match execute(cli) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error)
+            if error
+                .downcast_ref::<io::Error>()
+                .is_some_and(|error| error.kind() == io::ErrorKind::BrokenPipe) =>
+        {
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("divebar: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// Load a validated catalog, dispatch one command, and write only its result to stdout.
+fn execute(cli: cli::Cli) -> Result<()> {
+    let catalog = Catalog::from_directories(&cli.ingredients_dir, &cli.recipes_dir)?;
+    let inventory = if matches!(cli.command, cli::command::Command::Validate) {
+        None
+    } else {
+        cli::inventory::load(&cli, &catalog)?
+    };
+    let response = match cli.command {
+        cli::command::Command::Ingredients(args) => args.run(&catalog, inventory.as_ref())?,
+        cli::command::Command::Recipes(args) => args.run(&catalog, inventory.as_ref())?,
+        cli::command::Command::Validate => cli::validate::run(&catalog),
+        cli::command::Command::Overview => cli::overview::run(&catalog, inventory.as_ref()),
+    };
+    let rendered = output::render(&response, &catalog, cli.output, cli.color.enabled())?;
+    writeln!(io::stdout().lock(), "{rendered}")?;
+    Ok(())
+}

@@ -1,0 +1,68 @@
+//! Stable structured result envelopes for every successful CLI operation.
+
+use divebar::{Ingredient, Recipe, SimilarRecipe};
+use serde::Serialize;
+
+/// Command results shared by the four renderers; machine formats include `kind`.
+#[derive(Debug, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub(crate) enum Response<'a> {
+    /// An ingredient listing or search result, including an empty result set.
+    Ingredients {
+        /// Matching ingredient records in deterministic order.
+        ingredients: Vec<&'a Ingredient>,
+    },
+    /// One fully specified ingredient.
+    Ingredient {
+        /// Ingredient identity, relationships, and preparation instructions.
+        ingredient: &'a Ingredient,
+    },
+    /// A recipe listing or search result.
+    Recipes {
+        /// Matching complete recipes in deterministic order.
+        recipes: Vec<&'a Recipe>,
+    },
+    /// One recipe and its default similar-drink suggestions.
+    Recipe {
+        /// Complete single-drink recipe.
+        recipe: &'a Recipe,
+        /// Ranked related recipes with scores and explanations.
+        similar: Vec<SimilarRecipe<'a>>,
+        /// Whether supplies suffice when inventory filtering is active.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        available: Option<bool>,
+    },
+    /// Explicitly requested related drinks.
+    Similar {
+        /// Source recipe used to produce the recommendations.
+        recipe: &'a Recipe,
+        /// Ranked related recipes with scores and explanations.
+        similar: Vec<SimilarRecipe<'a>>,
+    },
+    /// A successful validation report; invalid catalogs return an error instead.
+    Validation {
+        /// Always true for a successfully constructed validation response.
+        valid: bool,
+        /// Number of validated cocktail recipes.
+        recipes: usize,
+        /// Number of validated ingredient definitions.
+        ingredients: usize,
+    },
+    /// Application identity and selected collection statistics.
+    Overview {
+        /// Executable name.
+        application: &'static str,
+        /// Version of the installed CLI crate.
+        version: &'static str,
+        /// Number of loaded cocktail recipes.
+        recipes: usize,
+        /// Number of loaded ingredient definitions.
+        ingredients: usize,
+        /// Number of makeable recipes, present only when inventory is active.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        available_recipes: Option<usize>,
+        /// Number of explicit on-hand IDs, present only when inventory is active.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        inventory_items: Option<usize>,
+    },
+}
