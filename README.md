@@ -340,6 +340,8 @@ Start with ingredients on the left and ingredient information on the right. Pres
 
 A context-sensitive key legend stays at the bottom. Searches include fuzzy names, ingredient aliases, category relationships, and directional substitution suggestions; these are discovery aids, **not** ingredient equivalence or proof of availability. Recipe searches also match their ingredients and explicit alternatives. Results retain the selected name/count ordering. Each list keeps its own search and sorting state.
 
+Detail panels and full-screen recipes emphasize titles and section headings in bold, with colored headings and inventory status. `--color never` keeps bold emphasis without setting foreground/background colors.
+
 Ingredient sorting cycles between name and drink-use count; recipe sorting cycles between name and ingredient count, since recipes have no usage-history data. Counts sort highest first by default; `S` reverses. Availability and subtype settings affect ingredient use counts. More useful future sorts would be missing-supply count and similarity to a selected drink; preparation time would need additional metadata.
 
 ### Running commands

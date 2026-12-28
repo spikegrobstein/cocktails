@@ -3,7 +3,89 @@
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use divebar::{Catalog, Ingredient, Inventory, Recipe};
 use divebar_tui::{App, Mode, SortOrder};
-use ratatui::{Terminal, backend::TestBackend, style::Color};
+use ratatui::{
+    Terminal,
+    backend::TestBackend,
+    style::{Color, Modifier},
+};
+
+/// Check a detail label's rendered cells, not just its unstyled text.
+fn assert_detail_style(app: &mut App, label: &str, tone: Color, bold: bool) {
+    let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
+    terminal.draw(|frame| app.draw(frame)).unwrap();
+    let buffer = terminal.backend().buffer();
+
+    // Details occupy the right pane (or the whole screen in a modal).
+    let start = if app.modal_recipe().is_some() { 1 } else { 47 };
+    for y in 3..38 {
+        let row: String = (start..119).map(|x| buffer[(x, y)].symbol()).collect();
+
+        if let Some(offset) = row.find(label) {
+            let x = start + row[..offset].chars().count() as u16;
+            let cell = &buffer[(x, y)];
+            assert_eq!(cell.fg, tone, "{label}");
+            assert_eq!(cell.modifier.contains(Modifier::BOLD), bold, "{label}");
+            return;
+        }
+    }
+
+    panic!("detail label {label:?} not visible");
+}
+
+/// Ingredient, recipe, and modal details use semantic emphasis in both themes.
+#[test]
+fn rich_detail_styles_and_monochrome() {
+    for color in [false, true] {
+        let catalog = catalog();
+        let inventory = Inventory::from_text("gin", &catalog).unwrap();
+        let mut app = App::new(catalog, Some(inventory), color);
+        key(&mut app, KeyCode::Char('a'));
+        ingredient(&mut app, "bourbon");
+
+        assert_detail_style(
+            &mut app,
+            "Bourbon",
+            if color { Color::Yellow } else { Color::Reset },
+            true,
+        );
+        assert_detail_style(
+            &mut app,
+            "Categories",
+            if color { Color::Cyan } else { Color::Reset },
+            true,
+        );
+        assert_detail_style(
+            &mut app,
+            "ID: bourbon",
+            if color { Color::Gray } else { Color::Reset },
+            false,
+        );
+
+        key(&mut app, KeyCode::Char('2'));
+        search(&mut app, "gin-sipper");
+        key(&mut app, KeyCode::Char('a'));
+        assert_detail_style(
+            &mut app,
+            "Inventory: available",
+            if color { Color::Green } else { Color::Reset },
+            true,
+        );
+        assert_detail_style(
+            &mut app,
+            "Instructions",
+            if color { Color::Cyan } else { Color::Reset },
+            true,
+        );
+
+        key(&mut app, KeyCode::Enter);
+        assert_detail_style(
+            &mut app,
+            "Ingredients",
+            if color { Color::Cyan } else { Color::Reset },
+            true,
+        );
+    }
+}
 
 /// Construct a small, relationship-rich catalog with long details for scroll tests.
 fn catalog() -> Catalog {

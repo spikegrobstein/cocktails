@@ -53,7 +53,12 @@ impl App {
 
         if let Some(recipe) = self.modal_recipe() {
             let title = format!("{} [{}] · Esc to close", recipe.name, recipe.id);
-            let lines = details::recipe(&self.catalog, recipe, self.effective_inventory());
+            let lines = details::recipe(
+                &self.catalog,
+                recipe,
+                self.effective_inventory(),
+                self.color,
+            );
             let modal_area = Rect::new(
                 area.x,
                 area.y,
@@ -85,6 +90,7 @@ impl App {
                             ingredient,
                             self.use_counts[index],
                             self.include_subtypes,
+                            self.color,
                         )
                     })
                     .unwrap_or_else(|| {
@@ -234,8 +240,8 @@ fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
 }
 
 /// Build current recipe text or actionable guidance for an empty scoped result list.
-fn recipe_lines(app: &App) -> Vec<String> {
-    app.selected_recipe().map(|recipe| details::recipe(&app.catalog, recipe, app.effective_inventory()))
+fn recipe_lines(app: &App) -> Vec<Line<'static>> {
+    app.selected_recipe().map(|recipe| details::recipe(&app.catalog, recipe, app.effective_inventory(), app.color))
         .unwrap_or_else(|| vec![
             "No recipes match.".into(),
             "Press / to edit the filter, Esc to clear/go back, or a to toggle loaded inventory.".into(),
@@ -243,10 +249,16 @@ fn recipe_lines(app: &App) -> Vec<String> {
 }
 
 /// Wrap complete details into known-length lines and clamp the current viewport.
-fn draw_details(frame: &mut Frame<'_>, area: Rect, title: &str, lines: Vec<String>, app: &mut App) {
+fn draw_details(
+    frame: &mut Frame<'_>,
+    area: Rect,
+    title: &str,
+    lines: Vec<Line<'static>>,
+    app: &mut App,
+) {
     let width = usize::from(area.width.saturating_sub(2).max(1));
     let height = usize::from(area.height.saturating_sub(2));
-    let lines = wrapped(&lines, width);
+    let lines = wrapped_details(lines, width);
     let maximum = u16::try_from(lines.len().saturating_sub(height)).unwrap_or(u16::MAX);
 
     if let Some(modal) = &mut app.modal {
@@ -264,6 +276,29 @@ fn draw_details(frame: &mut Frame<'_>, area: Rect, title: &str, lines: Vec<Strin
         .scroll((app.scroll_offset(), 0));
 
     frame.render_widget(text, area);
+}
+
+/// Wrap semantic detail lines while retaining their styles and exact scroll extents.
+///
+/// Detail lines use line-level styles; text wrapping never interprets catalog text
+/// as markup or guesses whether a user-supplied string is a heading.
+fn wrapped_details(lines: Vec<Line<'static>>, width: usize) -> Vec<Line<'static>> {
+    lines
+        .into_iter()
+        .flat_map(|line| {
+            let text = line.to_string();
+            let style = line.style;
+
+            if text.is_empty() {
+                vec![Line::default()]
+            } else {
+                textwrap::wrap(&text, width.max(1))
+                    .into_iter()
+                    .map(|part| Line::styled(part.into_owned(), style))
+                    .collect()
+            }
+        })
+        .collect()
 }
 
 /// Render the editable search field and keep its cursor visible for long Unicode queries.
@@ -376,5 +411,28 @@ fn selection(color: bool) -> Style {
             .add_modifier(Modifier::BOLD)
     } else {
         Style::default().add_modifier(Modifier::REVERSED)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    //! Regression checks for styling across wrapped detail lines.
+
+    use super::*;
+
+    /// Every continuation keeps emphasis; wrapping does not lose text or line count.
+    #[test]
+    fn detail_wrapping_preserves_style() {
+        let style = Style::default()
+            .fg(Color::Yellow)
+            .add_modifier(Modifier::BOLD);
+        let lines = wrapped_details(vec![Line::styled("Long ingredient title", style)], 10);
+
+        assert_eq!(lines.len(), 3);
+        assert!(lines.iter().all(|line| line.style == style));
+        assert_eq!(
+            lines.iter().map(ToString::to_string).collect::<Vec<_>>(),
+            ["Long", "ingredient", "title"]
+        );
     }
 }
