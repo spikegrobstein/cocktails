@@ -10,16 +10,22 @@ use command::Command;
 
 /// Terminal color policy shared by help and pretty output.
 pub(crate) mod color_mode;
+
 /// Top-level subcommand variants.
 pub(crate) mod command;
+
 /// Ingredient listing, text search, details, and recipe lookup.
 mod ingredients;
+
 /// Optional inventory-file discovery and supply filtering.
 pub(crate) mod inventory;
+
 /// Application and collection statistics.
 pub(crate) mod overview;
+
 /// Cocktail listing, fuzzy name search, details, and related drinks.
 mod recipes;
+
 /// Catalog validation reporting.
 pub(crate) mod validate;
 
@@ -36,6 +42,7 @@ pub(crate) struct Cli {
         default_value = "ingredients"
     )]
     pub(crate) ingredients_dir: PathBuf,
+
     /// Cocktail recipes directory, relative to the current working directory.
     #[arg(
         long,
@@ -44,18 +51,23 @@ pub(crate) struct Cli {
         default_value = "recipes"
     )]
     pub(crate) recipes_dir: PathBuf,
+
     /// Inventory file (default: Inventory.txt in the current directory, if present).
     #[arg(long, global = true, env = "DIVEBAR_INVENTORY_FILE")]
     pub(crate) inventory_file: Option<PathBuf>,
+
     /// Ignore inventory files and show the full collection.
     #[arg(long, global = true, env = "DIVEBAR_NO_INVENTORY")]
     pub(crate) no_inventory: bool,
+
     /// Result format; JSON, TOML, and plain output never contain terminal styling.
     #[arg(long, short = 'o', global = true, value_enum, default_value_t = OutputFormat::Pretty)]
     pub(crate) output: OutputFormat,
+
     /// Color policy for help and pretty output.
     #[arg(long, global = true, value_enum, default_value_t = ColorMode::Auto)]
     pub(crate) color: ColorMode,
+
     /// Operation to perform on the catalog.
     #[command(subcommand)]
     pub(crate) command: Command,
@@ -72,6 +84,7 @@ impl Cli {
         let args: Vec<OsString> = args.into_iter().map(Into::into).collect();
         let color = help_color(&args);
         let matches = Self::command().color(color).try_get_matches_from(args)?;
+
         Self::from_arg_matches(&matches)
     }
 }
@@ -79,6 +92,7 @@ impl Cli {
 /// Give help headings, usage, literals, and placeholders distinct terminal colors.
 fn help_styles() -> clap::builder::Styles {
     use anstyle::{AnsiColor, Effects};
+
     clap::builder::Styles::styled()
         .header(AnsiColor::Magenta.on_default() | Effects::BOLD)
         .usage(AnsiColor::Cyan.on_default() | Effects::BOLD)
@@ -93,16 +107,19 @@ fn help_styles() -> clap::builder::Styles {
 fn help_color(args: &[OsString]) -> clap::ColorChoice {
     let mut color = clap::ColorChoice::Auto;
     let mut args = args.iter().skip(1).peekable();
+
     while let Some(arg) = args.next() {
         if arg == "--" {
             break;
         }
+
         let value = if arg == "--color" {
             args.peek().and_then(|value| value.to_str())
         } else {
             arg.to_str()
                 .and_then(|value| value.strip_prefix("--color="))
         };
+
         match value {
             Some("always") => color = clap::ColorChoice::Always,
             Some("never") => color = clap::ColorChoice::Never,
@@ -110,5 +127,6 @@ fn help_color(args: &[OsString]) -> clap::ColorChoice {
             _ => {}
         }
     }
+
     color
 }

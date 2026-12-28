@@ -10,6 +10,7 @@ use crate::{Result, output::response::Response};
 pub(crate) struct UsedBy {
     /// Ingredient ID, name, or alias.
     ingredient: String,
+
     /// Include subtypes, such as bourbon and Scotch for whiskey.
     #[arg(long)]
     include_subtypes: bool,
@@ -30,11 +31,13 @@ impl UsedBy {
                 self.ingredient
             ))
         })?;
+
         let recipes = if self.include_subtypes {
             catalog.recipes_in_category(&ingredient.id)
         } else {
             catalog.recipes_by_ingredient(&ingredient.id).collect()
         };
+
         Ok(Response::Recipes {
             recipes: recipes
                 .into_iter()

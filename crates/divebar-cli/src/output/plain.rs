@@ -19,6 +19,7 @@ pub(super) fn render(response: &Response<'_>, catalog: &Catalog, pretty: bool) -
             histogram,
         } => {
             let mut lines = vec![format!("Ingredients ({})", ingredients.len())];
+
             if *histogram && !ingredients.is_empty() {
                 lines.extend(render_histogram(ingredients, pretty));
             } else {
@@ -31,15 +32,18 @@ pub(super) fn render(response: &Response<'_>, catalog: &Catalog, pretty: bool) -
             if ingredients.is_empty() {
                 lines.push("No ingredients found.".into());
             }
+
             lines.join("\n")
         }
         Response::Ingredient { ingredient } => render_ingredient(ingredient, catalog),
         Response::Recipes { recipes } => {
             let mut lines = vec![format!("Recipes ({})", recipes.len())];
+
             lines.extend(recipes.iter().map(|r| format!("{} [{}]", r.name, r.id)));
             if recipes.is_empty() {
                 lines.push("No recipes found.".into());
             }
+
             lines.join("\n")
         }
         Response::Recipe {
@@ -48,6 +52,7 @@ pub(super) fn render(response: &Response<'_>, catalog: &Catalog, pretty: bool) -
             available,
         } => {
             let mut text = render_recipe(recipe, catalog);
+
             if let Some(available) = available {
                 text.push_str(if *available {
                     "\n\nInventory: available"
@@ -59,6 +64,7 @@ pub(super) fn render(response: &Response<'_>, catalog: &Catalog, pretty: bool) -
                 text.push_str("\n\n");
                 text.push_str(&render_similar(similar));
             }
+
             text
         }
         Response::Similar { recipe, similar } => {
@@ -168,6 +174,7 @@ fn render_recipe(recipe: &Recipe, catalog: &Catalog) -> String {
         lines.push(description.clone());
     }
     lines.extend(["".into(), "Ingredients".into()]);
+
     for ingredient in &recipe.ingredients {
         let mut line = format!(
             "- {} {} {}",
@@ -188,15 +195,18 @@ fn render_recipe(recipe: &Recipe, catalog: &Catalog) -> String {
         }
         lines.push(line);
     }
+
     append_steps(&mut lines, &recipe.instructions);
     append_list(&mut lines, "Notes", &recipe.notes);
     append_list(&mut lines, "Sources", &recipe.sources);
+
     lines.join("\n")
 }
 
 /// Render ingredient identity, parents, aliases, notes, substitutions, and preparation.
 fn render_ingredient(ingredient: &Ingredient, catalog: &Catalog) -> String {
     let mut lines = vec![format!("{} [{}]", ingredient.name, ingredient.id)];
+
     if let Some(description) = &ingredient.description {
         lines.push(description.clone());
     }
@@ -207,6 +217,7 @@ fn render_ingredient(ingredient: &Ingredient, catalog: &Catalog) -> String {
         .map(|id| format!("{} [{id}]", display_name(catalog, id)))
         .collect();
     append_list(&mut lines, "Categories", &parents);
+
     append_list(&mut lines, "Notes", &ingredient.notes);
     if !ingredient.instructions.is_empty() {
         append_steps(&mut lines, &ingredient.instructions);

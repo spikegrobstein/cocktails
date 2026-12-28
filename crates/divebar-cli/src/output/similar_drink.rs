@@ -8,10 +8,13 @@ use serde::Serialize;
 pub(crate) struct SimilarDrink<'a> {
     /// Stable identifier usable with `recipes show`.
     pub(crate) id: &'a str,
+
     /// Human-readable cocktail name.
     pub(crate) name: &'a str,
+
     /// Weighted ingredient-overlap score, not a probability.
     pub(crate) score: f64,
+
     /// Explanations included only when explicitly requested.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub(crate) reasons: Vec<String>,

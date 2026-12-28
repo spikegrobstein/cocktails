@@ -12,10 +12,13 @@ pub(crate) fn load(cli: &Cli, catalog: &Catalog) -> Result<Option<Inventory>> {
     if cli.no_inventory {
         return Ok(None);
     }
+
     if let Some(path) = &cli.inventory_file {
         return Ok(Some(Inventory::from_file(path, catalog)?));
     }
+
     let path = std::path::PathBuf::from("Inventory.txt");
+
     match std::fs::metadata(&path) {
         Ok(_) => Ok(Some(Inventory::from_file(path, catalog)?)),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),

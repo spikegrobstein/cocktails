@@ -31,22 +31,31 @@
 
 /// Catalog construction, validation, TOML loading, and indexed lookup.
 mod catalog;
+
 /// Errors reported by catalog construction and loading.
 mod catalog_error;
+
 /// Canonical ingredient definitions and preparation metadata.
 mod ingredient;
+
 /// Optional on-hand supplies and directional category-aware availability matching.
 mod inventory;
+
 /// Ingredient resolution, text search, and fuzzy recipe-name queries.
 mod query;
+
 /// Single-drink recipes and their ordered preparation steps.
 mod recipe;
+
 /// Measured ingredient requirements within recipes.
 mod recipe_ingredient;
+
 /// A scored, explained reference to a related recipe.
 mod similar_recipe;
+
 /// Explainable ingredient-overlap ranking between recipes.
 mod similarity;
+
 /// Contextual, directed ingredient substitution advice.
 mod substitution;
 

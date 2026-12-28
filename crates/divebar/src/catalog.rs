@@ -20,8 +20,10 @@ use crate::{CatalogError, Ingredient, Recipe};
 pub struct Catalog {
     /// Ingredient definitions in caller-supplied or filename-sorted load order.
     ingredients: Vec<Ingredient>,
+
     /// Recipes in caller-supplied or filename-sorted load order.
     recipes: Vec<Recipe>,
+
     /// Exact ingredient IDs mapped to unique recipe positions in recipe order.
     ingredient_index: HashMap<String, Vec<usize>>,
 }
@@ -41,6 +43,7 @@ impl Catalog {
     /// missing/blank instructions, invalid decimal amounts, or unsupported units.
     pub fn new(ingredients: Vec<Ingredient>, recipes: Vec<Recipe>) -> Result<Self, CatalogError> {
         let mut ingredient_ids = HashSet::new();
+
         for ingredient in &ingredients {
             validate_identity(&ingredient.id, &ingredient.name)?;
             if !ingredient_ids.insert(ingredient.id.as_str()) {
@@ -67,11 +70,14 @@ impl Catalog {
 
         let mut recipe_ids = HashSet::new();
         let mut ingredient_index: HashMap<String, Vec<usize>> = HashMap::new();
+
         for (position, recipe) in recipes.iter().enumerate() {
             validate_identity(&recipe.id, &recipe.name)?;
+
             if !recipe_ids.insert(recipe.id.as_str()) {
                 return invalid(format!("duplicate recipe ID: {}", recipe.id));
             }
+
             if recipe.ingredients.is_empty()
                 || recipe.ingredients.len() > 6
                 || recipe.instructions.is_empty()
@@ -86,6 +92,7 @@ impl Catalog {
                 ));
             }
             let mut indexed = HashSet::new();
+
             for item in &recipe.ingredients {
                 if !valid_amount(&item.amount) {
                     return invalid(format!(
@@ -196,12 +203,14 @@ fn invalid<T>(message: String) -> Result<T, CatalogError> {
 /// would make lookups ambiguous. Products must remain separate from their categories.
 fn validate_ingredient_names(ingredients: &[Ingredient]) -> Result<(), CatalogError> {
     let mut identities: HashMap<String, &str> = HashMap::new();
+
     for ingredient in ingredients {
         for text in std::iter::once(&ingredient.id)
             .chain(std::iter::once(&ingredient.name))
             .chain(&ingredient.aliases)
         {
             let key = crate::query::normalize(text).replace(' ', "");
+
             if key.is_empty() {
                 return invalid(format!(
                     "ingredient {} has a blank name or alias",
@@ -264,6 +273,7 @@ fn valid_amount(amount: &str) -> bool {
     let mut parts = amount.split('.');
     let whole = parts.next().unwrap_or_default();
     let decimal = parts.next();
+
     !whole.is_empty()
         && whole.bytes().all(|b| b.is_ascii_digit())
         && decimal.is_none_or(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
@@ -281,6 +291,7 @@ fn validate_parent_graph(ingredients: &[Ingredient]) -> Result<(), CatalogError>
         .map(|i| (i.id.as_str(), i.parents.len()))
         .collect();
     let mut children: HashMap<&str, Vec<&str>> = HashMap::new();
+
     for ingredient in ingredients {
         for parent in &ingredient.parents {
             children.entry(parent).or_default().push(&ingredient.id);
@@ -291,8 +302,10 @@ fn validate_parent_graph(ingredients: &[Ingredient]) -> Result<(), CatalogError>
         .filter_map(|(&id, &count)| (count == 0).then_some(id))
         .collect();
     let mut visited = 0;
+
     while let Some(id) = ready.pop() {
         visited += 1;
+
         for child in children.get(id).into_iter().flatten() {
             let count = remaining
                 .get_mut(child)
@@ -331,6 +344,7 @@ fn load_directory<T: DeserializeOwned>(
     });
     paths.sort();
     let mut values = Vec::with_capacity(paths.len());
+
     for path in paths {
         let text = fs::read_to_string(&path).map_err(|source| CatalogError::Read {
             path: path.clone(),

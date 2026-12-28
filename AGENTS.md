@@ -12,6 +12,8 @@ The root is a Cargo workspace. Put each crate under `crates/`; the library is `d
 * The CLI interface belongs in `cli.rs`; subcommands belong under `cli/`, each in its own named module, with supporting files in its named directory.
 * Use Clap's derive interface and subcommands.
 * Fully document every module, type, enum variant, field, function, method, and private helper with useful Rustdoc. Keep `deny(missing_docs)` enabled for public APIs.
+* Use readable vertical spacing: leave a blank line between documented struct fields, enum variants, and module declarations. Keep attributes with the item they describe.
+* Separate logical steps inside functions with blank lines (setup, guards, transformations, sorting, output). Group closely related assignments, but avoid walls of uninterrupted code. `cargo fmt` preserves intentional blank lines; it is not a substitute for this readability pass.
 * Document errors, matching semantics, ordering, and non-obvious constraints. Do not claim that category membership or substitution means ingredient identity.
 * Keep indexed catalog data immutable after construction, or explicitly rebuild indexes when adding mutation.
 * Use libraries for terminal styling; plain, JSON, and TOML output must never contain ANSI escapes. Make color controllable and handle redirected output sensibly.

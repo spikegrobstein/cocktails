@@ -10,23 +10,30 @@ use crate::Substitution;
 pub struct Ingredient {
     /// Stable kebab-case identifier, matching the ingredient file's stem.
     pub id: String,
+
     /// Human-readable display name, including capitalization and accents.
     pub name: String,
+
     /// Equivalent lookup names and curated spelling variants, not substitutions.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub aliases: Vec<String>,
+
     /// IDs of broader categories; all references must exist and form an acyclic graph.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub parents: Vec<String>,
+
     /// Optional short description of the ingredient, product, or category.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+
     /// Usage advice, safety information, or product-specific cautions.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub notes: Vec<String>,
+
     /// Directed substitution suggestions that require contextual consideration.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub substitutions: Vec<Substitution>,
+
     /// Ordered preparation instructions for ingredients such as syrups.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub instructions: Vec<String>,

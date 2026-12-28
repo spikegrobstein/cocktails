@@ -8,14 +8,19 @@ use response::Response;
 
 /// User-selectable output formats.
 pub(crate) mod format;
+
 /// Ingredient listing records with optional recipe-use counts.
 pub(crate) mod ingredient_listing;
+
 /// Complete, unstyled human-readable record rendering.
 mod plain;
+
 /// Terminal-friendly box drawing and ANSI styling.
 mod pretty;
+
 /// Serializable command-result envelope.
 pub(crate) mod response;
+
 /// Compact similar-drink identities and optionally requested explanations.
 pub(crate) mod similar_drink;
 

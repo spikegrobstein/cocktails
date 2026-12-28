@@ -8,10 +8,13 @@ use command::IngredientCommand;
 
 /// Ingredient-specific subcommand variants.
 mod command;
+
 /// Reusable histogram and ordering arguments for listing and searching.
 mod list_options;
+
 /// Supported ingredient sort modes.
 mod sort;
+
 /// Shared options for finding drinks using an ingredient.
 pub(crate) mod used_by;
 

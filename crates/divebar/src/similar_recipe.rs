@@ -9,8 +9,10 @@ use crate::Recipe;
 pub struct SimilarRecipe<'a> {
     /// Related recipe; never the source recipe itself.
     pub recipe: &'a Recipe,
+
     /// Weighted overlap score between zero and one, not a probability.
     pub score: f64,
+
     /// Explanations identifying the exact shared ingredient display names.
     pub reasons: Vec<String>,
 }

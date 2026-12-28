@@ -16,6 +16,7 @@ use crate::{Catalog, CatalogError, Recipe};
 pub struct Inventory {
     /// Explicit on-hand identifiers in stable sorted order.
     ingredient_ids: BTreeSet<String>,
+
     /// On-hand IDs plus all ancestor categories, precomputed for fast filtering.
     available_ids: HashSet<String>,
 }
@@ -30,11 +31,14 @@ impl Inventory {
     /// Returns [`CatalogError::InvalidData`] with a line number for an unknown ID.
     pub fn from_text(text: &str, catalog: &Catalog) -> Result<Self, CatalogError> {
         let mut ingredient_ids = BTreeSet::new();
+
         for (index, line) in text.lines().enumerate() {
             let id = line.trim();
+
             if id.is_empty() || id.starts_with('#') {
                 continue;
             }
+
             if !catalog
                 .ingredients()
                 .iter()
@@ -47,20 +51,24 @@ impl Inventory {
             }
             ingredient_ids.insert(id.to_owned());
         }
+
         let mut available_ids: HashSet<_> = ingredient_ids.iter().cloned().collect();
         let mut pending: Vec<_> = ingredient_ids.iter().cloned().collect();
+
         while let Some(id) = pending.pop() {
             let ingredient = catalog
                 .ingredients()
                 .iter()
                 .find(|ingredient| ingredient.id == id)
                 .expect("inventory references were validated");
+
             for parent in &ingredient.parents {
                 if available_ids.insert(parent.clone()) {
                     pending.push(parent.clone());
                 }
             }
         }
+
         Ok(Self {
             ingredient_ids,
             available_ids,
@@ -75,10 +83,12 @@ impl Inventory {
     /// data error with the file path and line number for unknown ingredient IDs.
     pub fn from_file(path: impl AsRef<Path>, catalog: &Catalog) -> Result<Self, CatalogError> {
         let path = path.as_ref();
+
         let text = fs::read_to_string(path).map_err(|source| CatalogError::Read {
             path: path.to_owned(),
             source,
         })?;
+
         Self::from_text(&text, catalog)
             .map_err(|error| CatalogError::InvalidData(format!("{}: {error}", path.display())))
     }

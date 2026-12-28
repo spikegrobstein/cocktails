@@ -19,22 +19,29 @@ impl Catalog {
         let Some(source) = self.recipe(query) else {
             return Vec::new();
         };
+
         if limit == 0 {
             return Vec::new();
         }
+
         let mut frequencies: HashMap<&str, usize> = HashMap::new();
+
         for recipe in self.recipes() {
             for id in ingredient_ids(recipe) {
                 *frequencies.entry(id).or_default() += 1;
             }
         }
+
         let source_ids = ingredient_ids(source);
+
         let weight = |id: &str| {
             1.0 + ((self.recipes().len() as f64 + 1.0)
                 / (*frequencies.get(id).unwrap_or(&0) as f64 + 1.0))
                 .ln()
         };
+
         let mut matches = Vec::new();
+
         for candidate in self
             .recipes()
             .iter()
@@ -42,11 +49,14 @@ impl Catalog {
         {
             let candidate_ids = ingredient_ids(candidate);
             let shared: Vec<_> = source_ids.intersection(&candidate_ids).copied().collect();
+
             if shared.is_empty() {
                 continue;
             }
+
             let shared_weight: f64 = shared.iter().map(|id| weight(id)).sum();
             let union_weight: f64 = source_ids.union(&candidate_ids).map(|id| weight(id)).sum();
+
             let names: Vec<_> = shared
                 .iter()
                 .map(|id| {
@@ -56,19 +66,23 @@ impl Catalog {
                         .map_or(*id, |ingredient| ingredient.name.as_str())
                 })
                 .collect();
+
             matches.push(SimilarRecipe {
                 recipe: candidate,
                 score: shared_weight / union_weight,
                 reasons: vec![format!("Shares {}", names.join(", "))],
             });
         }
+
         matches.sort_by(|left, right| {
             right
                 .score
                 .total_cmp(&left.score)
                 .then_with(|| left.recipe.id.cmp(&right.recipe.id))
         });
+
         matches.truncate(limit);
+
         matches
     }
 }

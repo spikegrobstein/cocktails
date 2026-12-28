@@ -14,6 +14,7 @@ use divebar::Catalog;
 
 /// Derive-based command-line interface and subcommand implementations.
 mod cli;
+
 /// Human-readable and structured rendering of command results.
 mod output;
 
@@ -26,6 +27,7 @@ pub fn run() -> ExitCode {
         Ok(cli) => cli,
         Err(error) => error.exit(),
     };
+
     match execute(cli) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error)
@@ -45,18 +47,23 @@ pub fn run() -> ExitCode {
 /// Load a validated catalog, dispatch one command, and write only its result to stdout.
 fn execute(cli: cli::Cli) -> Result<()> {
     let catalog = Catalog::from_directories(&cli.ingredients_dir, &cli.recipes_dir)?;
+
     let inventory = if matches!(cli.command, cli::command::Command::Validate) {
         None
     } else {
         cli::inventory::load(&cli, &catalog)?
     };
+
     let response = match cli.command {
         cli::command::Command::Ingredients(args) => args.run(&catalog, inventory.as_ref())?,
         cli::command::Command::Recipes(args) => args.run(&catalog, inventory.as_ref())?,
         cli::command::Command::Validate => cli::validate::run(&catalog),
         cli::command::Command::Overview => cli::overview::run(&catalog, inventory.as_ref()),
     };
+
     let rendered = output::render(&response, &catalog, cli.output, cli.color.enabled())?;
+
     writeln!(io::stdout().lock(), "{rendered}")?;
+
     Ok(())
 }

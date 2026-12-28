@@ -11,11 +11,13 @@ pub(super) fn render(text: &str, color: bool) -> String {
     let border = AnsiColor::Cyan.on_default();
     let heading = AnsiColor::Magenta.on_default() | Effects::BOLD;
     let title = AnsiColor::Green.on_default() | Effects::BOLD;
+
     let mut lines = vec![paint(
         &format!("╭─ DIVEBAR {}╮", "─".repeat(64)),
         border,
         color,
     )];
+
     for (index, line) in text.lines().enumerate() {
         if line.is_empty() {
             lines.push(format!(
@@ -26,8 +28,10 @@ pub(super) fn render(text: &str, color: bool) -> String {
             ));
             continue;
         }
+
         for segment in textwrap::wrap(line, 72) {
             let padding = 72_usize.saturating_sub(UnicodeWidthStr::width(segment.as_ref()));
+
             let style = if index == 0 {
                 title
             } else if !line.is_empty()
@@ -38,6 +42,7 @@ pub(super) fn render(text: &str, color: bool) -> String {
             } else {
                 Style::new()
             };
+
             lines.push(format!(
                 "{} {}{} {}",
                 paint("│", border, color),

@@ -10,19 +10,23 @@ pub enum CatalogError {
     Read {
         /// Directory or file being read.
         path: PathBuf,
+
         /// Underlying filesystem error, available through the error source chain.
         #[source]
         source: std::io::Error,
     },
+
     /// A TOML document did not match the expected data structure.
     #[error("could not parse {path}: {source}")]
     Parse {
         /// TOML file containing the parse or deserialization failure.
         path: PathBuf,
+
         /// Underlying TOML error, including document location where available.
         #[source]
         source: toml::de::Error,
     },
+
     /// Data parsed successfully but violated an identity, quantity, or reference rule.
     #[error("invalid catalog: {0}")]
     InvalidData(String),

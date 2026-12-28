@@ -9,8 +9,10 @@ use clap::ValueEnum;
 pub(crate) enum ColorMode {
     /// Enable styling on a terminal unless NO_COLOR is set.
     Auto,
+
     /// Enable styling even when redirected.
     Always,
+
     /// Disable ANSI styling.
     Never,
 }

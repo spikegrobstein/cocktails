@@ -9,10 +9,13 @@ use super::{ingredients::Ingredients, recipes::Recipes};
 pub(crate) enum Command {
     /// List, search, and inspect ingredient definitions.
     Ingredients(Ingredients),
+
     /// List, search, and inspect cocktail recipes.
     Recipes(Recipes),
+
     /// Validate every TOML document and all cross-file ingredient references.
     Validate,
+
     /// Show application version and catalog statistics.
     Overview,
 }

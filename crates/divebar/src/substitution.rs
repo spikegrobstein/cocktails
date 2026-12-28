@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 pub struct Substitution {
     /// ID of the ingredient suggested in place of the containing ingredient.
     pub ingredient: String,
+
     /// Context, limitations, and balancing advice for the proposed replacement.
     pub notes: String,
 }

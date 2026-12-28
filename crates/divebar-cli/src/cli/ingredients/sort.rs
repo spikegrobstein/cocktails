@@ -7,8 +7,10 @@ use clap::ValueEnum;
 pub(crate) enum IngredientSort {
     /// Display names A–Z, ignoring case and accents.
     Alpha,
+
     /// Display names Z–A, ignoring case and accents.
     Reversed,
+
     /// Most-used first, breaking count ties alphabetically.
     Use,
 }
