@@ -5,7 +5,7 @@ use std::path::PathBuf;
 /// A load or validation failure, including its source file where available.
 #[derive(Debug, thiserror::Error)]
 pub enum CatalogError {
-    /// Reading a data directory, directory entry, or TOML file failed.
+    /// Reading a data directory, directory entry, TOML file, or inventory file failed.
     #[error("could not read {path}: {source}")]
     Read {
         /// Directory or file being read.

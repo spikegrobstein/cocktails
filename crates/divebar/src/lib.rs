@@ -1,9 +1,10 @@
 //! Cocktail recipes and ingredients backed by human-readable TOML files.
 //!
 //! [`Catalog`] loads and validates a collection, then indexes its recipes by exact
-//! ingredient ID. Explicit recipe alternatives are indexed too; aliases, broader
-//! categories, and general substitutions are data for future query layers, not
-//! implicit search expansion.
+//! ingredient ID. Explicit recipe alternatives are indexed too. Separate query
+//! methods resolve ingredient aliases, optionally include category descendants,
+//! search recipe names fuzzily, and suggest similar drinks with explanations.
+//! General substitutions never expand exact ingredient searches implicitly.
 //!
 //! Every [`Recipe`] makes one drink. Amounts remain positive decimal strings in
 //! [`RecipeIngredient`] so loaders do not introduce floating-point rounding and
@@ -34,16 +35,26 @@ mod catalog;
 mod catalog_error;
 /// Canonical ingredient definitions and preparation metadata.
 mod ingredient;
+/// Optional on-hand supplies and directional category-aware availability matching.
+mod inventory;
+/// Ingredient resolution, text search, and fuzzy recipe-name queries.
+mod query;
 /// Single-drink recipes and their ordered preparation steps.
 mod recipe;
 /// Measured ingredient requirements within recipes.
 mod recipe_ingredient;
+/// A scored, explained reference to a related recipe.
+mod similar_recipe;
+/// Explainable ingredient-overlap ranking between recipes.
+mod similarity;
 /// Contextual, directed ingredient substitution advice.
 mod substitution;
 
 pub use catalog::Catalog;
 pub use catalog_error::CatalogError;
 pub use ingredient::Ingredient;
+pub use inventory::Inventory;
 pub use recipe::Recipe;
 pub use recipe_ingredient::RecipeIngredient;
+pub use similar_recipe::SimilarRecipe;
 pub use substitution::Substitution;

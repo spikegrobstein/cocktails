@@ -132,3 +132,19 @@ fn empty_directories_load() {
     assert!(catalog.ingredients().is_empty());
     assert!(catalog.recipes().is_empty());
 }
+
+/// Source directories may be supplied from unrelated parent directories.
+#[test]
+fn independently_configured_directories_load() {
+    let first = fixture();
+    let second = fixture();
+    write_ingredient(first.path(), "gin");
+    write_recipe(second.path(), "drink");
+    let catalog = Catalog::from_directories(
+        first.path().join("ingredients"),
+        second.path().join("recipes"),
+    )
+    .unwrap();
+    assert_eq!(catalog.ingredients()[0].id, "gin");
+    assert_eq!(catalog.recipes()[0].id, "drink");
+}

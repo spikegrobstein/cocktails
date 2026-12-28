@@ -13,8 +13,9 @@ use crate::{CatalogError, Ingredient, Recipe};
 /// A validated catalog with an ingredient-ID-to-recipe index.
 ///
 /// Lists are private and exposed as slices so callers cannot invalidate the index.
-/// Search uses exact IDs, including explicit recipe alternatives. It deliberately
-/// does not expand aliases, categories, or general substitutions.
+/// The base index uses exact IDs, including explicit recipe alternatives. Separate
+/// query methods resolve aliases or explicitly expand categories; substitutions
+/// never expand exact ingredient lookups.
 #[derive(Debug, Clone)]
 pub struct Catalog {
     /// Ingredient definitions in caller-supplied or filename-sorted load order.
@@ -34,9 +35,10 @@ impl Catalog {
     /// # Errors
     ///
     /// Returns [`CatalogError::InvalidData`] for invalid IDs or blank names,
-    /// duplicate IDs within an entity type, dangling ingredient references,
-    /// cyclic parent relationships, missing recipe ingredients/instructions,
-    /// invalid decimal amounts, or unsupported units.
+    /// duplicate IDs within an entity type, ambiguous normalized ingredient names,
+    /// blank aliases/ingredient advice, invalid substitutions, dangling references,
+    /// cyclic parent relationships, recipe ingredient counts outside one to six,
+    /// missing/blank instructions, invalid decimal amounts, or unsupported units.
     pub fn new(ingredients: Vec<Ingredient>, recipes: Vec<Recipe>) -> Result<Self, CatalogError> {
         let mut ingredient_ids = HashSet::new();
         for ingredient in &ingredients {
@@ -45,6 +47,7 @@ impl Catalog {
                 return invalid(format!("duplicate ingredient ID: {}", ingredient.id));
             }
         }
+        validate_ingredient_names(&ingredients)?;
 
         for ingredient in &ingredients {
             for target in ingredient
@@ -70,6 +73,7 @@ impl Catalog {
                 return invalid(format!("duplicate recipe ID: {}", recipe.id));
             }
             if recipe.ingredients.is_empty()
+                || recipe.ingredients.len() > 6
                 || recipe.instructions.is_empty()
                 || recipe
                     .instructions
@@ -77,7 +81,7 @@ impl Catalog {
                     .any(|step| step.trim().is_empty())
             {
                 return invalid(format!(
-                    "recipe {} needs ingredients and instructions",
+                    "recipe {} needs one to six ingredients and nonblank instructions",
                     recipe.id
                 ));
             }
@@ -134,8 +138,24 @@ impl Catalog {
     /// [`CatalogError::InvalidData`] for filename mismatches or invalid records.
     pub fn from_directory(root: impl AsRef<Path>) -> Result<Self, CatalogError> {
         let root = root.as_ref();
-        let ingredients = load_directory::<Ingredient>(&root.join("ingredients"), |i| &i.id)?;
-        let recipes = load_directory::<Recipe>(&root.join("recipes"), |r| &r.id)?;
+        Self::from_directories(root.join("ingredients"), root.join("recipes"))
+    }
+
+    /// Load independently configured ingredient and recipe directories.
+    ///
+    /// Relative paths are interpreted by the filesystem against the process's
+    /// current working directory, not relative to either other directory.
+    ///
+    /// # Errors
+    ///
+    /// Returns the same filesystem, parsing, filename, and semantic validation
+    /// errors as [`Self::from_directory`].
+    pub fn from_directories(
+        ingredients_directory: impl AsRef<Path>,
+        recipes_directory: impl AsRef<Path>,
+    ) -> Result<Self, CatalogError> {
+        let ingredients = load_directory::<Ingredient>(ingredients_directory.as_ref(), |i| &i.id)?;
+        let recipes = load_directory::<Recipe>(recipes_directory.as_ref(), |r| &r.id)?;
         Self::new(ingredients, recipes)
     }
 
@@ -168,6 +188,56 @@ impl Catalog {
 /// Construct a semantic validation failure for any enclosing result type.
 fn invalid<T>(message: String) -> Result<T, CatalogError> {
     Err(CatalogError::InvalidData(message))
+}
+
+/// Reject empty/ambiguous normalized ingredient names and blank relationship advice.
+///
+/// Repeating an alias for the same identity is harmless; mapping it to two IDs
+/// would make lookups ambiguous. Products must remain separate from their categories.
+fn validate_ingredient_names(ingredients: &[Ingredient]) -> Result<(), CatalogError> {
+    let mut identities: HashMap<String, &str> = HashMap::new();
+    for ingredient in ingredients {
+        for text in std::iter::once(&ingredient.id)
+            .chain(std::iter::once(&ingredient.name))
+            .chain(&ingredient.aliases)
+        {
+            let key = crate::query::normalize(text).replace(' ', "");
+            if key.is_empty() {
+                return invalid(format!(
+                    "ingredient {} has a blank name or alias",
+                    ingredient.id
+                ));
+            }
+            if let Some(previous) = identities.insert(key, &ingredient.id)
+                && previous != ingredient.id
+            {
+                return invalid(format!(
+                    "ambiguous ingredient name {text:?}: {previous} and {}",
+                    ingredient.id
+                ));
+            }
+        }
+        if ingredient.substitutions.iter().any(|substitution| {
+            substitution.notes.trim().is_empty() || substitution.ingredient == ingredient.id
+        }) {
+            return invalid(format!(
+                "ingredient {} has an invalid substitution",
+                ingredient.id
+            ));
+        }
+        if ingredient
+            .instructions
+            .iter()
+            .chain(&ingredient.notes)
+            .any(|text| text.trim().is_empty())
+        {
+            return invalid(format!(
+                "ingredient {} has blank instructions or notes",
+                ingredient.id
+            ));
+        }
+    }
+    Ok(())
 }
 
 /// Reject IDs outside lowercase ASCII kebab-case and whitespace-only names.

@@ -250,3 +250,41 @@ fn cloned_catalog_retains_index() {
     );
     assert!(format!("{cloned:?}").contains("test-drink"));
 }
+
+/// Ingredient lookup cannot silently choose between two identities sharing an alias.
+#[test]
+fn rejects_ambiguous_names_and_empty_aliases() {
+    let mut first = ingredient("first");
+    first.aliases.push("Café".into());
+    let mut second = ingredient("second");
+    second.aliases.push("cafe".into());
+    assert!(Catalog::new(vec![first, second], vec![]).is_err());
+    let mut value = ingredient("gin");
+    value.aliases.push(" --- ".into());
+    assert!(Catalog::new(vec![value], vec![]).is_err());
+}
+
+/// Ingredient advice must not be blank and substitutions cannot target themselves.
+#[test]
+fn validates_ingredient_advice() {
+    for mode in 0..4 {
+        let mut value = ingredient("gin");
+        match mode {
+            0 => value.instructions.push(" ".into()),
+            1 => value.notes.push(" ".into()),
+            _ => value.substitutions.push(divebar::Substitution {
+                ingredient: if mode == 2 { "gin" } else { "vodka" }.into(),
+                notes: if mode == 2 { "Variation" } else { " " }.into(),
+            }),
+        }
+        assert!(Catalog::new(vec![value, ingredient("vodka")], vec![]).is_err());
+    }
+}
+
+/// The catalog enforces the recipe box's six-ingredient limit, not just its data tests.
+#[test]
+fn rejects_overcomplicated_recipes() {
+    let mut drink = recipe();
+    drink.ingredients = vec![drink.ingredients[0].clone(); 7];
+    assert!(Catalog::new(vec![ingredient("bourbon"), ingredient("rye")], vec![drink]).is_err());
+}
