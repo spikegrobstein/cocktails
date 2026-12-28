@@ -12,7 +12,7 @@ pub struct RecipeIngredient {
     /// A positive decimal string, e.g. "2" or "0.75", never fraction notation.
     pub amount: String,
 
-    /// A unit identifier such as "fl_oz", "dash", "leaf", "inch", or "piece".
+    /// A unit identifier: "fl_oz", "dash", "leaf", "inch", "piece", or "tsp".
     pub unit: String,
 
     /// Optional preparation or size detail, such as "cooled briefly" or "large".

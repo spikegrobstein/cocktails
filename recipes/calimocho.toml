@@ -1,0 +1,9 @@
+id = "calimocho"
+name = "Calimocho"
+sources = ["https://en.wikipedia.org/wiki/Calimocho"]
+notes = ["Also called kalimotxo; an equal-parts single-serving specification."]
+ingredients = [
+  { ingredient = "dry-red-wine", amount = "3", unit = "fl_oz" },
+  { ingredient = "cola", amount = "3", unit = "fl_oz" },
+]
+instructions = ["Pour wine and cola over ice in a tall glass.", "Stir gently."]

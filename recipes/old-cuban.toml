@@ -1,0 +1,13 @@
+id = "old-cuban"
+name = "Old Cuban"
+sources = ["https://iba-world.com/iba-cocktail/old-cuban/"]
+notes = ["Rounded ounce measures; optional garnish omitted."]
+ingredients = [
+  { ingredient = "mint", amount = "8", unit = "leaf" },
+  { ingredient = "aged-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "1", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+  { ingredient = "champagne", amount = "2", unit = "fl_oz" },
+]
+instructions = ["Gently press mint into the syrup, then add rum, lime, bitters, and ice.", "Shake and fine-strain into a chilled coupe.", "Top with Champagne without shaking it."]

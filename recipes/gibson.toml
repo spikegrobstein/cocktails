@@ -1,0 +1,10 @@
+id = "gibson"
+name = "Gibson"
+sources = ["https://www.liquor.com/recipes/gibson/"]
+notes = ["The cocktail onion is retained because it distinguishes a Gibson; one onion is the house garnish count."]
+ingredients = [
+  { ingredient = "gin", alternatives = ["vodka"], amount = "2.5", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "cocktail-onion", amount = "1", unit = "piece" },
+]
+instructions = ["Stir the spirit and vermouth with ice.", "Strain into a chilled cocktail glass and add the onion."]

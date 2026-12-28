@@ -1,0 +1,4 @@
+id = "calvados"
+name = "Calvados"
+parents = ["brandy"]
+description = "An apple-based brandy from Normandy, sometimes incorporating pears."

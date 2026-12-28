@@ -1,0 +1,9 @@
+id = "lemonade"
+name = "Still lemonade"
+description = "A noncarbonated mixture of lemon juice, sugar, and water."
+instructions = [
+  "Start with 1 part fresh lemon juice, 1 part 1:1 simple syrup, and 2 parts cold water by volume.",
+  "Stir, then adjust dilution and sweetness to taste.",
+  "Chill before using in a drink.",
+]
+notes = ["This entry means still lemonade; use sparkling-lemonade for carbonated English-style lemonade."]

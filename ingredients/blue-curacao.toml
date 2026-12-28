@@ -1,0 +1,6 @@
+id = "blue-curacao"
+name = "Blue curaçao"
+aliases = ["blue curacao"]
+parents = ["orange-liqueur"]
+description = "A blue-colored orange liqueur."
+notes = ["Color is part of the intended drink; clear orange liqueur changes its appearance."]

@@ -1,0 +1,9 @@
+id = "tinto-de-verano"
+name = "Tinto de Verano"
+sources = ["https://en.wikipedia.org/wiki/Tinto_de_verano"]
+notes = ["Equal-part house serving using lemon-lime soda for the reference's soft drink."]
+ingredients = [
+  { ingredient = "dry-red-wine", amount = "3", unit = "fl_oz" },
+  { ingredient = "lemon-lime-soda", amount = "3", unit = "fl_oz" },
+]
+instructions = ["Combine the chilled wine and soda over ice.", "Stir gently."]

@@ -1,0 +1,12 @@
+id = "coffee-cocktail"
+name = "Coffee Cocktail"
+description = "A Cognac-and-port flip; despite its name, it contains no coffee."
+sources = ["https://www.liquor.com/recipes/coffee-cocktail/"]
+notes = ["Pasteurized egg replaces raw egg; nutmeg garnish omitted."]
+ingredients = [
+  { ingredient = "cognac", amount = "1", unit = "fl_oz" },
+  { ingredient = "ruby-port", amount = "1", unit = "fl_oz" },
+  { ingredient = "whole-egg", amount = "1", unit = "piece", preparation = "pasteurized, shell removed" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake without ice to emulsify the egg.", "Add ice, shake hard, and fine-strain into a chilled glass."]

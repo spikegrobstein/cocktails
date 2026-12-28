@@ -1,0 +1,5 @@
+id = "cherry-liqueur"
+name = "Cherry liqueur"
+aliases = ["cherry brandy liqueur"]
+parents = ["liqueur"]
+description = "A sweet cherry liqueur, distinct from maraschino or unsweetened cherry eau-de-vie."

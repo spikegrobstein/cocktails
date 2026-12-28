@@ -102,7 +102,7 @@ impl Catalog {
                 }
                 if !matches!(
                     item.unit.as_str(),
-                    "fl_oz" | "dash" | "leaf" | "inch" | "piece"
+                    "fl_oz" | "dash" | "leaf" | "inch" | "piece" | "tsp"
                 ) {
                     return invalid(format!(
                         "recipe {} has unknown unit {:?}",

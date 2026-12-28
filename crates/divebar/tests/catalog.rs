@@ -95,7 +95,7 @@ fn empty_catalog_is_valid() {
 /// The real collection loads and its index agrees with a scan for every ingredient.
 fn loads_the_entire_recipe_box() {
     let catalog = Catalog::from_directory(repository_root()).unwrap();
-    assert_eq!(catalog.recipes().len(), 100);
+    assert_eq!(catalog.recipes().len(), 200);
     let sin_cyn = catalog
         .recipes_by_ingredient("cynar")
         .find(|recipe| recipe.id == "sin-cyn")
@@ -182,7 +182,7 @@ fn rejects_incomplete_recipes() {
 /// All supported units and decimal formats work; unsupported units do not.
 #[test]
 fn validates_units_and_positive_decimals() {
-    for unit in ["fl_oz", "dash", "leaf", "inch", "piece"] {
+    for unit in ["fl_oz", "dash", "leaf", "inch", "piece", "tsp"] {
         for amount in ["1", "0.25", "0.375", "12.5", "0.0001"] {
             let mut drink = recipe();
             drink.ingredients[0].amount = amount.into();

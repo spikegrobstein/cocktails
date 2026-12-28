@@ -1,0 +1,10 @@
+id = "pina-colada"
+name = "Piña Colada"
+sources = ["https://iba-world.com/iba-cocktail/pina-colada/"]
+notes = ["Sweetened cream-of-coconut house adaptation of the reference's coconut-cream recipe; adjust sweetness to the product."]
+ingredients = [
+  { ingredient = "white-rum", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "cream-of-coconut", amount = "1", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "1.75", unit = "fl_oz" },
+]
+instructions = ["Blend with a small scoop of crushed ice until smooth.", "Pour into a chilled tall glass."]

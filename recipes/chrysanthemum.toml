@@ -1,0 +1,10 @@
+id = "chrysanthemum"
+name = "Chrysanthemum"
+sources = ["https://www.liquor.com/recipes/chrysanthemum/"]
+notes = ["Optional orange twist omitted."]
+ingredients = [
+  { ingredient = "dry-vermouth", amount = "2", unit = "fl_oz" },
+  { ingredient = "benedictine", amount = "1", unit = "fl_oz" },
+  { ingredient = "absinthe", amount = "3", unit = "dash" },
+]
+instructions = ["Stir all ingredients with ice.", "Strain into a chilled cocktail glass."]

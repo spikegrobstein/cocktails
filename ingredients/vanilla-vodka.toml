@@ -1,0 +1,5 @@
+id = "vanilla-vodka"
+name = "Vanilla vodka"
+parents = ["vodka"]
+description = "Vanilla-flavored vodka."
+notes = ["Flavored vodka can satisfy a broad vodka search, but will change the taste of a neutral-vodka recipe."]

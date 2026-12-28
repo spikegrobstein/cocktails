@@ -1,0 +1,9 @@
+id = "kir"
+name = "Kir"
+sources = ["https://iba-world.com/iba-cocktail/kir/"]
+notes = ["The reference's 9:1 ratio scaled to a single wine-glass serving."]
+ingredients = [
+  { ingredient = "dry-white-wine", amount = "4.5", unit = "fl_oz" },
+  { ingredient = "creme-de-cassis", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Add cassis to a wine glass.", "Pour in chilled white wine and gently stir."]

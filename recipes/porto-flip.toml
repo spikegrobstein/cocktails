@@ -1,0 +1,10 @@
+id = "porto-flip"
+name = "Porto Flip"
+sources = ["https://iba-world.com/iba-cocktail/porto-flip/"]
+notes = ["Rounded ounce measures; use pasteurized yolk. Nutmeg garnish omitted."]
+ingredients = [
+  { ingredient = "brandy", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "tawny-port", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "egg-yolk", amount = "0.375", unit = "fl_oz", preparation = "pasteurized" },
+]
+instructions = ["Shake ingredients without ice to combine.", "Shake again with ice and strain into a chilled cocktail glass."]

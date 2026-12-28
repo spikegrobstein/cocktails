@@ -1,0 +1,11 @@
+id = "angel-face"
+name = "Angel Face"
+description = "Equal parts gin, apricot liqueur, and apple brandy."
+sources = ["https://iba-world.com/iba-cocktail/angel-face/"]
+notes = ["Ounce measures adapted from the reference's metric specification; garnish omitted."]
+ingredients = [
+  { ingredient = "gin", amount = "1", unit = "fl_oz" },
+  { ingredient = "apricot-liqueur", amount = "1", unit = "fl_oz" },
+  { ingredient = "calvados", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Shake the three ingredients with ice.", "Strain into a chilled cocktail glass."]

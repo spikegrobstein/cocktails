@@ -1,0 +1,9 @@
+id = "snakebite"
+name = "Snakebite"
+sources = ["https://en.wikipedia.org/wiki/Snakebite_(drink)"]
+notes = ["Equal-part specification scaled below a pint; cider means alcoholic cider."]
+ingredients = [
+  { ingredient = "lager", amount = "4", unit = "fl_oz" },
+  { ingredient = "hard-cider", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Combine the cold lager and cider in a glass without ice.", "Pour slowly to control foam."]

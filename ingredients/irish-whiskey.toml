@@ -1,0 +1,5 @@
+id = "irish-whiskey"
+name = "Irish whiskey"
+aliases = ["Irish whisky"]
+parents = ["whiskey"]
+description = "Whiskey made in Ireland."

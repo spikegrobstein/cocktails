@@ -1,0 +1,12 @@
+id = "porn-star-martini"
+name = "Porn Star Martini"
+sources = ["https://iba-world.com/iba-cocktail/porn-star-martini/"]
+notes = ["House bar measures based on the reference; Champagne is served alongside, not shaken in."]
+ingredients = [
+  { ingredient = "vanilla-vodka", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "passion-fruit-liqueur", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "passion-fruit-puree", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "vanilla-sugar", amount = "2", unit = "tsp" },
+  { ingredient = "champagne", amount = "1.5", unit = "fl_oz" },
+]
+instructions = ["Shake vodka, liqueur, purée, and vanilla sugar with ice.", "Fine-strain into a coupe and serve the chilled Champagne in a separate small glass."]

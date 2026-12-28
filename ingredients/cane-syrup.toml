@@ -1,0 +1,4 @@
+id = "cane-syrup"
+name = "Cane syrup"
+description = "A cane-sugar syrup used in Ti' Punch."
+notes = ["Not sugar cane juice. Concentration varies; these recipes assume a commercial cocktail cane syrup."]

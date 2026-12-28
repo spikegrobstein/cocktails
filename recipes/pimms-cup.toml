@@ -1,0 +1,10 @@
+id = "pimms-cup"
+name = "Pimm's Cup"
+sources = ["https://en.wikipedia.org/wiki/Pimm%27s_cup"]
+notes = ["Uses the reference's 1:3 base ratio with one cucumber slice; other optional fruit garnishes omitted."]
+ingredients = [
+  { ingredient = "pimms-no-1", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "sparkling-lemonade", amount = "4.5", unit = "fl_oz" },
+  { ingredient = "cucumber", amount = "1", unit = "piece", preparation = "thin slice" },
+]
+instructions = ["Fill a tall glass with ice.", "Add Pimm's, chilled sparkling lemonade, and cucumber, then gently stir."]

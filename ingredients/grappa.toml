@@ -1,0 +1,5 @@
+id = "grappa"
+name = "Grappa"
+parents = ["brandy"]
+description = "An Italian grape-pomace brandy."
+notes = ["The Ve.N.To. specification uses an unaged, smooth style."]

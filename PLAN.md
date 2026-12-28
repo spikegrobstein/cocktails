@@ -11,7 +11,7 @@ Build a personal cocktail database with a normalized ingredient model and shared
 
 Support searching by ingredient, keyword, and glass type, plus explainable recommendations for similar drinks. The collection is a recipe box; optional local inventory files filter availability without changing recipe definitions or tracking quantities.
 
-The Rust workspace lives in this repository alongside the recipe data. There are 100 recipes in `recipes/` and 87 ingredient definitions in `ingredients/`; see `FORMAT.md` for the current format.
+The Rust workspace lives in this repository alongside the recipe data. There are 200 recipes in `recipes/` and 154 ingredient definitions in `ingredients/`; see `FORMAT.md` for the current format and `SOURCES.md` for provenance.
 
 ### Implemented foundation
 
@@ -213,7 +213,7 @@ The implemented CLI uses independently configured `--ingredients-dir` and `--rec
 
 ## Data acquisition and editing
 
-Use the 100 recipes already in this repository. They are small enough to curate carefully and provide useful test cases.
+Use the 200 recipes already in this repository. They are small enough to curate carefully and provide useful test cases.
 
 The Markdown-to-TOML conversion preserves recipe names, ingredient amounts and choices, instructions, descriptions, notes, and source links. TOML replaces the recipe Markdown files; the README links directly to the new files. Glasses and other metadata not explicitly captured in the originals still need curation rather than silent guesses.
 
@@ -235,7 +235,7 @@ Keep canonical data editing file-based initially. The CLI, TUI, and web are read
 ### 1. Data format and query library
 
 * Establish workspace, data format, TOML loading, validation, and an in-memory catalog.
-* Use the 100 recipes, with representative tests for Negroni, Boulevardier, Kingston Negroni, Sin Cyn, coffee drinks, and Cynar 70 adaptations.
+* Use the 200 recipes, with representative tests for Negroni, Boulevardier, Kingston Negroni, Sin Cyn, coffee drinks, and Cynar 70 adaptations.
 * Build ingredient taxonomy, aliases, glasses, and quantity handling.
 * Validate unique IDs, ingredient references, taxonomy cycles, ingredient order, amounts, and preferred specifications.
 * Implement ingredient, keyword, and glass queries as library functions before introducing an interface.

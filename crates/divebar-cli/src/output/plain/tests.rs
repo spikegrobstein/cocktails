@@ -14,6 +14,7 @@ fn readable_unit_labels() {
         ("inch", "2", "in"),
         ("piece", "1", "piece"),
         ("piece", "2", "pieces"),
+        ("tsp", "2", "tsp"),
         ("future-unit", "1", "future-unit"),
     ] {
         assert_eq!(unit_label(unit, amount), expected);

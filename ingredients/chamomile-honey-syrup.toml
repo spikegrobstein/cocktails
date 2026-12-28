@@ -1,0 +1,9 @@
+id = "chamomile-honey-syrup"
+name = "Chamomile honey syrup"
+description = "A house 1:1 honey mix with chamomile tea replacing water."
+instructions = [
+  "Brew chamomile tea according to its package and strain out the tea.",
+  "Stir equal volumes of warm tea and honey until combined.",
+  "Cool before mixing drinks and refrigerate in a clean covered container.",
+]
+notes = ["Used as the chamomile honey mix in the Ve.N.To. adaptation."]

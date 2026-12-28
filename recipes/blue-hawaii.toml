@@ -1,0 +1,12 @@
+id = "blue-hawaii"
+name = "Blue Hawaii"
+sources = ["https://en.wikipedia.org/wiki/Blue_Hawaii_(drink)"]
+notes = ["Rounded ounce measures based on the reference; sour mix uses the collection's preparation."]
+ingredients = [
+  { ingredient = "white-rum", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "vodka", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "blue-curacao", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "3", unit = "fl_oz" },
+  { ingredient = "sour-mix", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Shake the ingredients with ice.", "Pour into a tall glass over fresh ice."]

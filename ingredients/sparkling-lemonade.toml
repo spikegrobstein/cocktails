@@ -1,0 +1,5 @@
+id = "sparkling-lemonade"
+name = "Sparkling lemonade"
+aliases = ["English-style lemonade", "carbonated lemonade"]
+description = "A clear, sweet, carbonated lemon soft drink."
+notes = ["Distinct from the still-lemonade preparation in this collection."]

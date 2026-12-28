@@ -1,0 +1,11 @@
+id = "breakfast-martini"
+name = "Breakfast Martini"
+sources = ["https://en.wikipedia.org/wiki/Breakfast_martini"]
+notes = ["Rounded ounce measures; one teaspoon specifies the reference's spoon of marmalade."]
+ingredients = [
+  { ingredient = "gin", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "cointreau", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "orange-marmalade", amount = "1", unit = "tsp" },
+]
+instructions = ["Stir marmalade into the other ingredients in a shaker.", "Add ice, shake, and fine-strain into a chilled coupe."]

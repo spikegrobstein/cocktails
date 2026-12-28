@@ -1,0 +1,9 @@
+id = "scotch-and-soda"
+name = "Scotch and Soda"
+sources = ["https://en.wikipedia.org/wiki/Scotch_and_soda_(cocktail)"]
+notes = ["A house 1:2 whisky-to-soda ratio; adjust the length to taste."]
+ingredients = [
+  { ingredient = "scotch", amount = "2", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Add Scotch to a tall glass filled with ice.", "Top with cold soda and stir once."]

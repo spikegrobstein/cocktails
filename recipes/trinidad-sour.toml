@@ -1,0 +1,11 @@
+id = "trinidad-sour"
+name = "Trinidad Sour"
+sources = ["https://iba-world.com/iba-cocktail/trinidad-sour/"]
+notes = ["This intentionally uses aromatic bitters by the ounce, not the dash; garnish omitted."]
+ingredients = [
+  { ingredient = "aromatic-bitters", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "orgeat", amount = "1", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "rye", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake ingredients with ice.", "Strain into a chilled cocktail glass."]

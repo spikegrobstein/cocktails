@@ -1,0 +1,28 @@
+# Recipe provenance
+
+## Original collection
+
+The original four Markdown notes supplied their own source links, retained in TOML. Most of the first expansion to 100 recipes was composed from general bartending knowledge, with house ratios and adaptations. Those additions were not a verified database import and should not be presented as one.
+
+References added retrospectively provide context for a cocktail, not proof that an earlier recipe was copied from that reference or exactly matches it. Keep existing house measures unless deliberately editing a specification, and describe significant differences in recipe notes.
+
+## Second 100 recipes
+
+References were inspected on **2026-12-27**:
+
+* **53** recipes reference the International Bartenders Association's individual official cocktail pages.
+* **20** reference individual Liquor.com recipes.
+* **27** reference individual Wikipedia cocktail articles.
+
+Each of those recipe files contains its specific URL in `sources`. Quantities and ingredient combinations are factual reference material; preparation instructions are written in our own wording. No third-party photos, article prose, or archived webpage copies are included.
+
+This is a practical home recipe collection, not a claim to reproduce every official specification exactly:
+
+* Metric measures are rounded or scaled to convenient ounce measures, not advertised as exact unit conversions.
+* Unmeasured top-ups have explicit house quantities.
+* Optional decorative garnishes are generally omitted. Defining garnishes, such as the Gibson onion or a Salty Dog's salt, remain ingredients.
+* Ingredient/product choices, syrup concentration changes, and substantial adaptations are identified in notes.
+* Wikipedia sometimes describes a drink family or redirects to a parent drink; those cases use explicitly labeled house measures rather than claiming a unique authoritative formula.
+* Recipes with uncooked egg specify pasteurized egg.
+
+Source websites can change. Tests validate local source metadata and recipe data offline; they do not make network requests on every run. A source URL is an attribution/reference, not a license to redistribute an entire article or its imagery.

@@ -1,0 +1,11 @@
+id = "blood-and-sand"
+name = "Blood and Sand"
+sources = ["https://www.liquor.com/recipes/blood-and-sand/"]
+notes = ["Heering is the cherry liqueur specified by the reference; maraschino is not equivalent."]
+ingredients = [
+  { ingredient = "scotch", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "heering-cherry-liqueur", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake the ingredients with ice.", "Strain into a chilled coupe."]

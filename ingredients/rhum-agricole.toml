@@ -1,0 +1,5 @@
+id = "rhum-agricole"
+name = "Rhum agricole"
+parents = ["rum"]
+description = "A French-Caribbean rum style distilled from fresh sugarcane juice."
+notes = ["Ti' Punch calls for this style, not generic molasses-based white rum."]

@@ -1,0 +1,6 @@
+id = "peach-liqueur"
+name = "Peach liqueur"
+aliases = ["peach schnapps", "peach brandy liqueur"]
+parents = ["liqueur"]
+description = "A sweet peach-flavored liqueur."
+notes = ["Not an unsweetened peach eau-de-vie."]

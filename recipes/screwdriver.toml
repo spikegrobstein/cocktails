@@ -1,0 +1,9 @@
+id = "screwdriver"
+name = "Screwdriver"
+sources = ["https://en.wikipedia.org/wiki/Screwdriver_(cocktail)"]
+notes = ["The reference's 1:2 ratio scaled to a single highball; garnish omitted."]
+ingredients = [
+  { ingredient = "vodka", amount = "2", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Pour both ingredients into a highball filled with ice.", "Stir to combine."]

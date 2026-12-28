@@ -1,0 +1,10 @@
+id = "caipiroska"
+name = "Caipiroska"
+sources = ["https://en.wikipedia.org/wiki/Caipiroska"]
+notes = ["Uses brown sugar for both of the reference's sugar portions instead of splitting brown and raw sugars."]
+ingredients = [
+  { ingredient = "vodka", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime", amount = "0.5", unit = "piece", preparation = "cut into wedges" },
+  { ingredient = "brown-sugar", amount = "2", unit = "tsp" },
+]
+instructions = ["Gently muddle lime wedges and sugar in a rocks glass.", "Add vodka and crushed ice, then stir."]

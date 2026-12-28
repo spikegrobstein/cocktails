@@ -1,0 +1,9 @@
+id = "shandy"
+name = "Shandy"
+sources = ["https://en.wikipedia.org/wiki/Shandy"]
+notes = ["Equal-part lager version of the reference's beer-and-lemonade drink."]
+ingredients = [
+  { ingredient = "lager", amount = "4", unit = "fl_oz" },
+  { ingredient = "sparkling-lemonade", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Slowly combine both chilled drinks in a glass.", "Do not shake."]

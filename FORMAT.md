@@ -50,6 +50,7 @@ Store amounts in decimal notation, not fractions: use `"0.75"` rather than `"3/4
 | `leaf` | Leaf count |
 | `inch` | Length of an ingredient, such as cucumber |
 | `piece` | One whole item, such as an egg, or the white from one egg as specified by the ingredient |
+| `tsp` | Level teaspoon of a liquid, syrup, preserve, or dry ingredient |
 
 An ingredient with `alternatives = ["rye"]` requires either its primary ingredient or rye, not both. These are choices stated in this particular recipe, not global ingredient equivalences. Advice such as omitting syrup remains in notes.
 

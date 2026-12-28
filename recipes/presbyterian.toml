@@ -1,0 +1,10 @@
+id = "presbyterian"
+name = "Presbyterian"
+sources = ["https://www.liquor.com/recipes/presbyterian/"]
+notes = ["Each mixer uses the midpoint of the reference's 2–3 ounce range."]
+ingredients = [
+  { ingredient = "scotch", alternatives = ["bourbon", "rye"], amount = "2", unit = "fl_oz" },
+  { ingredient = "ginger-ale", amount = "2.5", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "2.5", unit = "fl_oz" },
+]
+instructions = ["Pour whiskey into an ice-filled highball.", "Add both cold mixers and stir gently."]

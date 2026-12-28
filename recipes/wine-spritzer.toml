@@ -1,0 +1,9 @@
+id = "wine-spritzer"
+name = "White Wine Spritzer"
+sources = ["https://en.wikipedia.org/wiki/Spritzer"]
+notes = ["House white-wine-to-soda ratio; the reference describes the drink family rather than one fixed recipe."]
+ingredients = [
+  { ingredient = "dry-white-wine", amount = "3", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "2", unit = "fl_oz" },
+]
+instructions = ["Add cold white wine to a wine glass over ice.", "Top with soda and stir gently."]

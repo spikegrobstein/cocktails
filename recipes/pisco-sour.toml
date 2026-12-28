@@ -1,0 +1,11 @@
+id = "pisco-sour"
+name = "Pisco Sour"
+sources = ["https://iba-world.com/iba-cocktail/pisco-sour/"]
+notes = ["Rounded ounce measures; pasteurized egg white replaces raw egg white. Optional bitters garnish omitted."]
+ingredients = [
+  { ingredient = "pisco", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "egg-white", amount = "1", unit = "piece", preparation = "pasteurized" },
+]
+instructions = ["Shake without ice to aerate.", "Add ice, shake again, and fine-strain into a chilled glass."]

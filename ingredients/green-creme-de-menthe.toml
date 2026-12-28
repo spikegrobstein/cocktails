@@ -1,0 +1,5 @@
+id = "green-creme-de-menthe"
+name = "Green crème de menthe"
+aliases = ["green creme de menthe"]
+parents = ["liqueur"]
+description = "A green-colored sweet mint liqueur."

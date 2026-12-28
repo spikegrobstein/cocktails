@@ -1,0 +1,11 @@
+id = "twentieth-century"
+name = "Twentieth Century"
+sources = ["https://www.liquor.com/recipes/20th-century/"]
+notes = ["Optional lemon twist omitted."]
+ingredients = [
+  { ingredient = "gin", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "lillet-blanc", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "white-creme-de-cacao", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake all ingredients with ice.", "Strain into a chilled cocktail glass."]

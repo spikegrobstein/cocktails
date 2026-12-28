@@ -1,0 +1,9 @@
+id = "mimosa"
+name = "Mimosa"
+sources = ["https://iba-world.com/iba-cocktail/mimosa/"]
+notes = ["Equal-part ounce adaptation; use chilled juice and sparkling wine."]
+ingredients = [
+  { ingredient = "orange-juice", amount = "2.5", unit = "fl_oz" },
+  { ingredient = "prosecco", amount = "2.5", unit = "fl_oz" },
+]
+instructions = ["Pour orange juice into a flute.", "Add prosecco slowly and gently combine."]

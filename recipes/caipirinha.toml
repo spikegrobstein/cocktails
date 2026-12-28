@@ -1,0 +1,10 @@
+id = "caipirinha"
+name = "Caipirinha"
+sources = ["https://iba-world.com/iba-cocktail/caipirinha/"]
+notes = ["Cachaça measure rounded to ounces; sugar follows the reference."]
+ingredients = [
+  { ingredient = "cachaca", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime", amount = "1", unit = "piece", preparation = "cut into wedges" },
+  { ingredient = "white-sugar", amount = "4", unit = "tsp" },
+]
+instructions = ["Gently muddle the lime wedges with sugar in a rocks glass.", "Add cachaça and ice, then stir until combined."]

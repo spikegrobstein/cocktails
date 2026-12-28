@@ -1,0 +1,11 @@
+id = "sazerac"
+name = "Sazerac"
+sources = ["https://iba-world.com/iba-cocktail/sazerac/"]
+notes = ["Cognac-based specification; simple syrup replaces the reference's sugar cube. Absinthe is a glass rinse, with excess discarded."]
+ingredients = [
+  { ingredient = "cognac", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "absinthe", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "peychauds-bitters", amount = "2", unit = "dash" },
+]
+instructions = ["Coat a chilled rocks glass with absinthe and discard excess.", "Stir Cognac, syrup, and bitters with ice.", "Strain into the prepared glass without serving ice."]

@@ -1,0 +1,9 @@
+id = "stinger"
+name = "Stinger"
+sources = ["https://iba-world.com/iba-cocktail/stinger/"]
+notes = ["Rounded ounce measures; uses white, not green, crème de menthe."]
+ingredients = [
+  { ingredient = "cognac", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "white-creme-de-menthe", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake the two ingredients with ice.", "Strain into a chilled cocktail glass."]

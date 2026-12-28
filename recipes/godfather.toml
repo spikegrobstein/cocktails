@@ -1,0 +1,9 @@
+id = "godfather"
+name = "Godfather"
+sources = ["https://www.liquor.com/recipes/godfather/"]
+notes = ["Uses the reference's spirit-forward ratio, rather than an equal-parts version."]
+ingredients = [
+  { ingredient = "scotch", alternatives = ["bourbon"], amount = "2", unit = "fl_oz" },
+  { ingredient = "amaretto", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Stir the two ingredients with ice.", "Strain into a rocks glass over fresh ice."]

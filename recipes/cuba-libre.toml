@@ -1,0 +1,10 @@
+id = "cuba-libre"
+name = "Cuba Libre"
+sources = ["https://iba-world.com/iba-cocktail/cuba-libre/"]
+notes = ["Rounded ounce measures; optional lime garnish omitted."]
+ingredients = [
+  { ingredient = "white-rum", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "cola", amount = "4", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.375", unit = "fl_oz" },
+]
+instructions = ["Pour rum and lime juice into an ice-filled highball.", "Add cold cola and stir gently."]

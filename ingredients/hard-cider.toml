@@ -1,0 +1,5 @@
+id = "hard-cider"
+name = "Hard cider"
+aliases = ["alcoholic cider"]
+description = "Fermented alcoholic apple cider."
+notes = ["Not unfermented apple juice or American sweet cider."]

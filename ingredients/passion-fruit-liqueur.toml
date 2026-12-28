@@ -1,0 +1,6 @@
+id = "passion-fruit-liqueur"
+name = "Passion fruit liqueur"
+aliases = ["passionfruit liqueur"]
+parents = ["liqueur"]
+description = "A sweet alcoholic passion fruit liqueur."
+notes = ["Distinct from passion fruit syrup or unsweetened purée."]

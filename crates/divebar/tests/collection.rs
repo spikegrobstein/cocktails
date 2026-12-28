@@ -32,7 +32,7 @@ fn ancestors(catalog: &Catalog, id: &str) -> HashSet<String> {
 #[test]
 fn recipes_obey_collection_conventions() {
     let catalog = catalog();
-    assert_eq!(catalog.recipes().len(), 100);
+    assert_eq!(catalog.recipes().len(), 200);
     for recipe in catalog.recipes() {
         assert!((1..=6).contains(&recipe.ingredients.len()), "{}", recipe.id);
         assert!(
@@ -117,10 +117,37 @@ fn readme_indexes_every_recipe() {
         .into_iter()
         .filter(|link| link.starts_with("recipes/") && link.ends_with(".toml"))
         .collect();
-    assert_eq!(recipe_links.len(), 100);
+    assert_eq!(recipe_links.len(), 200);
     let unique: HashSet<_> = recipe_links.into_iter().collect();
-    assert_eq!(unique.len(), 100);
+    assert_eq!(unique.len(), 200);
     for recipe in catalog().recipes() {
         assert!(unique.contains(format!("recipes/{}.toml", recipe.id).as_str()));
+    }
+}
+
+/// The source-based expansion retains citations and notes explaining adapted measures.
+#[test]
+fn sourced_expansion_retains_references() {
+    let catalog = catalog();
+
+    let referenced: Vec<_> = catalog
+        .recipes()
+        .iter()
+        .filter(|recipe| !recipe.sources.is_empty())
+        .collect();
+
+    assert!(referenced.len() >= 104);
+
+    for id in [
+        "angel-face",
+        "sazerac",
+        "white-negroni",
+        "breakfast-martini",
+        "hugo",
+    ] {
+        let recipe = catalog.recipe(id).unwrap();
+
+        assert!(!recipe.sources.is_empty(), "{id}");
+        assert!(!recipe.notes.is_empty(), "{id}");
     }
 }

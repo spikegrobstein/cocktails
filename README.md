@@ -2,7 +2,7 @@
 
 An everyday recipe box, biased toward the kinds of bottles we tend to keep around—not a record of what's currently on hand.
 
-100 cocktails, each serving one and using no more than six ingredients, excluding ice. House-style drinks and ingredient adaptations are identified in their recipe notes.
+200 cocktails, each serving one and using no more than six ingredients, excluding ice. House-style drinks and ingredient adaptations are identified in their recipe notes. See [SOURCES.md](SOURCES.md) for provenance and the distinction between references and exact specifications.
 
 Recipes live in [`recipes/`](recipes/) as human-readable TOML files. See [FORMAT.md](FORMAT.md) for the data format and editing conventions.
 
@@ -129,6 +129,109 @@ Ingredient display names, aliases, categories, substitution notes, and preparati
  * [Licor 43 Sour](recipes/licor-43-sour.toml)
  * [Negroni Sbagliato](recipes/negroni-sbagliato.toml)
 
+## More sourced recipes
+
+ * [Adonis](recipes/adonis.toml)
+ * [Alaska](recipes/alaska.toml)
+ * [Angel Face](recipes/angel-face.toml)
+ * [Aperol Spritz](recipes/aperol-spritz.toml)
+ * [Appletini](recipes/appletini.toml)
+ * [Bamboo](recipes/bamboo.toml)
+ * [Batanga](recipes/batanga.toml)
+ * [Bellini](recipes/bellini.toml)
+ * [Between the Sheets](recipes/between-the-sheets.toml)
+ * [Black Velvet](recipes/black-velvet.toml)
+ * [Blackthorn](recipes/blackthorn.toml)
+ * [Blood and Sand](recipes/blood-and-sand.toml)
+ * [Blue Hawaii](recipes/blue-hawaii.toml)
+ * [Blue Hawaiian](recipes/blue-hawaiian.toml)
+ * [Blue Lagoon](recipes/blue-lagoon.toml)
+ * [Brandy Daisy](recipes/brandy-daisy.toml)
+ * [Breakfast Martini](recipes/breakfast-martini.toml)
+ * [Brooklyn](recipes/brooklyn.toml)
+ * [Caipirinha](recipes/caipirinha.toml)
+ * [Caipiroska](recipes/caipiroska.toml)
+ * [Calimocho](recipes/calimocho.toml)
+ * [Canchánchara](recipes/canchanchara.toml)
+ * [Cardinale](recipes/cardinale.toml)
+ * [Casino](recipes/casino.toml)
+ * [Champagne Cocktail](recipes/champagne-cocktail.toml)
+ * [Chartreuse Swizzle](recipes/chartreuse-swizzle.toml)
+ * [Chrysanthemum](recipes/chrysanthemum.toml)
+ * [Coffee Cocktail](recipes/coffee-cocktail.toml)
+ * [Corpse Reviver No. 2](recipes/corpse-reviver-2.toml)
+ * [Cuba Libre](recipes/cuba-libre.toml)
+ * [Death in the Afternoon](recipes/death-in-the-afternoon.toml)
+ * [Dirty Martini](recipes/dirty-martini.toml)
+ * [Don's Special Daiquiri](recipes/dons-special-daiquiri.toml)
+ * [Fernandito](recipes/fernandito.toml)
+ * [Floradora](recipes/floradora.toml)
+ * [French Connection](recipes/french-connection.toml)
+ * [French Martini](recipes/french-martini.toml)
+ * [Garibaldi](recipes/garibaldi.toml)
+ * [Gibson](recipes/gibson.toml)
+ * [Gin Fizz](recipes/gin-fizz.toml)
+ * [Godfather](recipes/godfather.toml)
+ * [Godmother](recipes/godmother.toml)
+ * [Grand Margarita](recipes/grand-margarita.toml)
+ * [Grasshopper](recipes/grasshopper.toml)
+ * [Harvey Wallbanger](recipes/harvey-wallbanger.toml)
+ * [Horsefeather](recipes/horsefeather.toml)
+ * [Horse's Neck](recipes/horses-neck.toml)
+ * [Hugo](recipes/hugo.toml)
+ * [Irish Coffee](recipes/irish-coffee.toml)
+ * [Jack Rose](recipes/jack-rose.toml)
+ * [Kentucky Mule](recipes/kentucky-mule.toml)
+ * [Kir](recipes/kir.toml)
+ * [Kir Royale](recipes/kir-royale.toml)
+ * [Man o' War](recipes/man-o-war.toml)
+ * [Martinez](recipes/martinez.toml)
+ * [Mimosa](recipes/mimosa.toml)
+ * [Missionary's Downfall](recipes/missionarys-downfall.toml)
+ * [Mojito](recipes/mojito.toml)
+ * [Monkey Gland](recipes/monkey-gland.toml)
+ * [Old Cuban](recipes/old-cuban.toml)
+ * [Paradise](recipes/paradise.toml)
+ * [Pimm's Cup](recipes/pimms-cup.toml)
+ * [Piña Colada](recipes/pina-colada.toml)
+ * [Pink Gin](recipes/pink-gin.toml)
+ * [Pisco Punch](recipes/pisco-punch.toml)
+ * [Pisco Sour](recipes/pisco-sour.toml)
+ * [Planter's Punch](recipes/planters-punch.toml)
+ * [Porn Star Martini](recipes/porn-star-martini.toml)
+ * [Porto Flip](recipes/porto-flip.toml)
+ * [Preakness](recipes/preakness.toml)
+ * [Presbyterian](recipes/presbyterian.toml)
+ * [Rabo de Galo](recipes/rabo-de-galo.toml)
+ * [Remember the Maine](recipes/remember-the-maine.toml)
+ * [Russian Spring Punch](recipes/russian-spring-punch.toml)
+ * [Salty Dog](recipes/salty-dog.toml)
+ * [Sazerac](recipes/sazerac.toml)
+ * [Scotch and Soda](recipes/scotch-and-soda.toml)
+ * [Screwdriver](recipes/screwdriver.toml)
+ * [Sex on the Beach](recipes/sex-on-the-beach.toml)
+ * [Shandy](recipes/shandy.toml)
+ * [Sherry Cobbler](recipes/sherry-cobbler.toml)
+ * [Sloe Gin Fizz](recipes/sloe-gin-fizz.toml)
+ * [Snakebite](recipes/snakebite.toml)
+ * [Snowball](recipes/snowball.toml)
+ * [Spicy Fifty](recipes/spicy-fifty.toml)
+ * [Stinger](recipes/stinger.toml)
+ * [Suffering Bastard](recipes/suffering-bastard.toml)
+ * [Tequila Sunrise](recipes/tequila-sunrise.toml)
+ * [Ti' Punch](recipes/ti-punch.toml)
+ * [Tinto de Verano](recipes/tinto-de-verano.toml)
+ * [Tipperary](recipes/tipperary.toml)
+ * [Tommy's Margarita](recipes/tommys-margarita.toml)
+ * [Trinidad Sour](recipes/trinidad-sour.toml)
+ * [Tuxedo](recipes/tuxedo.toml)
+ * [Twentieth Century](recipes/twentieth-century.toml)
+ * [Ve.N.To.](recipes/ve-n-to.toml)
+ * [Vesper](recipes/vesper.toml)
+ * [Vieux Carré](recipes/vieux-carre.toml)
+ * [White Negroni](recipes/white-negroni.toml)
+ * [White Wine Spritzer](recipes/wine-spritzer.toml)
+
 ## Recipe conventions
 
  * Simple syrup is **1:1 sugar to water**. Dissolve equal amounts and cool before using.
@@ -198,6 +301,8 @@ cargo run -p divebar-cli -- validate
 ```
 
 Or install the executable with `cargo install --path crates/divebar-cli`, then use `divebar` directly.
+
+Singular aliases work throughout: `divebar ingredient ls`, `divebar recipe ls`, and `divebar ingredient recipe gin`. `ls` aliases both `list` subcommands.
 
 Global options work before or after subcommands:
 

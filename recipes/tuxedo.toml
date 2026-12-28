@@ -1,0 +1,12 @@
+id = "tuxedo"
+name = "Tuxedo"
+sources = ["https://iba-world.com/iba-cocktail/tuxedo/"]
+notes = ["Ounce adaptation; teaspoons represent the reference's bar-spoon portions."]
+ingredients = [
+  { ingredient = "old-tom-gin", amount = "1", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "1", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.5", unit = "tsp" },
+  { ingredient = "absinthe", amount = "0.25", unit = "tsp" },
+  { ingredient = "orange-bitters", amount = "3", unit = "dash" },
+]
+instructions = ["Stir all ingredients over ice.", "Strain into a chilled cocktail glass."]

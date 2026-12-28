@@ -1,0 +1,5 @@
+id = "pisco"
+name = "Pisco"
+parents = ["brandy"]
+description = "A grape brandy associated with Peru and Chile."
+notes = ["Choose the regional style appropriate to the recipe; pisco is not an alias for Cognac."]

@@ -1,0 +1,12 @@
+id = "corpse-reviver-2"
+name = "Corpse Reviver No. 2"
+sources = ["https://iba-world.com/iba-cocktail/corpse-reviver-2/"]
+notes = ["Equal-part ounce adaptation; optional garnish omitted."]
+ingredients = [
+  { ingredient = "gin", amount = "1", unit = "fl_oz" },
+  { ingredient = "cointreau", amount = "1", unit = "fl_oz" },
+  { ingredient = "lillet-blanc", amount = "1", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "absinthe", amount = "1", unit = "dash" },
+]
+instructions = ["Shake all ingredients with ice.", "Strain into a chilled coupe."]

@@ -1,0 +1,11 @@
+id = "hugo"
+name = "Hugo"
+sources = ["https://en.wikipedia.org/wiki/Hugo_(cocktail)"]
+notes = ["House measures for the reference's elderflower-liqueur version, rather than lemon-balm syrup."]
+ingredients = [
+  { ingredient = "prosecco", amount = "3", unit = "fl_oz" },
+  { ingredient = "elderflower-liqueur", amount = "1", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "1", unit = "fl_oz" },
+  { ingredient = "mint", amount = "6", unit = "leaf" },
+]
+instructions = ["Gently press the mint in a wine glass.", "Add ice, liqueur, prosecco, and soda, then stir gently."]
