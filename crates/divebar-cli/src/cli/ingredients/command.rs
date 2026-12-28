@@ -4,13 +4,14 @@ use std::num::NonZeroUsize;
 
 use clap::Subcommand;
 
+use super::list_options::ListOptions;
 use super::used_by::UsedBy;
 
 /// Listing, fulltext-ish search, details, and drinks containing an ingredient.
 #[derive(Debug, Subcommand)]
 pub(crate) enum IngredientCommand {
     /// List all ingredient definitions.
-    List,
+    List(ListOptions),
     /// Search names, aliases, descriptions, and notes (all query words must match).
     Search {
         /// Search text; quote queries containing spaces.
@@ -18,6 +19,9 @@ pub(crate) enum IngredientCommand {
         /// Maximum number of results.
         #[arg(long, default_value = "20")]
         limit: NonZeroUsize,
+        /// Histogram and ordering options applied before the result limit.
+        #[command(flatten)]
+        options: ListOptions,
     },
     /// Show one ingredient by ID, display name, or alias.
     Show {

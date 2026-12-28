@@ -137,3 +137,35 @@ fn empty_catalog_queries() {
     assert!(catalog.search_recipes("negroni", 10).is_empty());
     assert!(catalog.similar_recipes("negroni", 10).is_empty());
 }
+
+/// Exact usage counts match the index and respect optional inventory filtering.
+#[test]
+fn ingredient_usage_counts_are_unique_and_inventory_aware() {
+    let catalog = catalog();
+
+    for ingredient in catalog.ingredients() {
+        assert_eq!(
+            catalog.ingredient_recipe_count(&ingredient.id, None),
+            catalog.recipes_by_ingredient(&ingredient.id).count(),
+        );
+    }
+
+    let inventory =
+        divebar::Inventory::from_text("gin\ncampari\nsweet-vermouth", &catalog).unwrap();
+
+    assert_eq!(catalog.ingredient_recipe_count("gin", Some(&inventory)), 1);
+    assert_eq!(
+        catalog.ingredient_recipe_count("campari", Some(&inventory)),
+        2
+    );
+    assert_eq!(
+        catalog.ingredient_recipe_count("sweet-vermouth", Some(&inventory)),
+        1
+    );
+    assert_eq!(
+        catalog.ingredient_recipe_count("bourbon", Some(&inventory)),
+        0
+    );
+    assert_eq!(catalog.ingredient_recipe_count("unknown", None), 0);
+    assert_eq!(catalog.ingredient_recipe_count("liqueur", None), 0);
+}

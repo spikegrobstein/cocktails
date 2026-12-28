@@ -4,9 +4,23 @@ use std::collections::HashSet;
 
 use unicode_normalization::UnicodeNormalization;
 
-use crate::{Catalog, Ingredient, Recipe};
+use crate::{Catalog, Ingredient, Inventory, Recipe};
 
 impl Catalog {
+    /// Count unique recipes using an exact ingredient ID or explicit recipe alternative.
+    ///
+    /// When inventory is supplied, counts only makeable recipes. Categories are
+    /// not expanded automatically; unused and unknown ingredient IDs have count zero.
+    pub fn ingredient_recipe_count(
+        &self,
+        ingredient_id: &str,
+        inventory: Option<&Inventory>,
+    ) -> usize {
+        self.recipes_by_ingredient(ingredient_id)
+            .filter(|recipe| inventory.is_none_or(|inventory| inventory.can_make(recipe)))
+            .count()
+    }
+
     /// Resolve an ingredient ID, display name, or alias, ignoring case and accents.
     ///
     /// Punctuation and whitespace separate words; compact forms also match, so

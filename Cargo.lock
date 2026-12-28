@@ -134,6 +134,7 @@ dependencies = [
  "tempfile",
  "textwrap",
  "toml",
+ "unicode-normalization",
  "unicode-width",
 ]
 

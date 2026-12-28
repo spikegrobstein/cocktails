@@ -8,6 +8,7 @@ use std::{
 
 use serde_json::Value;
 use tempfile::{TempDir, tempdir};
+use unicode_normalization::{UnicodeNormalization, char::is_combining_mark};
 use unicode_width::UnicodeWidthStr;
 
 /// Locate the real collection relative to the CLI workspace member.
@@ -176,6 +177,266 @@ fn ingredient_queries() {
             .unwrap()
             .is_empty()
     );
+}
+
+/// Produce the documented case/accent-insensitive display-name ordering key.
+fn ingredient_name_key(value: &Value) -> String {
+    value["name"]
+        .as_str()
+        .unwrap()
+        .to_lowercase()
+        .nfkd()
+        .filter(|character| !is_combining_mark(*character))
+        .collect()
+}
+
+/// Ingredient lists support both alphabetical directions and most-used ordering.
+#[test]
+fn sorts_ingredients_by_name_or_usage() {
+    let alpha = json(&["ingredients", "list"]);
+    let reversed = json(&["ingredients", "list", "--sort", "reversed"]);
+    let used = json(&["ingredients", "list", "--histogram", "--sort", "use"]);
+
+    let alpha_items = alpha["ingredients"].as_array().unwrap();
+    let reversed_items = reversed["ingredients"].as_array().unwrap();
+    let used_items = used["ingredients"].as_array().unwrap();
+
+    assert!(
+        alpha_items
+            .windows(2)
+            .all(|pair| ingredient_name_key(&pair[0]) <= ingredient_name_key(&pair[1]))
+    );
+    assert_eq!(
+        alpha_items
+            .iter()
+            .map(|item| &item["id"])
+            .rev()
+            .collect::<Vec<_>>(),
+        reversed_items
+            .iter()
+            .map(|item| &item["id"])
+            .collect::<Vec<_>>(),
+    );
+    assert!(used_items.windows(2).all(|pair| {
+        let left = pair[0]["recipe_count"].as_u64().unwrap();
+        let right = pair[1]["recipe_count"].as_u64().unwrap();
+
+        left > right
+            || (left == right && ingredient_name_key(&pair[0]) <= ingredient_name_key(&pair[1]))
+    }));
+
+    let hidden_counts = json(&["ingredients", "list", "--sort", "use"]);
+    assert_eq!(
+        hidden_counts["ingredients"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|item| &item["id"])
+            .collect::<Vec<_>>(),
+        used_items
+            .iter()
+            .map(|item| &item["id"])
+            .collect::<Vec<_>>(),
+    );
+    assert!(
+        alpha_items
+            .iter()
+            .all(|item| item.get("recipe_count").is_none())
+    );
+}
+
+/// Histograms preserve flat ingredient records and accurate numeric counts in both formats.
+#[test]
+fn ingredient_histogram_machine_formats() {
+    let value = json(&["ingredients", "list", "--histogram"]);
+    let items = value["ingredients"].as_array().unwrap();
+    let gin = items.iter().find(|item| item["id"] == "gin").unwrap();
+    let unused = items.iter().find(|item| item["id"] == "amaro").unwrap();
+    let drinks = json(&["ingredients", "recipes", "gin"]);
+
+    assert_eq!(
+        gin["recipe_count"].as_u64().unwrap() as usize,
+        drinks["recipes"].as_array().unwrap().len()
+    );
+    assert_eq!(unused["recipe_count"], 0);
+    assert!(gin.get("ingredient").is_none());
+
+    let text = success(&[
+        "-o",
+        "toml",
+        "ingredients",
+        "list",
+        "--histogram",
+        "--sort",
+        "use",
+    ]);
+    let parsed: toml::Value = toml::from_str(&text).unwrap();
+    assert!(parsed["ingredients"][0]["recipe_count"].is_integer());
+    assert!(parsed["ingredients"][0]["id"].is_str());
+}
+
+/// Plain histograms use ASCII, pretty cards use Unicode, and zero/empty results stay safe.
+#[test]
+fn ingredient_histogram_human_formats() {
+    let plain = success(&[
+        "--color",
+        "always",
+        "-o",
+        "plain",
+        "ingredients",
+        "list",
+        "--histogram",
+        "--sort",
+        "use",
+    ]);
+    let pretty = success(&["--color", "always", "ingredients", "list", "--histogram"]);
+
+    assert!(plain.contains('#') && !plain.contains('█') && !plain.contains('\x1b'));
+    assert!(pretty.contains('█') && pretty.contains('\x1b'));
+    assert!(
+        success(&[
+            "-o",
+            "plain",
+            "ingredients",
+            "search",
+            "Kahlua",
+            "--histogram"
+        ])
+        .contains("0 |")
+    );
+    assert!(
+        success(&[
+            "-o",
+            "plain",
+            "ingredients",
+            "search",
+            "xxxxxxxxxxxx",
+            "--histogram"
+        ])
+        .contains("No ingredients found")
+    );
+}
+
+/// Header separators, right-aligned counts, and bar origins stay in fixed display columns.
+#[test]
+fn ingredient_histogram_columns_are_aligned() {
+    for format in ["plain", "pretty"] {
+        let text = success(&[
+            "--color",
+            "never",
+            "-o",
+            format,
+            "ingredients",
+            "list",
+            "--histogram",
+            "--sort",
+            "use",
+        ]);
+
+        let rows: Vec<_> = text.lines().filter(|line| line.contains(" | ")).collect();
+        assert_eq!(rows.len(), 88, "{text}");
+
+        let widths: Vec<_> = rows
+            .iter()
+            .map(|line| {
+                let parts: Vec<_> = line.split('|').collect();
+                assert_eq!(parts.len(), 3, "{line}");
+
+                (
+                    UnicodeWidthStr::width(parts[0]),
+                    UnicodeWidthStr::width(parts[1]),
+                )
+            })
+            .collect();
+
+        assert!(widths.iter().all(|width| *width == widths[0]), "{text}");
+
+        if format == "pretty" {
+            assert!(
+                text.lines().all(|line| UnicodeWidthStr::width(line) == 76),
+                "{text}"
+            );
+        }
+    }
+}
+
+/// Search sorting happens before limiting, and all sort values are discoverable in help.
+#[test]
+fn ingredient_search_sorting_and_help() {
+    let all = json(&[
+        "ingredients",
+        "search",
+        "liqueur",
+        "--limit",
+        "100",
+        "--sort",
+        "use",
+        "--histogram",
+    ]);
+    let limited = json(&[
+        "ingredients",
+        "search",
+        "liqueur",
+        "--limit",
+        "1",
+        "--sort",
+        "use",
+        "--histogram",
+    ]);
+
+    assert_eq!(limited["ingredients"][0], all["ingredients"][0]);
+
+    let help = success(&["--color", "never", "ingredients", "list", "--help"]);
+    assert!(help.contains("--histogram") && help.contains("--sort"));
+
+    for mode in ["alpha", "reversed", "use"] {
+        assert!(help.contains(mode));
+    }
+
+    failure(
+        command()
+            .args(["ingredients", "list", "--sort", "invalid"])
+            .output()
+            .unwrap(),
+        2,
+        "invalid value",
+    );
+}
+
+/// Inventory-filtered histograms count only makeable recipes, including zero-use categories.
+#[test]
+fn ingredient_histogram_respects_inventory() {
+    let directory = tempdir().unwrap();
+    fs::write(
+        directory.path().join("Inventory.txt"),
+        "gin\ncampari\nsweet-vermouth",
+    )
+    .unwrap();
+
+    let value = output_json(
+        elsewhere(directory.path())
+            .env("DIVEBAR_NO_INVENTORY", "false")
+            .args([
+                "-o",
+                "json",
+                "ingredients",
+                "list",
+                "--histogram",
+                "--sort",
+                "use",
+            ])
+            .output()
+            .unwrap(),
+    );
+    let items = value["ingredients"].as_array().unwrap();
+
+    assert_eq!(items[0]["id"], "campari");
+    assert_eq!(items[0]["recipe_count"], 2);
+    assert_eq!(
+        items.iter().find(|item| item["id"] == "gin").unwrap()["recipe_count"],
+        1
+    );
+    assert!(items.iter().all(|item| item["id"] != "vodka"));
 }
 
 /// Recipe ingredient queries reuse exact indexes and optional subtype expansion.

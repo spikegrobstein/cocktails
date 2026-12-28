@@ -8,6 +8,8 @@ use response::Response;
 
 /// User-selectable output formats.
 pub(crate) mod format;
+/// Ingredient listing records with optional recipe-use counts.
+pub(crate) mod ingredient_listing;
 /// Complete, unstyled human-readable record rendering.
 mod plain;
 /// Terminal-friendly box drawing and ANSI styling.
@@ -28,8 +30,8 @@ pub(crate) fn render(
     color: bool,
 ) -> Result<String> {
     Ok(match format {
-        OutputFormat::Pretty => pretty::render(&plain::render(response, catalog), color),
-        OutputFormat::Plain => plain::render(response, catalog),
+        OutputFormat::Pretty => pretty::render(&plain::render(response, catalog, true), color),
+        OutputFormat::Plain => plain::render(response, catalog, false),
         OutputFormat::Toml => toml::to_string_pretty(response)?,
         OutputFormat::Json => serde_json::to_string_pretty(response)?,
     })

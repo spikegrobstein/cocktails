@@ -3,6 +3,7 @@
 use divebar::{Ingredient, Recipe};
 use serde::Serialize;
 
+use super::ingredient_listing::IngredientListing;
 use super::similar_drink::SimilarDrink;
 
 /// Command results shared by the four renderers; machine formats include `kind`.
@@ -12,7 +13,10 @@ pub(crate) enum Response<'a> {
     /// An ingredient listing or search result, including an empty result set.
     Ingredients {
         /// Matching ingredient records in deterministic order.
-        ingredients: Vec<&'a Ingredient>,
+        ingredients: Vec<IngredientListing<'a>>,
+        /// Human-rendering option; machine output carries numeric counts instead.
+        #[serde(skip)]
+        histogram: bool,
     },
     /// One fully specified ingredient.
     Ingredient {

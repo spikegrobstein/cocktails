@@ -1,19 +1,33 @@
 //! Unstyled record rendering that preserves ingredient details and instructions.
 
 use divebar::{Catalog, Ingredient, Recipe};
+use unicode_width::UnicodeWidthStr;
 
-use super::{response::Response, similar_drink::SimilarDrink};
+use super::{
+    ingredient_listing::IngredientListing, response::Response, similar_drink::SimilarDrink,
+};
 
 /// Unit-label rendering regressions.
 #[cfg(test)]
 mod tests;
 
-/// Render one command response as simple text without ANSI or box characters.
-pub(super) fn render(response: &Response<'_>, catalog: &Catalog) -> String {
+/// Render one command response without ANSI; pretty mode permits Unicode histogram bars.
+pub(super) fn render(response: &Response<'_>, catalog: &Catalog, pretty: bool) -> String {
     match response {
-        Response::Ingredients { ingredients } => {
+        Response::Ingredients {
+            ingredients,
+            histogram,
+        } => {
             let mut lines = vec![format!("Ingredients ({})", ingredients.len())];
-            lines.extend(ingredients.iter().map(|i| format!("{} [{}]", i.name, i.id)));
+            if *histogram && !ingredients.is_empty() {
+                lines.extend(render_histogram(ingredients, pretty));
+            } else {
+                lines.extend(
+                    ingredients.iter().map(|entry| {
+                        format!("{} [{}]", entry.ingredient.name, entry.ingredient.id)
+                    }),
+                );
+            }
             if ingredients.is_empty() {
                 lines.push("No ingredients found.".into());
             }
@@ -75,6 +89,64 @@ pub(super) fn render(response: &Response<'_>, catalog: &Catalog) -> String {
             text
         }
     }
+}
+
+/// Render aligned label/count/bar columns, accounting for Unicode display widths.
+///
+/// Counts are right-aligned and every bar starts in the same column. Pretty bars
+/// use the remaining 72-column card interior; plain output permits up to 24 cells.
+fn render_histogram(ingredients: &[IngredientListing<'_>], pretty: bool) -> Vec<String> {
+    let labels: Vec<_> = ingredients
+        .iter()
+        .map(|entry| format!("{} [{}]", entry.ingredient.name, entry.ingredient.id))
+        .collect();
+
+    let label_width = labels
+        .iter()
+        .map(|label| UnicodeWidthStr::width(label.as_str()))
+        .max()
+        .unwrap_or(0)
+        .max("Ingredient".len());
+    let max_count = ingredients
+        .iter()
+        .filter_map(|entry| entry.recipe_count)
+        .max()
+        .unwrap_or(0);
+    let count_width = max_count.to_string().len().max("Drinks".len());
+    let bar_width = if pretty {
+        72_usize
+            .saturating_sub(label_width + count_width + 6)
+            .min(24)
+    } else {
+        24
+    };
+
+    let mut lines = vec![format!(
+        "{}{} | {:>count_width$} | Histogram",
+        "Ingredient",
+        " ".repeat(label_width - "Ingredient".len()),
+        "Drinks"
+    )];
+
+    for (entry, label) in ingredients.iter().zip(labels) {
+        let count = entry.recipe_count.unwrap_or(0);
+        let bar =
+            if pretty { "█" } else { "#" }.repeat(histogram_width(count, max_count, bar_width));
+        let padding = " ".repeat(label_width - UnicodeWidthStr::width(label.as_str()));
+
+        lines.push(
+            format!("{label}{padding} | {count:>count_width$} | {bar}")
+                .trim_end()
+                .to_owned(),
+        );
+    }
+
+    lines
+}
+
+/// Scale a count to a bounded bar length without overflow or division by zero.
+fn histogram_width(count: usize, max: usize, width: usize) -> usize {
+    ((count as u128 * width as u128).div_ceil(max.max(1) as u128)).min(width as u128) as usize
 }
 
 /// Resolve an ingredient reference to its display name, retaining unknown IDs safely.

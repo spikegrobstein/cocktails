@@ -183,6 +183,8 @@ Run through Cargo from this directory:
 
 ```sh
 cargo run -p divebar-cli -- ingredients list
+cargo run -p divebar-cli -- ingredients list --histogram --sort use
+cargo run -p divebar-cli -- ingredients list --sort reversed
 cargo run -p divebar-cli -- ingredients search "coffee"
 cargo run -p divebar-cli -- ingredients show triplesec
 cargo run -p divebar-cli -- ingredients recipes campari
@@ -209,6 +211,10 @@ Global options work before or after subcommands:
 **All default and relative paths are interpreted independently against the current working directory.** Ingredient/recipe directory overrides do not relocate `Inventory.txt`. Command-line path options take precedence over their environment variables.
 
 Ingredient queries accept IDs, display names, or aliases. Ingredient text search matches all query words against names, aliases, descriptions, and notes. Recipe name search tolerates typos; `show` requires an exact ID/name rather than guessing.
+
+Ingredient `list` and `search` accept `--sort alpha|reversed|use`: A–Z (default), Z–A, or most-used first with alphabetical tie-breaking. Name ordering ignores case and accents, and sorting happens before search limits.
+
+Add `--histogram` to either operation to display drink-use counts and scaled bars. JSON/TOML add a numeric `recipe_count` to each ingredient instead of drawing bars. Counts are unique recipes using the exact ingredient ID or an explicit recipe alternative, **not** all category descendants. Unused ingredients remain visible with zero counts; active inventory restricts counts to makeable drinks.
 
 Recipe detail includes similar drinks by default, showing only their name, ID, and score. Use `--no-similar` to hide them (`--similar 0` also works), or `--similar N` to change the count. `--no-similar` overrides the count and detail flags.
 

@@ -8,6 +8,10 @@ use command::IngredientCommand;
 
 /// Ingredient-specific subcommand variants.
 mod command;
+/// Reusable histogram and ordering arguments for listing and searching.
+mod list_options;
+/// Supported ingredient sort modes.
+mod sort;
 /// Shared options for finding drinks using an ingredient.
 pub(crate) mod used_by;
 
@@ -29,20 +33,34 @@ impl Ingredients {
         inventory: Option<&Inventory>,
     ) -> Result<Response<'a>> {
         Ok(match &self.command {
-            IngredientCommand::List => Response::Ingredients {
-                ingredients: catalog
-                    .ingredients()
-                    .iter()
-                    .filter(|ingredient| inventory.is_none_or(|i| i.has_ingredient(&ingredient.id)))
-                    .collect(),
+            IngredientCommand::List(options) => Response::Ingredients {
+                ingredients: options.apply(
+                    catalog.ingredients().iter().filter(|ingredient| {
+                        inventory.is_none_or(|i| i.has_ingredient(&ingredient.id))
+                    }),
+                    catalog,
+                    inventory,
+                    usize::MAX,
+                ),
+                histogram: options.histogram,
             },
-            IngredientCommand::Search { query, limit } => Response::Ingredients {
-                ingredients: catalog
-                    .search_ingredients(query)
-                    .into_iter()
-                    .filter(|ingredient| inventory.is_none_or(|i| i.has_ingredient(&ingredient.id)))
-                    .take(limit.get())
-                    .collect(),
+            IngredientCommand::Search {
+                query,
+                limit,
+                options,
+            } => Response::Ingredients {
+                ingredients: options.apply(
+                    catalog
+                        .search_ingredients(query)
+                        .into_iter()
+                        .filter(|ingredient| {
+                            inventory.is_none_or(|i| i.has_ingredient(&ingredient.id))
+                        }),
+                    catalog,
+                    inventory,
+                    limit.get(),
+                ),
+                histogram: options.histogram,
             },
             IngredientCommand::Show { ingredient } => Response::Ingredient {
                 ingredient: catalog.ingredient(ingredient).ok_or_else(|| {
