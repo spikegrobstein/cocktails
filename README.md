@@ -210,7 +210,14 @@ Global options work before or after subcommands:
 
 Ingredient queries accept IDs, display names, or aliases. Ingredient text search matches all query words against names, aliases, descriptions, and notes. Recipe name search tolerates typos; `show` requires an exact ID/name rather than guessing.
 
-Recipe detail includes similar drinks by default; use `--similar 0` to hide them. Recommendations use discriminatively weighted ingredient overlap, with shared-ingredient explanations—not an opaque promise of matching flavor. Negroni suggestions include Boulevardier.
+Recipe detail includes similar drinks by default, showing only their name, ID, and score. Use `--no-similar` to hide them (`--similar 0` also works), or `--similar N` to change the count. `--no-similar` overrides the count and detail flags.
+
+Add `--similar-show-details` to `recipes show` or `recipes similar` to include the shared-ingredient explanations. JSON/TOML recommendations likewise contain only `id`, `name`, and `score` by default; the flag adds `reasons`, not full nested recipes. Recommendations use discriminatively weighted ingredient overlap—not an opaque promise of matching flavor. Negroni suggestions include Boulevardier.
+
+```sh
+cargo run -p divebar-cli -- recipes show negroni --no-similar
+cargo run -p divebar-cli -- recipes show negroni --similar-show-details
+```
 
 Help/version requests do not require data files. Success exits 0, catalog/lookup/I/O errors exit 1, and invalid command syntax exits 2. Diagnostics go to stderr, keeping machine output clean.
 

@@ -1,8 +1,8 @@
 //! Unstyled record rendering that preserves ingredient details and instructions.
 
-use divebar::{Catalog, Ingredient, Recipe, SimilarRecipe};
+use divebar::{Catalog, Ingredient, Recipe};
 
-use super::response::Response;
+use super::{response::Response, similar_drink::SimilarDrink};
 
 /// Unit-label rendering regressions.
 #[cfg(test)]
@@ -193,16 +193,16 @@ fn append_list(lines: &mut Vec<String>, heading: &str, values: &[String]) {
     }
 }
 
-/// Render similarity as ranking scores and explicit shared-ingredient explanations.
-fn render_similar(similar: &[SimilarRecipe<'_>]) -> String {
-    let mut lines = vec!["Similar drinks (ingredient overlap)".into()];
+/// Render recommendation identities/scores and any explicitly requested explanations.
+fn render_similar(similar: &[SimilarDrink<'_>]) -> String {
+    let mut lines = vec!["Similar drinks".into()];
     if similar.is_empty() {
         lines.push("No related recipes found.".into());
     }
     for item in similar {
         lines.push(format!(
             "- {} [{}] (score {:.3})",
-            item.recipe.name, item.recipe.id, item.score
+            item.name, item.id, item.score
         ));
         lines.extend(item.reasons.iter().map(|reason| format!("  {reason}")));
     }

@@ -237,7 +237,7 @@ fn recipe_details_and_similarity() {
             .as_array()
             .unwrap()
             .iter()
-            .any(|i| i["recipe"]["id"] == "boulevardier")
+            .any(|i| i["id"] == "boulevardier")
     );
     assert!(
         !shown["recipe"]["instructions"]
@@ -253,6 +253,93 @@ fn recipe_details_and_similarity() {
             .unwrap()
             .is_empty()
     );
+}
+
+/// Recommendations omit explanations/full recipes by default in machine formats.
+#[test]
+fn similar_drinks_are_compact_by_default() {
+    for operation in ["show", "similar"] {
+        let shown = json(&["recipes", operation, "negroni"]);
+        for item in shown["similar"].as_array().unwrap() {
+            assert_eq!(item.as_object().unwrap().len(), 3);
+            assert!(item["id"].is_string());
+            assert!(item["name"].is_string());
+            assert!(item["score"].is_number());
+            assert!(item.get("recipe").is_none());
+            assert!(item.get("reasons").is_none());
+        }
+    }
+}
+
+/// Both human and machine formats honor the opt-in explanation flag.
+#[test]
+fn similar_details_are_opt_in_for_all_formats() {
+    for operation in ["show", "similar"] {
+        for format in ["plain", "pretty", "json", "toml"] {
+            let base = [
+                "--color", "never", "-o", format, "recipes", operation, "negroni",
+            ];
+            let compact = success(&base);
+            let mut args = base.to_vec();
+            args.push("--similar-show-details");
+            let detailed = success(&args);
+            assert!(!compact.contains("Shares "));
+            assert!(detailed.contains("Shares "));
+            if format == "json" {
+                let value: Value = serde_json::from_str(&detailed).unwrap();
+                assert!(
+                    !value["similar"][0]["reasons"]
+                        .as_array()
+                        .unwrap()
+                        .is_empty()
+                );
+                assert!(value["similar"][0].get("recipe").is_none());
+            } else if format == "toml" {
+                let value: toml::Value = toml::from_str(&detailed).unwrap();
+                assert!(
+                    !value["similar"][0]["reasons"]
+                        .as_array()
+                        .unwrap()
+                        .is_empty()
+                );
+                assert!(value["similar"][0].get("recipe").is_none());
+            }
+        }
+    }
+}
+
+/// The explicit disable flag works in every format and overrides count/detail options.
+#[test]
+fn recipe_show_can_disable_similar_drinks() {
+    for format in ["plain", "pretty", "json", "toml"] {
+        let text = success(&[
+            "--color",
+            "never",
+            "-o",
+            format,
+            "recipes",
+            "show",
+            "negroni",
+            "--similar",
+            "10",
+            "--similar-show-details",
+            "--no-similar",
+        ]);
+        assert!(text.contains("Negroni"));
+        assert!(!text.contains("Boulevardier") && !text.contains("Shares "));
+        if format == "json" {
+            let value: Value = serde_json::from_str(&text).unwrap();
+            assert!(value["similar"].as_array().unwrap().is_empty());
+        } else if format == "toml" {
+            let value: toml::Value = toml::from_str(&text).unwrap();
+            assert!(value["similar"].as_array().unwrap().is_empty());
+        } else {
+            assert!(!text.contains("Similar drinks"));
+            assert!(text.contains("Instructions"));
+        }
+    }
+    let help = success(&["--color", "never", "recipes", "show", "--help"]);
+    assert!(help.contains("--no-similar") && help.contains("--similar-show-details"));
 }
 
 /// All response shapes produce valid TOML and JSON, including nested recipe arrays.

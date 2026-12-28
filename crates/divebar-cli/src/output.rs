@@ -14,6 +14,8 @@ mod plain;
 mod pretty;
 /// Serializable command-result envelope.
 pub(crate) mod response;
+/// Compact similar-drink identities and optionally requested explanations.
+pub(crate) mod similar_drink;
 
 /// Render a response without writing to a stream.
 ///

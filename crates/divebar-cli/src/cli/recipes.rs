@@ -3,7 +3,10 @@
 use clap::Args;
 use divebar::{Catalog, Inventory, Recipe};
 
-use crate::{Result, output::response::Response};
+use crate::{
+    Result,
+    output::{response::Response, similar_drink::SimilarDrink},
+};
 use command::RecipeCommand;
 
 /// Recipe-specific subcommand variants.
@@ -43,30 +46,63 @@ impl Recipes {
                     .collect(),
             },
             RecipeCommand::Using(args) => args.run(catalog, inventory)?,
-            RecipeCommand::Show { recipe, similar } => {
+            RecipeCommand::Show {
+                recipe,
+                similar,
+                no_similar,
+                similar_show_details,
+            } => {
                 let found = find_recipe(catalog, recipe)?;
                 Response::Recipe {
                     recipe: found,
-                    similar: catalog
-                        .similar_recipes(recipe, catalog.recipes().len())
-                        .into_iter()
-                        .filter(|item| super::inventory::allows(inventory, item.recipe))
-                        .take(*similar)
-                        .collect(),
+                    similar: suggestions(
+                        catalog,
+                        inventory,
+                        recipe,
+                        if *no_similar { 0 } else { *similar },
+                        *similar_show_details,
+                    ),
                     available: inventory.map(|inventory| inventory.can_make(found)),
                 }
             }
-            RecipeCommand::Similar { recipe, limit } => Response::Similar {
+            RecipeCommand::Similar {
+                recipe,
+                limit,
+                similar_show_details,
+            } => Response::Similar {
                 recipe: find_recipe(catalog, recipe)?,
-                similar: catalog
-                    .similar_recipes(recipe, catalog.recipes().len())
-                    .into_iter()
-                    .filter(|item| super::inventory::allows(inventory, item.recipe))
-                    .take(limit.get())
-                    .collect(),
+                similar: suggestions(
+                    catalog,
+                    inventory,
+                    recipe,
+                    limit.get(),
+                    *similar_show_details,
+                ),
             },
         })
     }
+}
+
+/// Filter recommendations before limiting and retain explanations only on request.
+///
+/// A zero limit avoids similarity computation entirely, including --no-similar.
+fn suggestions<'a>(
+    catalog: &'a Catalog,
+    inventory: Option<&Inventory>,
+    recipe: &str,
+    limit: usize,
+    show_details: bool,
+) -> Vec<SimilarDrink<'a>> {
+    if limit == 0 {
+        return Vec::new();
+    }
+    catalog
+        .similar_recipes(recipe, catalog.recipes().len())
+        .into_iter()
+        .filter(|item| super::inventory::allows(inventory, item.recipe))
+        .take(limit)
+        .map(|item| SimilarDrink::from_match(item, show_details))
+        .collect()
 }
 
 /// Resolve an exact recipe identity without silently choosing a fuzzy result.

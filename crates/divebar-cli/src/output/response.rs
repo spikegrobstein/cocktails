@@ -1,7 +1,9 @@
 //! Stable structured result envelopes for every successful CLI operation.
 
-use divebar::{Ingredient, Recipe, SimilarRecipe};
+use divebar::{Ingredient, Recipe};
 use serde::Serialize;
+
+use super::similar_drink::SimilarDrink;
 
 /// Command results shared by the four renderers; machine formats include `kind`.
 #[derive(Debug, Serialize)]
@@ -26,8 +28,8 @@ pub(crate) enum Response<'a> {
     Recipe {
         /// Complete single-drink recipe.
         recipe: &'a Recipe,
-        /// Ranked related recipes with scores and explanations.
-        similar: Vec<SimilarRecipe<'a>>,
+        /// Ranked drink identities and scores, with explanations only on request.
+        similar: Vec<SimilarDrink<'a>>,
         /// Whether supplies suffice when inventory filtering is active.
         #[serde(skip_serializing_if = "Option::is_none")]
         available: Option<bool>,
@@ -36,8 +38,8 @@ pub(crate) enum Response<'a> {
     Similar {
         /// Source recipe used to produce the recommendations.
         recipe: &'a Recipe,
-        /// Ranked related recipes with scores and explanations.
-        similar: Vec<SimilarRecipe<'a>>,
+        /// Ranked drink identities and scores, with explanations only on request.
+        similar: Vec<SimilarDrink<'a>>,
     },
     /// A successful validation report; invalid catalogs return an error instead.
     Validation {
