@@ -12,6 +12,7 @@ doc = false
 
 [dependencies]
 divebar = { path = "../divebar" }
+divebar-tui = { path = "../divebar-tui" }
 anstyle.workspace = true
 clap.workspace = true
 serde.workspace = true

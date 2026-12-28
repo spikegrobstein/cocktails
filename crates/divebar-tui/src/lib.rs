@@ -1,0 +1,82 @@
+//! Keyboard-driven ingredient and cocktail browsing, launched by the Divebar CLI.
+//!
+//! [`App`] separates event handling from rendering so navigation can be tested
+//! without a terminal. [`run`] owns raw/alternate-screen lifecycle and rejects
+//! redirected input/output before changing terminal settings.
+
+#![deny(missing_docs)]
+
+use std::io::{self, IsTerminal};
+
+use crossterm::event::{self, Event};
+use divebar::{Catalog, Inventory};
+
+/// Application state and keyboard transitions.
+mod app;
+
+/// A list's query, sorting, and table selection.
+mod browser_list;
+
+/// Human-readable ingredient and recipe text.
+mod details;
+
+/// Browser modes and focused-list identity.
+mod mode;
+
+/// Full-screen recipe overlay state.
+mod recipe_modal;
+
+/// Search rollback information.
+mod search_session;
+
+/// List ordering choices.
+mod sort_order;
+
+/// RAII terminal setup and restoration.
+mod terminal;
+
+/// Ratatui layout, tables, details, and contextual legends.
+mod ui;
+
+pub use app::App;
+pub use mode::Mode;
+pub use sort_order::SortOrder;
+
+/// Run the interactive browser until the user quits.
+///
+/// Colors can be disabled independently of terminal cursor/control sequences.
+/// The catalog and optional inventory are loaded by the caller, before raw mode.
+///
+/// # Errors
+///
+/// Returns an error for non-terminal stdin/stdout, terminal setup, event reading,
+/// rendering, or restoration failures. A drop guard also restores the terminal
+/// when unwinding after a panic.
+pub fn run(catalog: Catalog, inventory: Option<Inventory>, color: bool) -> io::Result<()> {
+    if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
+        return Err(io::Error::other(
+            "interactive mode requires terminal stdin and stdout; use a subcommand for noninteractive output",
+        ));
+    }
+
+    let mut app = App::new(catalog, inventory, color);
+    let mut terminal = terminal::TerminalSession::enter()?;
+
+    let result = (|| {
+        while !app.should_quit() {
+            terminal.draw(&mut app)?;
+
+            match event::read()? {
+                Event::Key(key) => app.handle_key(key),
+                Event::Resize(_, _) => {}
+                _ => {}
+            }
+        }
+
+        Ok(())
+    })();
+
+    let restoration = terminal.finish();
+
+    result.and(restoration)
+}

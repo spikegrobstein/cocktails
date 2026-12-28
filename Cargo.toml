@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/divebar", "crates/divebar-cli"]
+members = ["crates/divebar", "crates/divebar-cli", "crates/divebar-tui"]
 resolver = "3"
 
 [workspace.package]
@@ -19,3 +19,5 @@ strsim = "0.11"
 textwrap = { version = "0.16", default-features = false, features = ["unicode-width"] }
 unicode-normalization = "0.1"
 unicode-width = "0.2"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm", "layout-cache"] }
+crossterm = "0.29"

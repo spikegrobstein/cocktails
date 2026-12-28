@@ -286,6 +286,7 @@ Public API documentation is required by the crate's `deny(missing_docs)` lint. T
 
 ```text
 divebar
+├── interactive                         keyboard browser; default without a subcommand
 ├── ingredients                         alias: ingredient
 │   ├── list                            alias: ls — list known ingredients
 │   ├── search <QUERY>                  search names, aliases, and descriptions
@@ -309,9 +310,36 @@ divebar
 | `ingredients recipes` / `recipes using` | `--include-subtypes` to include category descendants |
 | `recipes show` | `--no-similar`, `--similar N` (default: 5), `--similar-show-details` |
 | `recipes similar` | `--limit N` (default: 5), `--similar-show-details` |
-| Every command | `-o pretty\|plain\|toml\|json`, `--color auto\|always\|never`, `--help` |
+| Noninteractive output | `-o pretty\|plain\|toml\|json` |
+| Every command | `--color auto\|always\|never`, `--help` |
 
 Ingredient arguments accept IDs, display names, or aliases. Recipe detail/similarity arguments accept exact IDs or names; use `recipes search` for typo-tolerant lookup. Inventory filtering applies unless disabled, while `validate` always checks the entire catalog. Data-directory and inventory overrides are listed below.
+
+### Interactive browser
+
+Run `divebar` or `divebar interactive` (through Cargo: `cargo run -p divebar-cli -- interactive`).
+The Ratatui browser requires terminal input and output; use the other subcommands for pipes or structured output. `--output` does not change the interactive display. `--color never` disables its colors.
+
+Start with ingredients on the left and ingredient information on the right. Press `r` to open a third column: recipes for the selected ingredient in the center, recipe details on the right. Press Enter on a recipe to open its full-screen modal. Escape closes the modal; another Escape returns from recipe selection to ingredients.
+
+| Key | Action |
+| --- | --- |
+| `1` / `2` | Browse ingredients / recipes |
+| `↑` / `↓`, Home / End | Select an item, or jump to the first / last |
+| `r` / `→` / Enter on an ingredient | Browse its recipes |
+| Enter on a recipe | Open the full-screen recipe |
+| `/` | Edit a live fuzzy search in the focused list |
+| Enter / Escape during search | Apply / cancel; Ctrl+u clears the query |
+| `s` / `S` | Cycle sorting / reverse the order |
+| PgUp / PgDn | Scroll details; modal also supports arrows and Home / End |
+| `c` in ingredient browsing | Toggle category descendants in recipe matches and use counts |
+| `a` with a loaded inventory | Toggle availability filtering |
+| Escape | Close modal, return to ingredients, or clear the current filter |
+| `q` / Ctrl+c | Quit (while typing a search, use Ctrl+c) |
+
+A context-sensitive key legend stays at the bottom. Searches include fuzzy names, ingredient aliases, category relationships, and directional substitution suggestions; these are discovery aids, **not** ingredient equivalence or proof of availability. Recipe searches also match their ingredients and explicit alternatives. Results retain the selected name/count ordering. Each list keeps its own search and sorting state.
+
+Ingredient sorting cycles between name and drink-use count; recipe sorting cycles between name and ingredient count, since recipes have no usage-history data. Counts sort highest first by default; `S` reverses. Availability and subtype settings affect ingredient use counts. More useful future sorts would be missing-supply count and similarity to a selected drink; preparation time would need additional metadata.
 
 ### Running commands
 
@@ -340,7 +368,7 @@ Singular aliases work throughout: `divebar ingredient ls`, `divebar recipe ls`, 
 Global options work before or after subcommands:
 
 * `--output pretty|plain|toml|json` (`-o`): pretty is the default, with box drawing and terminal color. Plain is simple text; JSON and TOML preserve full records and real ingredient arrays.
-* `--color auto|always|never`: controls help and pretty output. Auto colors a terminal but not redirected output; `NO_COLOR` disables automatic color. Plain, JSON, and TOML never add styling.
+* `--color auto|always|never`: controls help, pretty output, and the interactive theme. Auto colors a terminal but not redirected output; `NO_COLOR` disables automatic color. Plain, JSON, and TOML never add styling.
 * `--ingredients-dir PATH` / `DIVEBAR_INGREDIENTS_DIR`: default `ingredients/`.
 * `--recipes-dir PATH` / `DIVEBAR_RECIPES_DIR`: default `recipes/`.
 * `--inventory-file PATH` / `DIVEBAR_INVENTORY_FILE`: override optional inventory discovery.

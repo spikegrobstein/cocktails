@@ -45,8 +45,12 @@ pub fn run() -> ExitCode {
 }
 
 /// Load a validated catalog, dispatch one command, and write only its result to stdout.
-fn execute(cli: cli::Cli) -> Result<ExitCode> {
-    let validating = matches!(cli.command, cli::command::Command::Validate);
+fn execute(mut cli: cli::Cli) -> Result<ExitCode> {
+    let command = cli
+        .command
+        .take()
+        .unwrap_or(cli::command::Command::Interactive);
+    let validating = matches!(command, cli::command::Command::Validate);
 
     // Validation reports render without ingredient-name lookups, so they need no
     // partially loaded catalog. Other commands keep strict, fail-fast loading.
@@ -62,7 +66,12 @@ fn execute(cli: cli::Cli) -> Result<ExitCode> {
         cli::inventory::load(&cli, &catalog)?
     };
 
-    let response = match cli.command {
+    let response = match command {
+        cli::command::Command::Interactive => {
+            divebar_tui::run(catalog, inventory, cli.color.enabled())?;
+
+            return Ok(ExitCode::SUCCESS);
+        }
         cli::command::Command::Ingredients(args) => args.run(&catalog, inventory.as_ref())?,
         cli::command::Command::Recipes(args) => args.run(&catalog, inventory.as_ref())?,
         cli::command::Command::Validate => {

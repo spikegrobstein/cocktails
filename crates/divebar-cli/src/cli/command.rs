@@ -7,6 +7,9 @@ use super::{ingredients::Ingredients, recipes::Recipes};
 /// Subcommands that operate on ingredients, recipes, validation, or app statistics.
 #[derive(Debug, Subcommand)]
 pub(crate) enum Command {
+    /// Open the keyboard-driven ingredient and recipe browser (default).
+    Interactive,
+
     /// List, search, and inspect ingredient definitions.
     #[command(visible_alias = "ingredient")]
     Ingredients(Ingredients),

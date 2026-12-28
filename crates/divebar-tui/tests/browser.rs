@@ -1,0 +1,569 @@
+//! Terminal-independent navigation, live search, sorting, modal, and rendering tests.
+
+use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
+use divebar::{Catalog, Ingredient, Inventory, Recipe};
+use divebar_tui::{App, Mode, SortOrder};
+use ratatui::{Terminal, backend::TestBackend, style::Color};
+
+/// Construct a small, relationship-rich catalog with long details for scroll tests.
+fn catalog() -> Catalog {
+    let definitions = [
+        "id='gin'\nname='Gin'\naliases=['juniper spirit']",
+        "id='campari'\nname='Campari'\nparents=['liqueur']",
+        "id='sweet-vermouth'\nname='Sweet vermouth'",
+        "id='bourbon'\nname='Bourbon'\nparents=['whiskey']\nsubstitutions=[{ingredient='rye',notes='Spicier variation.'}]",
+        "id='rye'\nname='Rye'\nparents=['whiskey']",
+        "id='whiskey'\nname='Whiskey'",
+        "id='liqueur'\nname='Liqueur'",
+        "id='coffee-liqueur'\nname='Coffee liqueur'\nparents=['liqueur']",
+        "id='kahlua'\nname='Kahlúa'\naliases=['Kahlua']\nparents=['coffee-liqueur']",
+        "id='vodka'\nname='Vodka'",
+        "id='simple-syrup'\nname='Simple syrup'\ninstructions=['Mix sugar and water.','Cool and refrigerate.']",
+    ];
+    let ingredients: Vec<Ingredient> = definitions
+        .iter()
+        .map(|text| toml::from_str(text).unwrap())
+        .collect();
+    let specs = [
+        (
+            "negroni",
+            "Negroni",
+            vec!["gin", "campari", "sweet-vermouth"],
+        ),
+        (
+            "boulevardier",
+            "Boulevardier",
+            vec!["bourbon", "campari", "sweet-vermouth"],
+        ),
+        (
+            "black-russian",
+            "Black Russian",
+            vec!["vodka", "coffee-liqueur"],
+        ),
+        ("gin-sipper", "Gin Sipper", vec!["gin"]),
+        (
+            "coffee-old-fashioned",
+            "Coffee Old Fashioned",
+            vec!["bourbon", "coffee-liqueur"],
+        ),
+    ];
+    let recipes = specs.into_iter().map(|(id, name, ids)| {
+        let requirements: Vec<_> = ids.iter().map(|ingredient| {
+            format!("{{ingredient={ingredient:?}, amount='1', unit='fl_oz'}}")
+        }).collect();
+
+        let mut recipe: Recipe = toml::from_str(&format!(
+            "id={id:?}\nname={name:?}\ningredients=[{}]\ninstructions=['Stir with ice.','Strain into a glass.']\nsources=['https://example.com/reference']",
+            requirements.join(",")
+        )).unwrap();
+
+        recipe.notes = (0..25).map(|index| format!(
+            "Long detail note {index}: keep the complete preparation and provenance visible while scrolling."
+        )).collect();
+
+        recipe
+    }).collect();
+
+    Catalog::new(ingredients, recipes).unwrap()
+}
+
+/// Build the default browser without inventory filtering.
+fn app() -> App {
+    App::new(catalog(), None, false)
+}
+
+/// Apply an ordinary press event.
+fn key(app: &mut App, code: KeyCode) {
+    app.handle_key(KeyEvent::new(code, KeyModifiers::NONE));
+}
+
+/// Replace the active query through real search keys and commit it.
+fn search(app: &mut App, query: &str) {
+    key(app, KeyCode::Char('/'));
+    app.handle_key(KeyEvent::new(KeyCode::Char('u'), KeyModifiers::CONTROL));
+
+    for character in query.chars() {
+        key(app, KeyCode::Char(character));
+    }
+
+    key(app, KeyCode::Enter);
+}
+
+/// Select a specific ingredient among the fuzzy result rows without mutating internals.
+fn ingredient(app: &mut App, id: &str) {
+    search(app, id);
+
+    for _ in 0..app.visible_ingredients().count() {
+        if app
+            .selected_ingredient()
+            .is_some_and(|ingredient| ingredient.id == id)
+        {
+            return;
+        }
+
+        key(app, KeyCode::Down);
+    }
+
+    panic!("ingredient {id} not found");
+}
+
+/// Render into a Ratatui test buffer and return its visible cells as text.
+fn screen(app: &mut App, width: u16, height: u16) -> String {
+    let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
+
+    terminal.draw(|frame| app.draw(frame)).unwrap();
+
+    let buffer = terminal.backend().buffer();
+
+    (0..height)
+        .map(|y| {
+            (0..width)
+                .map(|x| buffer[(x, y)].symbol())
+                .collect::<String>()
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+/// Default layout selects an ingredient and always shows mode/key hints.
+#[test]
+fn initial_ingredient_layout() {
+    let mut app = app();
+    let text = screen(&mut app, 120, 30);
+
+    assert_eq!(app.mode(), Mode::Ingredients);
+    assert!(app.selected_ingredient().is_some());
+    assert!(text.contains("Ingredient details") && text.contains("Drinks:"));
+    assert!(text.contains("1 Ingredients") && text.contains("2 Recipes"));
+    assert!(text.lines().last().unwrap().contains("Quit"));
+}
+
+/// Ingredient drill-down uses three panes; modal Escape and pane Escape are distinct.
+#[test]
+fn ingredient_recipe_modal_and_escape_stack() {
+    let mut app = app();
+
+    ingredient(&mut app, "gin");
+    key(&mut app, KeyCode::Char('r'));
+
+    assert_eq!(app.mode(), Mode::IngredientRecipes);
+    assert_eq!(app.visible_recipes().count(), 2);
+
+    let text = screen(&mut app, 140, 30);
+
+    assert!(text.contains("pinned") && text.contains("Recipes for Gin"));
+    assert!(text.contains("Recipe details"));
+
+    search(&mut app, "negroni");
+    key(&mut app, KeyCode::Enter);
+
+    assert_eq!(app.modal_recipe().unwrap().id, "negroni");
+
+    let text = screen(&mut app, 100, 30);
+
+    assert!(text.contains("Esc to close") && text.contains("Instructions"));
+    assert!(!text.contains("Recipes for Gin"));
+
+    key(&mut app, KeyCode::Esc);
+    assert!(app.modal_recipe().is_none());
+    assert_eq!(app.mode(), Mode::IngredientRecipes);
+
+    key(&mut app, KeyCode::Esc);
+    assert_eq!(app.mode(), Mode::Ingredients);
+    assert_eq!(app.selected_ingredient().unwrap().id, "gin");
+}
+
+/// Ingredient Enter/right-arrow and recipe-mode shortcuts provide equivalent navigation.
+#[test]
+fn mode_shortcuts_and_bounds() {
+    let mut app = app();
+
+    ingredient(&mut app, "gin");
+    key(&mut app, KeyCode::Right);
+    assert_eq!(app.mode(), Mode::IngredientRecipes);
+
+    key(&mut app, KeyCode::Left);
+    assert_eq!(app.mode(), Mode::Ingredients);
+
+    key(&mut app, KeyCode::Enter);
+    assert_eq!(app.mode(), Mode::IngredientRecipes);
+
+    key(&mut app, KeyCode::Char('2'));
+    assert_eq!(app.mode(), Mode::Recipes);
+
+    key(&mut app, KeyCode::Home);
+    let first = app.selected_recipe().unwrap().id.clone();
+    key(&mut app, KeyCode::Up);
+    assert_eq!(app.selected_recipe().unwrap().id, first);
+
+    key(&mut app, KeyCode::End);
+    let last = app.selected_recipe().unwrap().id.clone();
+    key(&mut app, KeyCode::Down);
+    assert_eq!(app.selected_recipe().unwrap().id, last);
+
+    key(&mut app, KeyCode::Char('i'));
+    assert_eq!(app.mode(), Mode::Ingredients);
+
+    key(&mut app, KeyCode::Char('b'));
+    assert_eq!(app.mode(), Mode::Recipes);
+}
+
+/// Search includes aliases/substitutions and does not treat typed shortcut letters as commands.
+#[test]
+fn live_fuzzy_search_and_shortcut_text() {
+    let mut app = app();
+
+    search(&mut app, "juniper");
+    assert!(
+        app.visible_ingredients()
+            .any(|ingredient| ingredient.id == "gin")
+    );
+
+    key(&mut app, KeyCode::Char('2'));
+    search(&mut app, "Kahlua");
+    assert!(
+        app.visible_recipes()
+            .any(|recipe| recipe.id == "black-russian")
+    );
+
+    search(&mut app, "rye");
+    assert!(
+        app.visible_recipes()
+            .any(|recipe| recipe.id == "coffee-old-fashioned")
+    );
+
+    key(&mut app, KeyCode::Char('/'));
+    app.handle_key(KeyEvent::new(KeyCode::Char('u'), KeyModifiers::CONTROL));
+
+    for character in "qS12r".chars() {
+        key(&mut app, KeyCode::Char(character));
+    }
+
+    assert!(!app.should_quit());
+    assert_eq!(app.mode(), Mode::Recipes);
+    assert_eq!(app.query(), "qS12r");
+    assert!(screen(&mut app, 120, 30).contains("Fuzzy find"));
+}
+
+/// Escape restores the previous filter and selected identity, while Enter commits edits.
+#[test]
+fn search_cancel_and_unicode_editing() {
+    let mut app = app();
+
+    ingredient(&mut app, "gin");
+    key(&mut app, KeyCode::Char('/'));
+    app.handle_key(KeyEvent::new(KeyCode::Char('u'), KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('ú'));
+    key(&mut app, KeyCode::Backspace);
+
+    assert!(app.query().is_empty());
+
+    for character in "Kahlua".chars() {
+        key(&mut app, KeyCode::Char(character));
+    }
+    key(&mut app, KeyCode::Esc);
+
+    assert_eq!(app.query(), "gin");
+    assert_eq!(app.selected_ingredient().unwrap().id, "gin");
+    assert!(!app.is_searching());
+
+    search(&mut app, "Kahlua");
+    assert_eq!(app.query(), "Kahlua");
+
+    key(&mut app, KeyCode::Esc);
+    assert!(app.query().is_empty());
+}
+
+/// Global and ingredient-specific recipe searches do not leak into each other.
+#[test]
+fn independent_list_queries() {
+    let mut app = app();
+
+    key(&mut app, KeyCode::Char('2'));
+    search(&mut app, "black");
+    key(&mut app, KeyCode::Char('1'));
+    ingredient(&mut app, "gin");
+    key(&mut app, KeyCode::Char('r'));
+    search(&mut app, "negroni");
+    key(&mut app, KeyCode::Esc);
+    key(&mut app, KeyCode::Char('2'));
+
+    assert_eq!(app.query(), "black");
+    assert_eq!(app.selected_recipe().unwrap().id, "black-russian");
+}
+
+/// Both list types sort by meaningful counts, reverse deterministically, and retain selection.
+#[test]
+fn count_sorting_and_reversal() {
+    let catalog = catalog();
+    let mut app = App::new(catalog.clone(), None, false);
+    let selected = app.selected_ingredient().unwrap().id.clone();
+
+    key(&mut app, KeyCode::Char('s'));
+
+    assert_eq!(app.sort_order(), SortOrder::Count);
+    assert_eq!(app.selected_ingredient().unwrap().id, selected);
+
+    let counts: Vec<_> = app
+        .visible_ingredients()
+        .map(|ingredient| catalog.ingredient_recipe_count(&ingredient.id, None))
+        .collect();
+    assert!(counts.windows(2).all(|pair| pair[0] >= pair[1]));
+
+    let forward: Vec<_> = app
+        .visible_ingredients()
+        .map(|ingredient| ingredient.id.clone())
+        .collect();
+    key(&mut app, KeyCode::Char('S'));
+    let backward: Vec<_> = app
+        .visible_ingredients()
+        .map(|ingredient| ingredient.id.clone())
+        .collect();
+
+    assert_eq!(backward, forward.into_iter().rev().collect::<Vec<_>>());
+    assert!(app.is_reversed());
+
+    key(&mut app, KeyCode::Char('2'));
+    key(&mut app, KeyCode::Char('s'));
+    let counts: Vec<_> = app
+        .visible_recipes()
+        .map(|recipe| recipe.ingredients.len())
+        .collect();
+
+    assert!(counts.windows(2).all(|pair| pair[0] >= pair[1]));
+    assert!(screen(&mut app, 120, 30).contains("ingredient count"));
+
+    app.handle_key(KeyEvent::new(KeyCode::Char('s'), KeyModifiers::SHIFT));
+    assert!(app.is_reversed());
+
+    key(&mut app, KeyCode::Char('s'));
+    assert_eq!(app.sort_order(), SortOrder::Name);
+}
+
+/// Optional subtype expansion updates drill-downs without inventing substitutions.
+#[test]
+fn ingredient_category_scope() {
+    let mut app = app();
+
+    ingredient(&mut app, "whiskey");
+    key(&mut app, KeyCode::Char('r'));
+    assert_eq!(app.visible_recipes().count(), 0);
+
+    key(&mut app, KeyCode::Esc);
+    key(&mut app, KeyCode::Char('c'));
+    assert!(app.includes_subtypes());
+
+    key(&mut app, KeyCode::Char('r'));
+    assert_eq!(app.visible_recipes().count(), 2);
+
+    key(&mut app, KeyCode::Char('c'));
+    assert!(!app.includes_subtypes());
+    assert_eq!(app.visible_recipes().count(), 0);
+}
+
+/// Inventory is on initially when supplied and can be toggled without changing definitions.
+#[test]
+fn inventory_filter_toggle() {
+    let catalog = catalog();
+    let inventory = Inventory::from_text("gin\ncampari\nsweet-vermouth", &catalog).unwrap();
+    let mut app = App::new(catalog, Some(inventory), false);
+
+    assert!(app.available_only());
+    key(&mut app, KeyCode::Char('2'));
+    assert_eq!(app.visible_recipes().count(), 2);
+
+    key(&mut app, KeyCode::Char('a'));
+    assert!(!app.available_only());
+    assert_eq!(app.visible_recipes().count(), 5);
+
+    key(&mut app, KeyCode::Char('a'));
+    assert_eq!(app.visible_recipes().count(), 2);
+    assert!(screen(&mut app, 120, 30).contains("a Inventory"));
+}
+
+/// Empty catalogs and no-match searches have safe navigation and visible empty-state guidance.
+#[test]
+fn empty_lists_are_safe() {
+    let mut app = App::new(Catalog::new(vec![], vec![]).unwrap(), None, false);
+
+    for code in [
+        KeyCode::Down,
+        KeyCode::Up,
+        KeyCode::End,
+        KeyCode::Char('s'),
+        KeyCode::Char('S'),
+        KeyCode::Char('r'),
+    ] {
+        key(&mut app, code);
+    }
+
+    assert!(app.selected_ingredient().is_none());
+    assert_eq!(app.mode(), Mode::Ingredients);
+    assert!(screen(&mut app, 120, 30).contains("No ingredients match"));
+
+    key(&mut app, KeyCode::Char('2'));
+    key(&mut app, KeyCode::Enter);
+
+    assert!(app.selected_recipe().is_none() && app.modal_recipe().is_none());
+    assert!(screen(&mut app, 120, 30).contains("No recipes match"));
+
+    search(&mut app, "zzzzzz");
+    key(&mut app, KeyCode::Down);
+    assert_eq!(app.visible_recipes().count(), 0);
+}
+
+/// Modal scrolling is bounded, survives resizes, and does not alter the underlying list.
+#[test]
+fn scrolling_and_resizing_modals() {
+    let mut app = app();
+
+    key(&mut app, KeyCode::Char('2'));
+    search(&mut app, "negroni");
+    key(&mut app, KeyCode::Enter);
+    screen(&mut app, 100, 20);
+
+    assert!(app.max_scroll_offset() > 0);
+
+    key(&mut app, KeyCode::PageDown);
+    assert!(app.scroll_offset() > 0);
+
+    key(&mut app, KeyCode::End);
+    assert_eq!(app.scroll_offset(), app.max_scroll_offset());
+
+    key(&mut app, KeyCode::Up);
+    assert!(app.scroll_offset() < app.max_scroll_offset());
+
+    let narrow = screen(&mut app, 60, 15);
+    assert!(!narrow.contains("Terminal too small"));
+
+    key(&mut app, KeyCode::Home);
+    assert_eq!(app.scroll_offset(), 0);
+
+    key(&mut app, KeyCode::Esc);
+    assert_eq!(app.selected_recipe().unwrap().id, "negroni");
+}
+
+/// Side details scroll and clamp when the viewport changes; tiny layouts never panic.
+#[test]
+fn side_scrolling_and_small_viewports() {
+    let mut app = app();
+
+    key(&mut app, KeyCode::Char('2'));
+    screen(&mut app, 100, 20);
+    key(&mut app, KeyCode::PageDown);
+    assert!(app.scroll_offset() > 0);
+
+    key(&mut app, KeyCode::PageUp);
+    assert_eq!(app.scroll_offset(), 0);
+
+    for (width, height) in [(1, 1), (20, 5), (59, 20), (100, 9)] {
+        screen(&mut app, width, height);
+    }
+
+    assert!(screen(&mut app, 50, 20).contains("Terminal too small"));
+
+    key(&mut app, KeyCode::Char('1'));
+    ingredient(&mut app, "gin");
+    key(&mut app, KeyCode::Char('r'));
+    assert!(screen(&mut app, 80, 20).contains("Terminal too small"));
+}
+
+/// No-color rendering uses modifiers rather than explicit foreground/background colors.
+#[test]
+fn no_color_theme_and_release_events() {
+    let mut app = app();
+    let selected = app.selected_ingredient().unwrap().id.clone();
+    let mut release = KeyEvent::new(KeyCode::Down, KeyModifiers::NONE);
+    release.kind = KeyEventKind::Release;
+
+    app.handle_key(release);
+    assert_eq!(app.selected_ingredient().unwrap().id, selected);
+
+    let mut terminal = Terminal::new(TestBackend::new(120, 30)).unwrap();
+    terminal.draw(|frame| app.draw(frame)).unwrap();
+
+    assert!(
+        terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .all(|cell| { cell.fg == Color::Reset && cell.bg == Color::Reset })
+    );
+}
+
+/// Quit keys work normally and Ctrl-C remains effective while editing a search.
+#[test]
+fn quit_shortcuts() {
+    let mut app = app();
+    key(&mut app, KeyCode::Char('q'));
+    assert!(app.should_quit());
+
+    let mut app = App::new(catalog(), None, false);
+    key(&mut app, KeyCode::Char('/'));
+    app.handle_key(KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL));
+    assert!(app.should_quit());
+}
+
+/// True-color theme paths apply actual accents without affecting navigation.
+#[test]
+fn color_theme_and_repeat_navigation() {
+    let mut app = App::new(catalog(), None, true);
+    let first = app.selected_ingredient().unwrap().id.clone();
+    let mut repeat = KeyEvent::new(KeyCode::Down, KeyModifiers::NONE);
+    repeat.kind = KeyEventKind::Repeat;
+
+    app.handle_key(repeat);
+    assert_ne!(app.selected_ingredient().unwrap().id, first);
+
+    let mut terminal = Terminal::new(TestBackend::new(120, 30)).unwrap();
+    terminal.draw(|frame| app.draw(frame)).unwrap();
+
+    assert!(
+        terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .any(|cell| cell.fg == Color::Cyan)
+    );
+}
+
+/// Inventory changes that remove a pinned ingredient safely return to ingredient mode.
+#[test]
+fn filtering_can_remove_the_pinned_ingredient() {
+    let catalog = catalog();
+    let inventory = Inventory::from_text("gin", &catalog).unwrap();
+    let mut app = App::new(catalog, Some(inventory), false);
+
+    key(&mut app, KeyCode::Char('a'));
+    ingredient(&mut app, "bourbon");
+    key(&mut app, KeyCode::Char('r'));
+    key(&mut app, KeyCode::Char('a'));
+
+    assert_eq!(app.mode(), Mode::Ingredients);
+    assert!(app.selected_ingredient().is_none());
+    assert!(screen(&mut app, 120, 30).contains("No ingredients match"));
+}
+
+/// A long search still places its cursor in the field instead of outside the terminal.
+#[test]
+fn long_search_cursor_stays_inside_viewport() {
+    let mut app = app();
+
+    key(&mut app, KeyCode::Char('/'));
+
+    for character in
+        "非常に長い検索文字列abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz".chars()
+    {
+        key(&mut app, KeyCode::Char(character));
+    }
+
+    let mut terminal = Terminal::new(TestBackend::new(80, 20)).unwrap();
+    terminal.draw(|frame| app.draw(frame)).unwrap();
+    let (x, y) = ratatui::backend::Backend::get_cursor_position(terminal.backend_mut())
+        .map(|position| (position.x, position.y))
+        .unwrap();
+
+    assert!(x < 80 && y < 20);
+}

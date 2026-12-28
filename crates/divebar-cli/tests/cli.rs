@@ -715,7 +715,11 @@ fn help_version_and_usage() {
     let plain = success(&["--color", "never", "recipes", "--help"]);
     assert!(!plain.contains('\x1b') && plain.contains("similar"));
     assert!(success(&["--version"]).contains("divebar"));
-    failure(command().output().unwrap(), 2, "Usage:");
+    failure(
+        command().output().unwrap(),
+        1,
+        "interactive mode requires terminal",
+    );
     failure(
         command()
             .args(["recipes", "search", "gin", "--limit", "0"])

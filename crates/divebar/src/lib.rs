@@ -35,6 +35,9 @@ mod catalog;
 /// Errors reported by catalog construction and loading.
 mod catalog_error;
 
+/// Fuzzy item searches enriched with ingredient aliases and related definitions.
+mod fuzzy;
+
 /// Canonical ingredient definitions and preparation metadata.
 mod ingredient;
 

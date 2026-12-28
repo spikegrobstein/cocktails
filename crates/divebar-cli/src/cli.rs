@@ -32,7 +32,8 @@ pub(crate) mod validate;
 /// Divebar's global options and selected subcommand.
 #[derive(Debug, Parser)]
 #[command(name = "divebar", version, about = "Explore your cocktail recipe box",
-    styles = help_styles(), subcommand_required = true, arg_required_else_help = true)]
+    after_help = "Run without a subcommand to open the interactive browser.",
+    styles = help_styles())]
 pub(crate) struct Cli {
     /// Ingredient definitions directory, relative to the current working directory.
     #[arg(
@@ -68,9 +69,9 @@ pub(crate) struct Cli {
     #[arg(long, global = true, value_enum, default_value_t = ColorMode::Auto)]
     pub(crate) color: ColorMode,
 
-    /// Operation to perform on the catalog.
+    /// Operation to perform; omitted commands open the interactive browser.
     #[command(subcommand)]
-    pub(crate) command: Command,
+    pub(crate) command: Option<Command>,
 }
 
 impl Cli {
