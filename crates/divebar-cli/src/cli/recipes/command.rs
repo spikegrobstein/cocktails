@@ -10,6 +10,7 @@ use super::super::ingredients::used_by::UsedBy;
 #[derive(Debug, Subcommand)]
 pub(crate) enum RecipeCommand {
     /// List all cocktails.
+    #[command(visible_alias = "ls")]
     List,
 
     /// Search cocktail names with typo-tolerant fuzzy matching.

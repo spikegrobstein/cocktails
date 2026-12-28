@@ -11,6 +11,7 @@ use super::used_by::UsedBy;
 #[derive(Debug, Subcommand)]
 pub(crate) enum IngredientCommand {
     /// List all ingredient definitions.
+    #[command(visible_alias = "ls")]
     List(ListOptions),
 
     /// Search names, aliases, descriptions, and notes (all query words must match).
@@ -34,6 +35,6 @@ pub(crate) enum IngredientCommand {
     },
 
     /// List drinks using an ingredient, including explicit recipe alternatives.
-    #[command(alias = "drinks")]
+    #[command(visible_aliases = ["recipe", "drinks"])]
     Recipes(UsedBy),
 }

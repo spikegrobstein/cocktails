@@ -8,9 +8,11 @@ use super::{ingredients::Ingredients, recipes::Recipes};
 #[derive(Debug, Subcommand)]
 pub(crate) enum Command {
     /// List, search, and inspect ingredient definitions.
+    #[command(visible_alias = "ingredient")]
     Ingredients(Ingredients),
 
     /// List, search, and inspect cocktail recipes.
+    #[command(visible_alias = "recipe")]
     Recipes(Recipes),
 
     /// Validate every TOML document and all cross-file ingredient references.
