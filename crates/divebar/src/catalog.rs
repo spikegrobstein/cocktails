@@ -100,10 +100,7 @@ impl Catalog {
                         recipe.id, item.amount
                     ));
                 }
-                if !matches!(
-                    item.unit.as_str(),
-                    "fl_oz" | "dash" | "leaf" | "inch" | "piece" | "tsp"
-                ) {
+                if !valid_unit(&item.unit) {
                     return invalid(format!(
                         "recipe {} has unknown unit {:?}",
                         recipe.id, item.unit
@@ -250,7 +247,7 @@ fn validate_ingredient_names(ingredients: &[Ingredient]) -> Result<(), CatalogEr
 }
 
 /// Reject IDs outside lowercase ASCII kebab-case and whitespace-only names.
-fn validate_identity(id: &str, name: &str) -> Result<(), CatalogError> {
+pub(crate) fn validate_identity(id: &str, name: &str) -> Result<(), CatalogError> {
     if id.is_empty()
         || id.split('-').any(|part| {
             part.is_empty()
@@ -269,7 +266,7 @@ fn validate_identity(id: &str, name: &str) -> Result<(), CatalogError> {
 ///
 /// Allows whole numbers and digits on both sides of a single decimal point.
 /// Rejects zero, signs, fractions, exponents, whitespace, and non-ASCII digits.
-fn valid_amount(amount: &str) -> bool {
+pub(crate) fn valid_amount(amount: &str) -> bool {
     let mut parts = amount.split('.');
     let whole = parts.next().unwrap_or_default();
     let decimal = parts.next();
@@ -279,6 +276,11 @@ fn valid_amount(amount: &str) -> bool {
         && decimal.is_none_or(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
         && parts.next().is_none()
         && amount.bytes().any(|b| matches!(b, b'1'..=b'9'))
+}
+
+/// Whether a unit identifier is supported by the recipe format.
+pub(crate) fn valid_unit(unit: &str) -> bool {
+    matches!(unit, "fl_oz" | "dash" | "leaf" | "inch" | "piece" | "tsp")
 }
 
 /// Reject cycles in a graph whose parent IDs have already been validated.

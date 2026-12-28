@@ -29,7 +29,7 @@ pub fn run() -> ExitCode {
     };
 
     match execute(cli) {
-        Ok(()) => ExitCode::SUCCESS,
+        Ok(status) => status,
         Err(error)
             if error
                 .downcast_ref::<io::Error>()
@@ -45,10 +45,18 @@ pub fn run() -> ExitCode {
 }
 
 /// Load a validated catalog, dispatch one command, and write only its result to stdout.
-fn execute(cli: cli::Cli) -> Result<()> {
-    let catalog = Catalog::from_directories(&cli.ingredients_dir, &cli.recipes_dir)?;
+fn execute(cli: cli::Cli) -> Result<ExitCode> {
+    let validating = matches!(cli.command, cli::command::Command::Validate);
 
-    let inventory = if matches!(cli.command, cli::command::Command::Validate) {
+    // Validation reports render without ingredient-name lookups, so they need no
+    // partially loaded catalog. Other commands keep strict, fail-fast loading.
+    let catalog = if validating {
+        Catalog::new(Vec::new(), Vec::new())?
+    } else {
+        Catalog::from_directories(&cli.ingredients_dir, &cli.recipes_dir)?
+    };
+
+    let inventory = if validating {
         None
     } else {
         cli::inventory::load(&cli, &catalog)?
@@ -57,7 +65,9 @@ fn execute(cli: cli::Cli) -> Result<()> {
     let response = match cli.command {
         cli::command::Command::Ingredients(args) => args.run(&catalog, inventory.as_ref())?,
         cli::command::Command::Recipes(args) => args.run(&catalog, inventory.as_ref())?,
-        cli::command::Command::Validate => cli::validate::run(&catalog),
+        cli::command::Command::Validate => {
+            cli::validate::run(&cli.ingredients_dir, &cli.recipes_dir)
+        }
         cli::command::Command::Overview => cli::overview::run(&catalog, inventory.as_ref()),
     };
 
@@ -65,5 +75,14 @@ fn execute(cli: cli::Cli) -> Result<()> {
 
     writeln!(io::stdout().lock(), "{rendered}")?;
 
-    Ok(())
+    Ok(
+        if matches!(
+            response,
+            output::response::Response::Validation { valid: false, .. }
+        ) {
+            ExitCode::FAILURE
+        } else {
+            ExitCode::SUCCESS
+        },
+    )
 }

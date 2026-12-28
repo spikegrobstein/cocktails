@@ -1,6 +1,6 @@
 //! Stable structured result envelopes for every successful CLI operation.
 
-use divebar::{Ingredient, Recipe};
+use divebar::{Ingredient, Recipe, ValidationIssue};
 use serde::Serialize;
 
 use super::ingredient_listing::IngredientListing;
@@ -54,16 +54,19 @@ pub(crate) enum Response<'a> {
         similar: Vec<SimilarDrink<'a>>,
     },
 
-    /// A successful validation report; invalid catalogs return an error instead.
+    /// A full validation report; invalid reports are printed with exit status one.
     Validation {
-        /// Always true for a successfully constructed validation response.
+        /// Whether all files and parsed records passed validation.
         valid: bool,
 
-        /// Number of validated cocktail recipes.
+        /// Recipe TOML entries encountered, including unparsable files.
         recipes: usize,
 
-        /// Number of validated ingredient definitions.
+        /// Ingredient TOML entries encountered, including unparsable files.
         ingredients: usize,
+
+        /// Every independently detected file/semantic issue, in stable order.
+        errors: Vec<ValidationIssue>,
     },
 
     /// Application identity and selected collection statistics.

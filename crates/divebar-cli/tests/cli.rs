@@ -75,6 +75,19 @@ fn failure(output: Output, code: i32, message: &str) {
     );
 }
 
+/// Invalid validation runs return a complete report on stdout, not a load exception.
+fn validation_failure(output: Output, message: &str) {
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stderr.is_empty());
+
+    let text = String::from_utf8(output.stdout).unwrap();
+
+    assert!(
+        text.contains("Catalog invalid") && text.contains(message),
+        "{text}"
+    );
+}
+
 /// Create a one-ingredient, one-recipe catalog for filesystem/validation fixtures.
 fn fixture() -> TempDir {
     let directory = tempdir().unwrap();
@@ -757,7 +770,7 @@ fn operational_errors() {
     failure(
         command()
             .current_dir(directory.path())
-            .args(["validate"])
+            .args(["overview"])
             .output()
             .unwrap(),
         1,
@@ -822,13 +835,12 @@ fn validates_cross_file_references() {
     assert_eq!(report["recipes"], 200);
     let directory = fixture();
     fs::remove_file(directory.path().join("ingredients/gin.toml")).unwrap();
-    failure(
+    validation_failure(
         command()
             .current_dir(directory.path())
-            .args(["validate"])
+            .args(["-o", "plain", "validate"])
             .output()
             .unwrap(),
-        1,
         "unknown ingredient gin",
     );
 }
@@ -844,24 +856,113 @@ fn rejects_malformed_and_invalid_data() {
         original.replace("amount = \"2\"", "amount = \"1/2\""),
     )
     .unwrap();
-    failure(
+    validation_failure(
         command()
             .current_dir(directory.path())
-            .args(["validate"])
+            .args(["-o", "plain", "validate"])
             .output()
             .unwrap(),
-        1,
         "invalid decimal",
     );
     fs::write(&file, "not = [valid").unwrap();
-    failure(
+    validation_failure(
         command()
             .current_dir(directory.path())
-            .args(["validate"])
+            .args(["-o", "plain", "validate"])
             .output()
             .unwrap(),
-        1,
         "test.toml",
+    );
+}
+
+/// Invalid catalogs yield all diagnostics in every format and still exit nonzero.
+#[test]
+fn validator_reports_all_errors_in_one_pass() {
+    let directory = fixture();
+
+    fs::remove_file(directory.path().join("ingredients/gin.toml")).unwrap();
+    fs::write(
+        directory.path().join("ingredients/broken.toml"),
+        "invalid = [",
+    )
+    .unwrap();
+    fs::write(directory.path().join("recipes/test.toml"), r#"
+id = "test"
+name = "Test"
+ingredients = [
+  { ingredient = "gin", alternatives = ["missing-two", "missing-three"], amount = "1/2", unit = "bad" },
+]
+instructions = [""]
+"#).unwrap();
+
+    for format in ["plain", "pretty", "json", "toml"] {
+        let output = command()
+            .current_dir(directory.path())
+            .args(["--color", "never", "-o", format, "validate"])
+            .output()
+            .unwrap();
+
+        assert_eq!(output.status.code(), Some(1));
+        assert!(output.stderr.is_empty());
+
+        let text = String::from_utf8(output.stdout).unwrap();
+
+        if format == "json" {
+            let value: Value = serde_json::from_str(&text).unwrap();
+
+            assert_eq!(value["valid"], false);
+            assert_eq!(value["ingredients"], 1);
+            assert_eq!(value["recipes"], 1);
+            assert_eq!(value["errors"].as_array().unwrap().len(), 7);
+            assert!(
+                value["errors"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|issue| { issue["path"].is_string() && issue["message"].is_string() })
+            );
+        } else if format == "toml" {
+            let value: toml::Value = toml::from_str(&text).unwrap();
+
+            assert_eq!(value["valid"].as_bool(), Some(false));
+            assert_eq!(value["errors"].as_array().unwrap().len(), 7);
+        } else {
+            assert!(
+                text.contains("Catalog invalid") && text.contains("Errors (7)"),
+                "{text}"
+            );
+        }
+    }
+}
+
+/// Validation reports both missing directories instead of aborting on the first.
+#[test]
+fn validator_reports_all_missing_directories() {
+    let directory = tempdir().unwrap();
+    let output = command()
+        .current_dir(directory.path())
+        .args(["-o", "json", "validate"])
+        .output()
+        .unwrap();
+
+    assert_eq!(output.status.code(), Some(1));
+
+    let value: Value = serde_json::from_slice(&output.stdout).unwrap();
+
+    assert_eq!(value["errors"].as_array().unwrap().len(), 2);
+    assert!(
+        value["errors"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|issue| issue["path"] == "ingredients")
+    );
+    assert!(
+        value["errors"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|issue| issue["path"] == "recipes")
     );
 }
 

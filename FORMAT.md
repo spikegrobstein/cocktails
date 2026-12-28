@@ -102,6 +102,8 @@ Query methods resolve aliases, traverse parents for explicitly requested categor
 
 The `divebar` crate loads both directories with `Catalog::from_directory(root)` or separately configured paths with `Catalog::from_directories(ingredients, recipes)`. It sorts files by filename and validates identities, unambiguous names/aliases, references, nonblank ingredient advice, taxonomy cycles, decimal amounts, the six-ingredient limit, and supported units before constructing its index. TOML deserialization rejects unknown fields.
 
+`Catalog::validate_directories(ingredients, recipes)` performs a full diagnostic pass instead of fail-fast loading. Its `ValidationReport` counts encountered files and contains path-bearing `ValidationIssue` entries for all independently detectable failures. Syntax-invalid documents cannot provide semantic records, but do not prevent checks on the remaining files. The CLI validator uses this aggregate API.
+
 `Ingredient`, `Recipe`, `RecipeIngredient`, and `Substitution` support Serde serialization and deserialization. Deserializing one record checks its shape; cross-record references and semantic constraints are checked by catalog construction.
 
 `Catalog::recipes_by_ingredient(id)` returns recipes containing that exact ID as a primary ingredient or explicit recipe alternative. Results follow catalog order and never repeat a recipe for the same query.

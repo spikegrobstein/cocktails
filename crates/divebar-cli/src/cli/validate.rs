@@ -1,14 +1,19 @@
-//! Success reporting for a catalog that has passed the library's full validation.
+//! Whole-catalog validation reporting, including all independently detected errors.
+
+use std::path::Path;
 
 use divebar::Catalog;
 
 use crate::output::response::Response;
 
-/// Report validated record counts; load/validation failures exit before dispatch.
-pub(crate) fn run(catalog: &Catalog) -> Response<'_> {
+/// Validate every file without inventory filtering or a fail-fast catalog load.
+pub(crate) fn run(ingredients: &Path, recipes: &Path) -> Response<'static> {
+    let report = Catalog::validate_directories(ingredients, recipes);
+
     Response::Validation {
-        valid: true,
-        recipes: catalog.recipes().len(),
-        ingredients: catalog.ingredients().len(),
+        valid: report.is_valid(),
+        recipes: report.recipes,
+        ingredients: report.ingredients,
+        errors: report.errors,
     }
 }

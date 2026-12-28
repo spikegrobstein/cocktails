@@ -59,6 +59,15 @@ mod similarity;
 /// Contextual, directed ingredient substitution advice.
 mod substitution;
 
+/// Full-directory validation that collects independent errors.
+mod validation;
+
+/// A source path and diagnostic message.
+mod validation_issue;
+
+/// Counts and diagnostics for a complete validation pass.
+mod validation_report;
+
 pub use catalog::Catalog;
 pub use catalog_error::CatalogError;
 pub use ingredient::Ingredient;
@@ -67,3 +76,5 @@ pub use recipe::Recipe;
 pub use recipe_ingredient::RecipeIngredient;
 pub use similar_recipe::SimilarRecipe;
 pub use substitution::Substitution;
+pub use validation_issue::ValidationIssue;
+pub use validation_report::ValidationReport;

@@ -71,11 +71,29 @@ pub(super) fn render(response: &Response<'_>, catalog: &Catalog, pretty: bool) -
             format!("Related to {}\n\n{}", recipe.name, render_similar(similar))
         }
         Response::Validation {
+            valid,
             recipes,
             ingredients,
-            ..
+            errors,
         } => {
-            format!("Catalog valid\nRecipes: {recipes}\nIngredients: {ingredients}")
+            let status = if *valid { "valid" } else { "invalid" };
+            let mut lines = vec![
+                format!("Catalog {status}"),
+                format!("Recipes: {recipes}"),
+                format!("Ingredients: {ingredients}"),
+            ];
+
+            if !errors.is_empty() {
+                lines.extend(["".into(), format!("Errors ({})", errors.len())]);
+                lines.extend(
+                    errors
+                        .iter()
+                        .enumerate()
+                        .map(|(index, error)| format!("{}. {error}", index + 1)),
+                );
+            }
+
+            lines.join("\n")
         }
         Response::Overview {
             application,

@@ -56,6 +56,8 @@ cargo run -p divebar-cli -- --output plain validate
 
 Do not commit data changes unless the validator passes. Validate all cross-file references, including recipe alternatives and ingredient relationships.
 
+The validator must collect all independently detectable errors across files instead of stopping at the first. Keep its JSON/TOML failure reports machine-readable, with nonzero exit status. Normal browsing commands may remain fail-fast.
+
 ## Git and scope
 
 * Make atomic commits containing one coherent, working change with its tests and documentation, suitable for bisecting.

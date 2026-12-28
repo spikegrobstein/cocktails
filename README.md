@@ -330,7 +330,7 @@ cargo run -p divebar-cli -- recipes show negroni --no-similar
 cargo run -p divebar-cli -- recipes show negroni --similar-show-details
 ```
 
-Help/version requests do not require data files. Success exits 0, catalog/lookup/I/O errors exit 1, and invalid command syntax exits 2. Diagnostics go to stderr, keeping machine output clean.
+Help/version requests do not require data files. Success exits 0, catalog/lookup/I/O errors exit 1, and invalid command syntax exits 2. Operational diagnostics go to stderr. Validation writes its full report to stdout, including errors, and exits 1 for an invalid catalog; JSON/TOML remain valid structured documents even on validation failure.
 
 ## Optional inventory filtering
 
@@ -359,5 +359,7 @@ When inventory is active:
 * Every measured requirement or explicit recipe alternative must be supplied. Syrups are not automatically prepared from other supplies; ice is not tracked.
 
 `validate` always checks the **entire catalog**, ignores inventory configuration, and verifies every recipe ingredient/alternative has a definition. It also checks TOML shape, IDs/filenames, decimal amounts, ingredient limits, unambiguous ingredient identities, parent cycles, and substitution references.
+
+Validation collects independent errors across **all files** instead of stopping at the first one. Unreadable or unparsable files contribute diagnostics; semantic checks continue for every successfully parsed record. Counts include all encountered TOML entries, even malformed ones. Reports have stable ordering and include each error's path and message. Normal browsing commands still reject an invalid catalog immediately.
 
 See [AGENTS.md](AGENTS.md) for repository documentation, testing, formatting, validator, Clippy, and atomic-commit requirements.
