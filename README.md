@@ -282,6 +282,39 @@ Public API documentation is required by the crate's `deny(missing_docs)` lint. T
 
 ## Command-line browser
 
+### Subcommand map
+
+```text
+divebar
+├── ingredients                         alias: ingredient
+│   ├── list                            alias: ls — list known ingredients
+│   ├── search <QUERY>                  search names, aliases, and descriptions
+│   ├── show <INGREDIENT>               show details and preparation instructions
+│   └── recipes <INGREDIENT>            aliases: recipe, drinks — find drinks using it
+├── recipes                             alias: recipe
+│   ├── list                            alias: ls — list cocktails
+│   ├── search <QUERY>                  fuzzy search by cocktail name
+│   ├── show <RECIPE>                   show a recipe and similar drinks
+│   ├── using <INGREDIENT>              find drinks using an ingredient
+│   └── similar <RECIPE>                rank related cocktails
+├── overview                            show version and collection/availability counts
+├── validate                            report all detectable catalog errors
+└── help [COMMAND]                      show help without loading the catalog
+```
+
+| Where | Useful options |
+| --- | --- |
+| `ingredients list` / `ingredients search` | `--histogram`, `--sort alpha\|reversed\|use` |
+| Either `search` command | `--limit N` (default: 20) |
+| `ingredients recipes` / `recipes using` | `--include-subtypes` to include category descendants |
+| `recipes show` | `--no-similar`, `--similar N` (default: 5), `--similar-show-details` |
+| `recipes similar` | `--limit N` (default: 5), `--similar-show-details` |
+| Every command | `-o pretty\|plain\|toml\|json`, `--color auto\|always\|never`, `--help` |
+
+Ingredient arguments accept IDs, display names, or aliases. Recipe detail/similarity arguments accept exact IDs or names; use `recipes search` for typo-tolerant lookup. Inventory filtering applies unless disabled, while `validate` always checks the entire catalog. Data-directory and inventory overrides are listed below.
+
+### Running commands
+
 Run through Cargo from this directory:
 
 ```sh
