@@ -1,5 +1,6 @@
 id = "whiskey-ginger"
 name = "Whiskey Ginger"
+sources = ["https://www.acouplecooks.com/whiskey-ginger/"]
 description = "A low-effort, spicy-sweet highball."
 ingredients = [
   { ingredient = "bourbon", alternatives = ["rye"], amount = "2", unit = "fl_oz" },

@@ -1,5 +1,6 @@
 id = "white-russian"
 name = "White Russian"
+sources = ["https://www.liquor.com/recipes/white-russian/"]
 description = "Creamy coffee and vodka."
 ingredients = [
   { ingredient = "vodka", amount = "2", unit = "fl_oz" },

@@ -1,7 +1,7 @@
 id = "peanut-butter-whiskey-sour"
 name = "Peanut Butter Whiskey Sour"
 description = "A house-style sour using Skrewball, balanced with regular bourbon."
-notes = ["For a drier drink, leave out the syrup."]
+notes = ["For a drier drink, leave out the syrup.", "House recipe developed for this collection; no independently verified published source for this exact specification."]
 ingredients = [
   { ingredient = "skrewball", amount = "1", unit = "fl_oz" },
   { ingredient = "bourbon", amount = "1", unit = "fl_oz" },

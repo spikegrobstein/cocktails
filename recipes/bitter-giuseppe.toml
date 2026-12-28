@@ -1,5 +1,6 @@
 id = "bitter-giuseppe"
 name = "Bitter Giuseppe"
+sources = ["https://punchdrink.com/recipes/bitter-giuseppe/"]
 description = "Cynar and sweet vermouth brightened with a little lemon."
 notes = ["Uses standard 16.5% ABV Cynar, not Cynar 70."]
 ingredients = [

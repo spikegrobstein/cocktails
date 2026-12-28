@@ -1,5 +1,6 @@
 id = "cape-codder"
 name = "Cape Codder"
+sources = ["https://www.liquor.com/recipes/cape-codder/"]
 description = "Vodka and cranberry with a squeeze of lime."
 ingredients = [
   { ingredient = "vodka", amount = "1.5", unit = "fl_oz" },

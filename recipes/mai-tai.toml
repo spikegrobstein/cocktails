@@ -1,5 +1,6 @@
 id = "mai-tai"
 name = "Mai Tai"
+sources = ["https://iba-world.com/iba-cocktail/mai-tai/"]
 description = "A rum-forward lime sour with orange liqueur and almond syrup."
 ingredients = [
   { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz", preparation = "aged, standard strength" },

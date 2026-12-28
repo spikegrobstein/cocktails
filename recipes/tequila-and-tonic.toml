@@ -1,5 +1,6 @@
 id = "tequila-and-tonic"
 name = "Tequila and Tonic"
+sources = ["https://www.acouplecooks.com/tequila-and-tonic/"]
 description = "A crisp alternative to a gin and tonic."
 ingredients = [
   { ingredient = "tequila", amount = "2", unit = "fl_oz" },

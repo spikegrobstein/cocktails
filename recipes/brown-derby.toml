@@ -1,5 +1,6 @@
 id = "brown-derby"
 name = "Brown Derby"
+sources = ["https://www.liquor.com/recipes/brown-derby/"]
 description = "Bourbon with grapefruit and honey."
 ingredients = [
   { ingredient = "bourbon", amount = "1.5", unit = "fl_oz" },

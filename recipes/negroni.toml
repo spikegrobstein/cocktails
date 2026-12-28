@@ -1,5 +1,6 @@
 id = "negroni"
 name = "Negroni"
+sources = ["https://iba-world.com/iba-cocktail/negroni/"]
 description = "Bittersweet, herbal, and spirit-forward."
 ingredients = [
   { ingredient = "gin", amount = "1", unit = "fl_oz" },

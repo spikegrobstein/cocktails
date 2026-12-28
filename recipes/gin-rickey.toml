@@ -1,5 +1,6 @@
 id = "gin-rickey"
 name = "Gin Rickey"
+sources = ["https://www.liquor.com/recipes/gin-rickey/"]
 description = "Dry, fizzy, and tart; no added syrup."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

@@ -1,5 +1,6 @@
 id = "paper-plane"
 name = "Paper Plane"
+sources = ["https://iba-world.com/iba-cocktail/paper-plane/"]
 description = "Equal parts whiskey, citrus, and bittersweet liqueurs."
 notes = ["Campari and Cynar are not exact substitutes for Aperol and Amaro Nonino."]
 ingredients = [

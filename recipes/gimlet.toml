@@ -1,5 +1,6 @@
 id = "gimlet"
 name = "Gimlet"
+sources = ["https://www.liquor.com/recipes/gimlet/"]
 description = "A fresh-lime version: bright, tart, and simple."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

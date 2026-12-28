@@ -1,5 +1,6 @@
 id = "mexican-firing-squad"
 name = "Mexican Firing Squad"
+sources = ["https://punchdrink.com/recipes/mexican-firing-squad/"]
 description = "A tequila sour with pomegranate sweetness and aromatic bitters."
 notes = ["Grenadine sweetness varies; start with 1/2 oz if yours is very sweet."]
 ingredients = [

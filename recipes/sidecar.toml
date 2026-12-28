@@ -1,5 +1,6 @@
 id = "sidecar"
 name = "Sidecar"
+sources = ["https://iba-world.com/iba-cocktail/sidecar/"]
 description = "A dry brandy sour with orange liqueur."
 ingredients = [
   { ingredient = "cognac", amount = "2", unit = "fl_oz" },

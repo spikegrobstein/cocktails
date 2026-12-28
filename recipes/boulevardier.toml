@@ -1,5 +1,6 @@
 id = "boulevardier"
 name = "Boulevardier"
+sources = ["https://iba-world.com/iba-cocktail/boulevardier/"]
 description = "Rich, bittersweet, and warming."
 ingredients = [
   { ingredient = "bourbon", alternatives = ["rye"], amount = "1.5", unit = "fl_oz" },

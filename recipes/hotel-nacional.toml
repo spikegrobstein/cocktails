@@ -1,5 +1,6 @@
 id = "hotel-nacional"
 name = "Hotel Nacional"
+sources = ["https://www.liquor.com/recipes/hotel-nacional/"]
 description = "Rum, pineapple, apricot, and lime."
 ingredients = [
   { ingredient = "aged-rum", amount = "1.5", unit = "fl_oz" },

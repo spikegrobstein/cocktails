@@ -1,5 +1,6 @@
 id = "gold-rush"
 name = "Gold Rush"
+sources = ["https://www.liquor.com/recipes/gold-rush/"]
 description = "A bourbon sour sweetened with honey."
 ingredients = [
   { ingredient = "bourbon", amount = "2", unit = "fl_oz" },

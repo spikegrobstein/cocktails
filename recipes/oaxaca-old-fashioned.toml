@@ -1,5 +1,6 @@
 id = "oaxaca-old-fashioned"
 name = "Oaxaca Old Fashioned"
+sources = ["https://www.liquor.com/recipes/oaxaca-old-fashioned/"]
 description = "Reposado tequila and mezcal, lightly sweetened with agave."
 ingredients = [
   { ingredient = "reposado-tequila", amount = "1.5", unit = "fl_oz" },

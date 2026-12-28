@@ -151,3 +151,39 @@ fn sourced_expansion_retains_references() {
         assert!(!recipe.notes.is_empty(), "{id}");
     }
 }
+
+/// Missing citations are limited to explicitly acknowledged house specifications.
+#[test]
+fn uncited_house_recipes_are_explicit() {
+    let catalog = catalog();
+
+    let mut uncited: Vec<_> = catalog
+        .recipes()
+        .iter()
+        .filter(|recipe| recipe.sources.is_empty())
+        .map(|recipe| {
+            assert!(
+                recipe
+                    .notes
+                    .iter()
+                    .any(|note| note.contains("no independently verified")),
+                "{} needs a source or a candid house-provenance note",
+                recipe.id
+            );
+
+            recipe.id.as_str()
+        })
+        .collect();
+
+    uncited.sort_unstable();
+
+    assert_eq!(
+        uncited,
+        [
+            "campari-and-tonic",
+            "licor-43-sour",
+            "peanut-butter-whiskey-sour",
+            "rum-cynar-sour"
+        ]
+    );
+}

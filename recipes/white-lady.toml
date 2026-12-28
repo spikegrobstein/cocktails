@@ -1,5 +1,6 @@
 id = "white-lady"
 name = "White Lady"
+sources = ["https://iba-world.com/iba-cocktail/white-lady/"]
 description = "A citrusy gin-and-orange-liqueur sour, made without egg white."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

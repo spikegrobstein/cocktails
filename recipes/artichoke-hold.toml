@@ -1,5 +1,6 @@
 id = "artichoke-hold"
 name = "Artichoke Hold"
+sources = ["https://punchdrink.com/recipes/artichoke-hold/"]
 description = "Jamaican rum and Cynar with elderflower, almond, and lime."
 notes = ["Uses standard 16.5% ABV Cynar, not Cynar 70."]
 ingredients = [

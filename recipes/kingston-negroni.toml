@@ -1,5 +1,6 @@
 id = "kingston-negroni"
 name = "Kingston Negroni"
+sources = ["https://punchdrink.com/recipes/kingston-negroni/"]
 description = "A funky rum twist on a Negroni."
 ingredients = [
   { ingredient = "jamaican-rum", amount = "1", unit = "fl_oz" },

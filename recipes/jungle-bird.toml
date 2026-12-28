@@ -1,5 +1,6 @@
 id = "jungle-bird"
 name = "Jungle Bird"
+sources = ["https://iba-world.com/iba-cocktail/jungle-bird/"]
 description = "Tropical pineapple balanced by bitter Campari."
 ingredients = [
   { ingredient = "jamaican-rum", amount = "1.5", unit = "fl_oz" },

@@ -1,5 +1,6 @@
 id = "penicillin"
 name = "Penicillin"
+sources = ["https://iba-world.com/iba-cocktail/penicillin/"]
 description = "A honey-ginger Scotch sour finished with a smoky float."
 notes = ["This split-syrup specification uses equal amounts of honey syrup and ginger syrup instead of a combined honey-ginger syrup."]
 ingredients = [

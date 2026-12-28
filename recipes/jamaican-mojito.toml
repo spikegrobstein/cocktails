@@ -1,5 +1,6 @@
 id = "jamaican-mojito"
 name = "Jamaican Rum Mojito"
+sources = ["https://iba-world.com/iba-cocktail/mojito/"]
 description = "A funkier variation on the usual white-rum Mojito."
 ingredients = [
   { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz" },

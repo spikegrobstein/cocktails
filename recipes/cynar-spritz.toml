@@ -1,5 +1,6 @@
 id = "cynar-spritz"
 name = "Cynar Spritz"
+sources = ["https://www.acouplecooks.com/cynar-spritz/"]
 description = "Earthy, bittersweet, and bubbly: a house adaptation for Cynar 70."
 notes = ["The smaller Cynar 70 pour and extra soda keep the alcohol level close to the original regular-Cynar recipe, but the flavor will be different."]
 ingredients = [

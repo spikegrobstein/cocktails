@@ -1,5 +1,6 @@
 id = "new-york-sour"
 name = "New York Sour"
+sources = ["https://iba-world.com/iba-cocktail/new-york-sour/"]
 description = "A whiskey sour with a dry red-wine float, made without egg."
 ingredients = [
   { ingredient = "bourbon", alternatives = ["rye"], amount = "2", unit = "fl_oz" },

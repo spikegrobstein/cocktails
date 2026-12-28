@@ -1,5 +1,6 @@
 id = "kamikaze"
 name = "Kamikaze"
+sources = ["https://www.liquor.com/recipes/kamikaze/"]
 description = "A short vodka, orange liqueur, and lime cocktail."
 ingredients = [
   { ingredient = "vodka", amount = "1.5", unit = "fl_oz" },

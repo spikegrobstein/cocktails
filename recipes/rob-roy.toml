@@ -1,5 +1,6 @@
 id = "rob-roy"
 name = "Rob Roy"
+sources = ["https://www.liquor.com/recipes/rob-roy/"]
 description = "A Scotch Manhattan."
 ingredients = [
   { ingredient = "scotch", amount = "2", unit = "fl_oz" },

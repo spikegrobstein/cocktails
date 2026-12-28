@@ -1,5 +1,6 @@
 id = "aviation"
 name = "Aviation"
+sources = ["https://iba-world.com/iba-cocktail/aviation/"]
 description = "A floral gin sour with cherry and violet liqueurs."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

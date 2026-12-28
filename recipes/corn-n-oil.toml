@@ -1,5 +1,6 @@
 id = "corn-n-oil"
 name = "Corn 'n' Oil"
+sources = ["https://www.liquor.com/recipes/corn-n-oil/"]
 description = "Aged rum and spiced falernum with bitters and a little lime."
 notes = ["Aged Barbados rum is a useful starting point; this specification includes lime juice."]
 ingredients = [

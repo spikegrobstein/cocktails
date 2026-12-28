@@ -1,5 +1,6 @@
 id = "dark-n-stormy"
 name = "Dark 'n' Stormy"
+sources = ["https://iba-world.com/iba-cocktail/dark-n-stormy/"]
 description = "Dark rum and spicy ginger beer with lime."
 notes = ["The named drink specifies Goslings Black Seal rum; other dark rums make a rum-and-ginger variation."]
 ingredients = [

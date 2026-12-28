@@ -1,5 +1,6 @@
 id = "margarita"
 name = "Margarita"
+sources = ["https://iba-world.com/iba-cocktail/margarita/"]
 description = "Bright, tart, and orange-accented."
 notes = ["For a drier drink, leave out the syrup."]
 ingredients = [

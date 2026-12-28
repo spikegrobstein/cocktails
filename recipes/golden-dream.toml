@@ -1,5 +1,6 @@
 id = "golden-dream"
 name = "Golden Dream"
+sources = ["https://www.liquor.com/recipes/golden-dream/"]
 description = "A creamy orange-and-vanilla dessert cocktail."
 ingredients = [
   { ingredient = "galliano", amount = "0.75", unit = "fl_oz" },

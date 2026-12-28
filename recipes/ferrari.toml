@@ -1,5 +1,6 @@
 id = "ferrari"
 name = "Ferrari"
+sources = ["https://punchdrink.com/recipes/ferrari/"]
 description = "Equal parts Fernet and Campari, served here as a chilled sipper."
 ingredients = [
   { ingredient = "fernet-branca", amount = "1", unit = "fl_oz" },

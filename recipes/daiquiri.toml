@@ -1,5 +1,6 @@
 id = "daiquiri"
 name = "Daiquiri"
+sources = ["https://iba-world.com/iba-cocktail/daiquiri/"]
 description = "The classic shaken rum sour, not a frozen drink. Jamaican rum makes it funkier."
 ingredients = [
   { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz" },

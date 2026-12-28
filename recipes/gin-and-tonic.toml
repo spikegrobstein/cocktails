@@ -1,5 +1,6 @@
 id = "gin-and-tonic"
 name = "Gin and Tonic"
+sources = ["https://www.liquor.com/recipes/gin-and-tonic/"]
 description = "Crisp, bitter, and refreshing."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

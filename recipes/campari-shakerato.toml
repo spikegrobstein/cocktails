@@ -1,6 +1,8 @@
 id = "campari-shakerato"
 name = "Campari Shakerato"
+sources = ["https://punchdrink.com/recipes/campari-shakerato/"]
 description = "Just Campari, shaken hard for a cold, aerated aperitif."
+notes = ["Plain house version; the linked variation adds saline and orange-flower water, which are not used here."]
 ingredients = [
   { ingredient = "campari", amount = "2", unit = "fl_oz" },
 ]

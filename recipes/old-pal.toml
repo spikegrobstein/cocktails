@@ -1,5 +1,6 @@
 id = "old-pal"
 name = "Old Pal"
+sources = ["https://www.liquor.com/recipes/old-pal/"]
 description = "An equal-parts rye, Campari, and dry-vermouth cousin of the Boulevardier."
 ingredients = [
   { ingredient = "rye", amount = "1", unit = "fl_oz" },

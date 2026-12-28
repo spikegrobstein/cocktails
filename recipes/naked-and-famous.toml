@@ -1,5 +1,6 @@
 id = "naked-and-famous"
 name = "Naked and Famous"
+sources = ["https://iba-world.com/iba-cocktail/naked-and-famous/"]
 description = "Equal parts smoky mezcal, Aperol, yellow Chartreuse, and lime."
 ingredients = [
   { ingredient = "mezcal", amount = "0.75", unit = "fl_oz" },

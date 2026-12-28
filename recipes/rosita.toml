@@ -1,6 +1,8 @@
 id = "rosita"
 name = "Rosita"
+sources = ["https://punchdrink.com/recipes/rosita/"]
 description = "A drier, tequila-based relative of the Boulevardier."
+notes = ["House specification uses 0.5 ounce Campari; the linked version uses 1 ounce."]
 ingredients = [
   { ingredient = "tequila", amount = "1.5", unit = "fl_oz" },
   { ingredient = "campari", amount = "0.5", unit = "fl_oz" },

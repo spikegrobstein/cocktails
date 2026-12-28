@@ -1,5 +1,6 @@
 id = "sin-cyn"
 name = "Sin Cyn"
+sources = ["https://www.liquor.com/recipes/sin-cyn/"]
 description = "Equal parts Scotch, Cynar, and sweet vermouth: earthy and bittersweet."
 notes = ["This specification uses standard 16.5% ABV Cynar, not Cynar 70. Unpeated blended Scotch is a useful starting point."]
 ingredients = [

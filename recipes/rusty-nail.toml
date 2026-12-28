@@ -1,5 +1,6 @@
 id = "rusty-nail"
 name = "Rusty Nail"
+sources = ["https://iba-world.com/iba-cocktail/rusty-nail/"]
 description = "Scotch softened with honeyed, herbal Drambuie."
 ingredients = [
   { ingredient = "scotch", amount = "2", unit = "fl_oz" },

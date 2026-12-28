@@ -1,5 +1,6 @@
 id = "tom-collins"
 name = "Tom Collins"
+sources = ["https://www.liquor.com/recipes/tom-collins/"]
 description = "Fizzy gin lemonade."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

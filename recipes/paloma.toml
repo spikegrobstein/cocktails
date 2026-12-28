@@ -1,5 +1,6 @@
 id = "paloma"
 name = "Paloma"
+sources = ["https://iba-world.com/iba-cocktail/paloma/"]
 description = "A bright grapefruit-and-tequila highball."
 notes = ["Use grapefruit soda such as Squirt or Jarritos."]
 ingredients = [

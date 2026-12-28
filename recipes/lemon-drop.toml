@@ -1,5 +1,6 @@
 id = "lemon-drop"
 name = "Lemon Drop"
+sources = ["https://iba-world.com/iba-cocktail/lemon-drop-martini/"]
 description = "A bright vodka sour with orange liqueur."
 ingredients = [
   { ingredient = "vodka", amount = "2", unit = "fl_oz" },

@@ -1,5 +1,6 @@
 id = "revolver"
 name = "Revolver"
+sources = ["https://punchdrink.com/recipes/revolver/"]
 description = "A whiskey-and-coffee sipper."
 notes = ["Aromatic bitters work for a house variation, but change the flavor."]
 ingredients = [

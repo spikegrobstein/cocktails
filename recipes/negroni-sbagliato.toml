@@ -1,5 +1,6 @@
 id = "negroni-sbagliato"
 name = "Negroni Sbagliato"
+sources = ["https://www.liquor.com/recipes/negroni-sbagliato/"]
 description = "A bubbly Negroni relative that replaces gin with prosecco."
 ingredients = [
   { ingredient = "campari", amount = "1", unit = "fl_oz" },

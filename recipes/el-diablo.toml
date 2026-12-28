@@ -1,5 +1,6 @@
 id = "el-diablo"
 name = "El Diablo"
+sources = ["https://www.liquor.com/recipes/el-diablo/"]
 description = "Tequila, blackcurrant, lime, and spicy ginger."
 ingredients = [
   { ingredient = "tequila", amount = "1.5", unit = "fl_oz" },

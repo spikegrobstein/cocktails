@@ -1,5 +1,6 @@
 id = "french-75"
 name = "French 75"
+sources = ["https://iba-world.com/iba-cocktail/french-75/"]
 description = "Gin and lemon topped with dry sparkling wine."
 ingredients = [
   { ingredient = "gin", amount = "1", unit = "fl_oz" },

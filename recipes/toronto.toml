@@ -1,5 +1,6 @@
 id = "toronto"
 name = "Toronto"
+sources = ["https://www.liquor.com/recipes/toronto/"]
 description = "A rye-forward sipper with a measured dose of Fernet."
 ingredients = [
   { ingredient = "rye", amount = "2", unit = "fl_oz" },

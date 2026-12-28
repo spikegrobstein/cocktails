@@ -1,5 +1,6 @@
 id = "lions-tail"
 name = "Lion's Tail"
+sources = ["https://www.liquor.com/recipes/lions-tail/"]
 description = "Bourbon and lime with warming allspice."
 ingredients = [
   { ingredient = "bourbon", amount = "2", unit = "fl_oz" },

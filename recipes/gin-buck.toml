@@ -1,5 +1,6 @@
 id = "gin-buck"
 name = "Gin Buck"
+sources = ["https://www.liquor.com/recipes/gin-buck/"]
 description = "An easy ginger-ale highball."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

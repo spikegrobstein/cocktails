@@ -1,6 +1,8 @@
 id = "rum-flip"
 name = "Rum Flip"
+sources = ["https://punchdrink.com/recipes/rum-flip/"]
 description = "A creamy-textured rum drink made with a whole egg, without dairy."
+notes = ["House version retains 1:1 simple syrup instead of the reference's demerara syrup; optional nutmeg omitted."]
 ingredients = [
   { ingredient = "aged-rum", amount = "2", unit = "fl_oz" },
   { ingredient = "whole-egg", amount = "1", unit = "piece", preparation = "pasteurized, shell removed" },

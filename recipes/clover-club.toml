@@ -1,5 +1,6 @@
 id = "clover-club"
 name = "Clover Club"
+sources = ["https://iba-world.com/iba-cocktail/clover-club/"]
 description = "A silky gin sour sweetened with raspberry syrup."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

@@ -1,5 +1,6 @@
 id = "vodka-and-tonic"
 name = "Vodka and Tonic"
+sources = ["https://www.acouplecooks.com/vodka-tonic/"]
 description = "Clean, fizzy, and lime-accented."
 ingredients = [
   { ingredient = "vodka", amount = "2", unit = "fl_oz" },

@@ -1,6 +1,8 @@
 id = "hurricane"
 name = "Hurricane"
+sources = ["https://punchdrink.com/recipes/hurricane/"]
 description = "A compact, single-serving two-rum variation with passion fruit and lemon."
+notes = ["House lemon-juice variation; the linked four-ingredient specification uses lime juice."]
 ingredients = [
   { ingredient = "dark-rum", amount = "1", unit = "fl_oz" },
   { ingredient = "white-rum", amount = "1", unit = "fl_oz" },

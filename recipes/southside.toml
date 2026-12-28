@@ -1,5 +1,6 @@
 id = "southside"
 name = "Southside"
+sources = ["https://iba-world.com/iba-cocktail/south-side/"]
 description = "A minty gin sour."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

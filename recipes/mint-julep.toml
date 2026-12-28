@@ -1,5 +1,6 @@
 id = "mint-julep"
 name = "Mint Julep"
+sources = ["https://iba-world.com/iba-cocktail/mint-julep/"]
 description = "Cold, minty, and bourbon-forward."
 ingredients = [
   { ingredient = "bourbon", amount = "2", unit = "fl_oz" },

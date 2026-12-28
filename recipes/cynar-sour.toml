@@ -1,7 +1,8 @@
 id = "cynar-sour"
 name = "Cynar Sour"
+sources = ["https://punchdrink.com/recipes/cynar-sour/"]
 description = "A house-style, egg-free sour with earthy bitterness, adapted for Cynar 70."
-notes = ["The smaller liqueur pour and extra syrup are a starting balance for Cynar 70, not an exact recreation of the regular-Cynar version. Adjust syrup to taste."]
+notes = ["The smaller liqueur pour and extra syrup are a starting balance for Cynar 70, not an exact recreation of the regular-Cynar version. Adjust syrup to taste.", "House egg-free adaptation; the reference uses regular Cynar, maraschino, and agave, not this exact specification."]
 ingredients = [
   { ingredient = "cynar-70", amount = "1.5", unit = "fl_oz" },
   { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },

@@ -1,5 +1,6 @@
 id = "manhattan"
 name = "Manhattan"
+sources = ["https://iba-world.com/iba-cocktail/manhattan/"]
 description = "Spicy whiskey, sweet vermouth, and bitters."
 ingredients = [
   { ingredient = "rye", amount = "2", unit = "fl_oz" },

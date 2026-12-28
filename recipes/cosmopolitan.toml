@@ -1,5 +1,6 @@
 id = "cosmopolitan"
 name = "Cosmopolitan"
+sources = ["https://iba-world.com/iba-cocktail/cosmopolitan/"]
 description = "Citrusy, lightly fruity, and tart. Regular vodka works well here."
 notes = ["Use sweetened cranberry juice cocktail, not unsweetened pure cranberry juice."]
 ingredients = [

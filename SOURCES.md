@@ -6,6 +6,19 @@ The original four Markdown notes supplied their own source links, retained in TO
 
 References added retrospectively provide context for a cocktail, not proof that an earlier recipe was copied from that reference or exactly matches it. Keep existing house measures unless deliberately editing a specification, and describe significant differences in recipe notes.
 
+### Retrospective citation pass
+
+References have now been attached to **196 of the 200 recipes**. Besides IBA, Liquor.com, and Wikipedia, the backfill uses individual **PUNCH** and **A Couple Cooks** pages. Existing ingredient quantities and instructions were retained; significant differences from the linked versions are called out in notes.
+
+Four exact house specifications remain deliberately uncited rather than receiving invented or misleading references:
+
+* Campari and Tonic
+* Licor 43 Sour
+* Jamaican Rum and Cynar Sour
+* Peanut Butter Whiskey Sour
+
+Each is explicitly labeled in its own recipe notes. A familiar drink name does not establish a published source for that particular house ratio.
+
 ## Second 100 recipes
 
 References were inspected on **2026-12-27**:

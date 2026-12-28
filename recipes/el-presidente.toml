@@ -1,5 +1,6 @@
 id = "el-presidente"
 name = "El Presidente"
+sources = ["https://www.liquor.com/recipes/el-presidente/"]
 description = "A stirred rum-and-vermouth drink with orange and pomegranate accents."
 notes = ["This dry-vermouth specification differs from versions made with blanc vermouth."]
 ingredients = [

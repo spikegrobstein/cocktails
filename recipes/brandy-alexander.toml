@@ -1,5 +1,6 @@
 id = "brandy-alexander"
 name = "Brandy Alexander"
+sources = ["https://iba-world.com/iba-cocktail/alexander/"]
 description = "Equal parts brandy, chocolate liqueur, and cream."
 ingredients = [
   { ingredient = "cognac", amount = "1", unit = "fl_oz" },

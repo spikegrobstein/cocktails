@@ -1,5 +1,6 @@
 id = "little-italy"
 name = "Little Italy"
+sources = ["https://punchdrink.com/recipes/little-italy/"]
 description = "A rye Manhattan variation with Cynar."
 notes = ["Uses standard 16.5% ABV Cynar, not Cynar 70."]
 ingredients = [

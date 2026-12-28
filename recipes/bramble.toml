@@ -1,5 +1,6 @@
 id = "bramble"
 name = "Bramble"
+sources = ["https://iba-world.com/iba-cocktail/bramble/"]
 description = "A gin sour finished with blackberry liqueur."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

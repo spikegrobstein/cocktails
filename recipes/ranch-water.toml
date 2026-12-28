@@ -1,6 +1,8 @@
 id = "ranch-water"
 name = "Ranch Water"
+sources = ["https://en.wikipedia.org/wiki/Ranch_water"]
 description = "A dry tequila-and-lime sparkling highball."
+notes = ["House measured specification of the tequila, lime, and sparkling-mineral-water drink described in the reference."]
 ingredients = [
   { ingredient = "tequila", amount = "2", unit = "fl_oz" },
   { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },

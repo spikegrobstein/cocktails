@@ -1,5 +1,6 @@
 id = "bees-knees"
 name = "Bee's Knees"
+sources = ["https://iba-world.com/iba-cocktail/bees-knees/"]
 description = "Floral, lemony, and lightly honeyed."
 ingredients = [
   { ingredient = "gin", amount = "2", unit = "fl_oz" },

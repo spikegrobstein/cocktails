@@ -1,6 +1,8 @@
 id = "painkiller"
 name = "Painkiller"
+sources = ["https://www.liquor.com/recipes/painkiller/"]
 description = "A rich tropical drink with rum, pineapple, orange, and coconut."
+notes = ["House dark-rum version; the linked specification names Pusser's rum. Nutmeg and fruit garnishes are omitted."]
 ingredients = [
   { ingredient = "dark-rum", amount = "2", unit = "fl_oz" },
   { ingredient = "pineapple-juice", amount = "4", unit = "fl_oz" },

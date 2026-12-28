@@ -1,6 +1,8 @@
 id = "rum-buck"
 name = "Rum Buck"
+sources = ["https://en.wikipedia.org/wiki/Buck_(cocktail)"]
 description = "Jamaican rum, lime, and ginger ale."
+notes = ["House Jamaican-rum specification of the buck family described by the reference."]
 ingredients = [
   { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz" },
   { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },

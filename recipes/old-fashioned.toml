@@ -1,5 +1,6 @@
 id = "old-fashioned"
 name = "Old Fashioned"
+sources = ["https://iba-world.com/iba-cocktail/old-fashioned/"]
 description = "A lightly sweetened, bitters-seasoned whiskey sipper."
 ingredients = [
   { ingredient = "bourbon", alternatives = ["rye"], amount = "2", unit = "fl_oz" },
