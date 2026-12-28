@@ -61,6 +61,7 @@ The validator must collect all independently detectable errors across files inst
 ## Git and scope
 
 * Make atomic commits containing one coherent, working change with its tests and documentation, suitable for bisecting.
+* For large requests, plan small, independently working increments and commit each as it is completed and checked. Do not wait until the whole request is finished and bundle all implementation into one large commit. Separate repository guidance, individual behaviors, and presentation changes where they can stand alone; include each increment's tests and documentation in its commit.
 * Do not commit broken intermediate states. Separate unrelated data, library, CLI, and planning changes where practical.
 * Preserve user changes; never reset or discard unrelated work.
 * Do not push, publish, or add external services unless requested.
