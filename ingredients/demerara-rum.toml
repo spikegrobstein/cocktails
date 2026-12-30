@@ -1,0 +1,7 @@
+id = "demerara-rum"
+name = "Demerara rum"
+parents = ["rum"]
+inventory_group = "booze"
+store_search = true
+description = "Rum from Guyana's Demerara tradition; not every dark rum is Demerara rum."
+notes = ["Proof and age vary; the category alone does not imply an overproof bottling."]

@@ -1,0 +1,16 @@
+id = "whiskey-smash"
+name = "Whiskey Smash"
+description = "Bourbon shaken with muddled lemon, mint, and simple syrup."
+sources = ["https://www.liquor.com/recipes/whiskey-smash/"]
+notes = ["A house cutting convention treats each of the source's three lemon wedges as one eighth of a lemon: 0.375 whole lemon in total.", "The extra mint-sprig garnish is omitted."]
+ingredients = [
+  { ingredient = "lemon", amount = "0.375", unit = "piece", preparation = "cut into three wedges, retaining peel" },
+  { ingredient = "bourbon", amount = "2", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "mint", amount = "4", unit = "leaf" },
+]
+instructions = [
+  "Muddle the lemon wedges in a shaker to release juice and peel oils.",
+  "Add bourbon, syrup, mint, and ice; shake until chilled.",
+  "Double-strain into a rocks glass over fresh ice.",
+]

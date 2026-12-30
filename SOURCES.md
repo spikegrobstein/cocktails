@@ -79,3 +79,31 @@ their files; these are not claims that all published versions agree. Named
 Jefferson's products remain distinct from their bourbon/rye categories. Dairy
 mixers, cold brew, and prepared eggnog or hot chocolate also retain separate IDs.
 The existing house Peanut Butter Whiskey Sour is unchanged.
+
+## Further Liquor.com and IBA expansion
+
+On **2026-12-30**, another 12 recipes were added: 11 from individually inspected
+Liquor.com recipe pages and **Illegal** from its official IBA page. Instructions
+and descriptions are written in our own words, with individual URLs retained.
+Existing recipes were not overwritten. Drinks exceeding the six-ingredient
+limit were not simplified by dropping required ingredients.
+
+* **Rose** follows Allen Katz's raspberry-syrup version, not a strawberry-syrup
+  variant. Kirschwasser remains an unsweetened cherry brandy, distinct from
+  Cherry Heering and maraschino liqueur.
+* **Kirsch au Café** is halved from the published two-glass method to make one
+  drink. The page's structured yield is ambiguous, so its explicit serving note
+  and instructions determine scaling.
+* **Illegal** omits only the explicitly optional egg white; metric volumes are
+  rounded to ounces and one bar spoon is represented as one teaspoon.
+* **Whiskey Smash** retains muddled lemon peel. Its three wedges are recorded
+  using a documented house cutting convention of eight wedges per whole lemon.
+* **Queens Park Swizzle** uses eight leaves within the source's range and retains
+  the split bitters addition.
+* Branded ingredients remain explicit, including the Bols white cacao liqueur
+  named in Golden Cadillac's structured recipe data. Cask-strength bourbon,
+  rich syrup, overproof rum, and Espadín mezcal remain narrower requirements,
+  not aliases for their broad categories.
+
+Decorative garnishes are generally omitted. Both egg-white drinks specify
+pasteurized egg white measured by volume.

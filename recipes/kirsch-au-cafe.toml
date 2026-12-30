@@ -1,0 +1,18 @@
+id = "kirsch-au-cafe"
+name = "Kirsch au Café"
+description = "A foamy espresso cocktail with cognac, kirsch, and Cherry Heering."
+sources = ["https://www.liquor.com/recipes/kirsch-au-cafe/"]
+notes = ["Every source quantity is halved because its method and serving note make two small drinks. This recipe makes one.", "Use pasteurized egg white measured by volume; kirsch and Cherry Heering remain separate ingredients."]
+ingredients = [
+  { ingredient = "cognac", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "kirschwasser", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "heering-cherry-liqueur", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "egg-white", amount = "0.25", unit = "fl_oz", preparation = "pasteurized" },
+  { ingredient = "espresso", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Dry-shake the cognac, kirsch, Cherry Heering, syrup, and egg white without ice.",
+  "Add the espresso and ice, then shake until cold.",
+  "Double-strain into one small cocktail glass.",
+]

@@ -1,0 +1,15 @@
+id = "black-manhattan"
+name = "Black Manhattan"
+description = "Rye and Averna stirred with aromatic and orange bitters."
+sources = ["https://www.liquor.com/black-manhattan-cocktail-recipe-5184291"]
+notes = ["Retains Averna and Angostura as named in the source; its optional example brand for orange bitters is not required.", "The decorative brandied cherry is omitted."]
+ingredients = [
+  { ingredient = "rye", amount = "2", unit = "fl_oz" },
+  { ingredient = "averna", amount = "1", unit = "fl_oz" },
+  { ingredient = "angostura-bitters", amount = "1", unit = "dash" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = [
+  "Stir all ingredients with ice until chilled.",
+  "Strain into a chilled coupe.",
+]

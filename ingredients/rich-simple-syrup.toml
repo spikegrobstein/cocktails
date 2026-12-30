@@ -1,0 +1,10 @@
+id = "rich-simple-syrup"
+name = "Rich simple syrup"
+aliases = ["2:1 simple syrup"]
+description = "Two parts white sugar to one part water by volume; more concentrated than this catalog's ordinary simple syrup."
+instructions = [
+  "Combine 2 parts white sugar with 1 part water by volume.",
+  "Warm gently and stir until the sugar dissolves, then cool.",
+  "Refrigerate in a clean covered container.",
+]
+notes = ["Distinct from 1:1 simple syrup; do not substitute equal volumes without adjusting sweetness."]

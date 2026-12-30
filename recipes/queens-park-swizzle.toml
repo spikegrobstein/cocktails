@@ -1,0 +1,18 @@
+id = "queens-park-swizzle"
+name = "Queens Park Swizzle"
+description = "Demerara rum, lime, and mint swizzled with crushed ice and bitters."
+sources = ["https://www.liquor.com/queens-park-swizzle-cocktail-recipe-5649402"]
+notes = ["Uses eight leaves within the source's eight-to-ten range. The extra mint-sprig garnish is omitted.", "The four dashes of Angostura are divided between the mixed drink and its aromatic topping."]
+ingredients = [
+  { ingredient = "mint", amount = "8", unit = "leaf" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "demerara-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "angostura-bitters", amount = "4", unit = "dash", preparation = "divided" },
+]
+instructions = [
+  "Gently muddle mint with syrup in a Collins glass.",
+  "Add rum, lime juice, and two dashes of bitters; fill nearly to the top with crushed ice.",
+  "Swizzle with a swizzle stick or bar spoon until the outside frosts.",
+  "Mound more crushed ice on top and finish with the remaining two dashes of bitters.",
+]

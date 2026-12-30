@@ -1,0 +1,7 @@
+id = "espadin-mezcal"
+name = "Espadín mezcal"
+aliases = ["espadin mezcal"]
+parents = ["mezcal"]
+inventory_group = "booze"
+store_search = true
+description = "Mezcal made from Espadín agave, specifically required by the IBA Illegal."

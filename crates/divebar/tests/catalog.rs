@@ -95,7 +95,7 @@ fn empty_catalog_is_valid() {
 /// The real collection loads and its index agrees with a scan for every ingredient.
 fn loads_the_entire_recipe_box() {
     let catalog = Catalog::from_directory(repository_root()).unwrap();
-    assert_eq!(catalog.recipes().len(), 228);
+    assert_eq!(catalog.recipes().len(), 240);
     let sin_cyn = catalog
         .recipes_by_ingredient("cynar")
         .find(|recipe| recipe.id == "sin-cyn")

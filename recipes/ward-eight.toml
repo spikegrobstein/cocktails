@@ -1,0 +1,15 @@
+id = "ward-eight"
+name = "Ward Eight"
+description = "A rye sour with lemon, orange, and grenadine."
+sources = ["https://www.liquor.com/recipes/ward-eight/"]
+notes = ["Follows the David Wondrich version published by Liquor.com. The decorative cherry garnish is omitted."]
+ingredients = [
+  { ingredient = "rye", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "grenadine", amount = "2", unit = "tsp" },
+]
+instructions = [
+  "Shake the rye, juices, and grenadine with ice.",
+  "Strain into a chilled cocktail glass.",
+]

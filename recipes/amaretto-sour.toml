@@ -1,0 +1,17 @@
+id = "amaretto-sour"
+name = "Amaretto Sour"
+description = "Amaretto reinforced with cask-strength bourbon, lemon, and an egg-white froth."
+sources = ["https://www.liquor.com/recipes/amaretto-sour/"]
+notes = ["Follows Jeffrey Morgenthaler's version, retaining cask-proof bourbon and rich syrup rather than ordinary-strength bourbon and 1:1 syrup.", "Use pasteurized egg white. Decorative lemon and cherry garnishes are omitted."]
+ingredients = [
+  { ingredient = "amaretto", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "cask-strength-bourbon", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "rich-simple-syrup", amount = "1", unit = "tsp" },
+  { ingredient = "egg-white", amount = "0.5", unit = "fl_oz", preparation = "pasteurized" },
+]
+instructions = [
+  "Dry-shake all ingredients without ice for about fifteen seconds.",
+  "Add ice and shake again until cold.",
+  "Strain into a rocks glass over fresh ice.",
+]

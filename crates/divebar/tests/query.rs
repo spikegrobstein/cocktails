@@ -100,7 +100,7 @@ fn category_search_is_explicit_and_deduplicated() {
 fn recommends_explainable_similar_drinks() {
     let catalog = catalog();
     let matches = catalog.similar_recipes("negroni", 5);
-    assert!(matches.iter().any(|m| m.recipe.id == "boulevardier"));
+    assert!(matches.iter().any(|m| m.recipe.id == "mezcal-negroni"));
     assert!(matches.iter().all(|m| m.recipe.id != "negroni"));
     assert!(
         matches
@@ -117,7 +117,8 @@ fn recommends_explainable_similar_drinks() {
         matches.iter().map(|m| &m.recipe.id).collect::<Vec<_>>(),
         again.iter().map(|m| &m.recipe.id).collect::<Vec<_>>()
     );
-    let boulevardier = matches
+    let all_matches = catalog.similar_recipes("negroni", catalog.recipes().len());
+    let boulevardier = all_matches
         .iter()
         .find(|m| m.recipe.id == "boulevardier")
         .unwrap();

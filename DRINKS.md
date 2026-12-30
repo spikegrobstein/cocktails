@@ -1,6 +1,6 @@
 # Drinks and ingredients
 
-Browse the 228 single-drink recipes and 170 ingredient definitions below. The
+Browse the 240 single-drink recipes and 180 ingredient definitions below. The
 human-readable TOML files in [`recipes/`](recipes/) and [`ingredients/`](ingredients/)
 are the source of truth. See [FORMAT.md](FORMAT.md) for editing conventions,
 [SOURCES.md](SOURCES.md) for provenance, and [README.md](README.md) for using Divebar.
@@ -265,6 +265,21 @@ are the source of truth. See [FORMAT.md](FORMAT.md) for editing conventions,
  * [The King](recipes/the-king.toml)
  * [The Skrew-Dolph](recipes/the-skrew-dolph.toml)
 
+### Further Liquor.com and IBA recipes
+
+ * [Amaretto Sour](recipes/amaretto-sour.toml)
+ * [Black Manhattan](recipes/black-manhattan.toml)
+ * [Champagne Cobbler](recipes/champagne-cobbler.toml)
+ * [Champs-Élysées](recipes/champs-elysees.toml)
+ * [Golden Cadillac](recipes/golden-cadillac.toml)
+ * [Illegal](recipes/illegal.toml)
+ * [Kirsch au Café](recipes/kirsch-au-cafe.toml)
+ * [Mezcal Negroni](recipes/mezcal-negroni.toml)
+ * [Queens Park Swizzle](recipes/queens-park-swizzle.toml)
+ * [Rose](recipes/rose.toml)
+ * [Ward Eight](recipes/ward-eight.toml)
+ * [Whiskey Smash](recipes/whiskey-smash.toml)
+
 ## Ingredients
 
 Definitions include display names, aliases, categories, substitution notes, and
@@ -280,15 +295,18 @@ consult each definition for its exact meaning.
  * [Amaro](ingredients/amaro.toml)
  * [Amaro Nonino](ingredients/amaro-nonino.toml)
  * [Amontillado sherry](ingredients/amontillado-sherry.toml)
+ * [Angostura Aromatic Bitters](ingredients/angostura-bitters.toml)
  * [Aperol](ingredients/aperol.toml)
  * [Apple juice](ingredients/apple-juice.toml)
  * [Apple schnapps](ingredients/apple-schnapps.toml)
  * [Apricot liqueur](ingredients/apricot-liqueur.toml)
  * [Aromatic bitters](ingredients/aromatic-bitters.toml)
+ * [Averna](ingredients/averna.toml)
  * [Banana liqueur](ingredients/banana-liqueur.toml)
  * [Basil](ingredients/basil.toml)
  * [Bénédictine](ingredients/benedictine.toml)
  * [Blue curaçao](ingredients/blue-curacao.toml)
+ * [Bols White Crème de Cacao](ingredients/bols-white-creme-de-cacao.toml)
  * [Bourbon](ingredients/bourbon.toml)
  * [Brandy](ingredients/brandy.toml)
  * [Brewed coffee](ingredients/brewed-coffee.toml)
@@ -297,6 +315,7 @@ consult each definition for its exact meaning.
  * [Calvados](ingredients/calvados.toml)
  * [Campari](ingredients/campari.toml)
  * [Cane syrup](ingredients/cane-syrup.toml)
+ * [Cask-strength bourbon](ingredients/cask-strength-bourbon.toml)
  * [Chamomile cordial](ingredients/chamomile-cordial.toml)
  * [Chamomile honey syrup](ingredients/chamomile-honey-syrup.toml)
  * [Champagne](ingredients/champagne.toml)
@@ -323,6 +342,7 @@ consult each definition for its exact meaning.
  * [Cynar 70](ingredients/cynar-70.toml)
  * [Dark crème de cacao](ingredients/dark-creme-de-cacao.toml)
  * [Dark rum](ingredients/dark-rum.toml)
+ * [Demerara rum](ingredients/demerara-rum.toml)
  * [Drambuie](ingredients/drambuie.toml)
  * [Dry curaçao](ingredients/dry-curacao.toml)
  * [Dry red wine](ingredients/dry-red-wine.toml)
@@ -334,6 +354,7 @@ consult each definition for its exact meaning.
  * [Elderflower cordial](ingredients/elderflower-cordial.toml)
  * [Elderflower liqueur](ingredients/elderflower-liqueur.toml)
  * [Espresso](ingredients/espresso.toml)
+ * [Espadín mezcal](ingredients/espadin-mezcal.toml)
  * [Falernum](ingredients/falernum.toml)
  * [Fernet-Branca](ingredients/fernet-branca.toml)
  * [Fino sherry](ingredients/fino-sherry.toml)
@@ -362,9 +383,11 @@ consult each definition for its exact meaning.
  * [Irish cream liqueur](ingredients/irish-cream.toml)
  * [Irish whiskey](ingredients/irish-whiskey.toml)
  * [Jamaican rum](ingredients/jamaican-rum.toml)
+ * [Jamaican overproof white rum](ingredients/jamaican-overproof-white-rum.toml)
  * [Jefferson's Bourbon](ingredients/jeffersons-bourbon.toml)
  * [Jefferson's Rye Whiskey](ingredients/jeffersons-rye.toml)
  * [Kahlúa](ingredients/kahlua.toml)
+ * [Kirschwasser](ingredients/kirschwasser.toml)
  * [Lager](ingredients/lager.toml)
  * [Lemon](ingredients/lemon.toml)
  * [Lemon juice](ingredients/lemon-juice.toml)
@@ -374,6 +397,7 @@ consult each definition for its exact meaning.
  * [Lime](ingredients/lime.toml)
  * [Lime juice](ingredients/lime-juice.toml)
  * [Liqueur](ingredients/liqueur.toml)
+ * [Luxardo Maraschino](ingredients/luxardo-maraschino.toml)
  * [Maraschino liqueur](ingredients/maraschino-liqueur.toml)
  * [Mezcal](ingredients/mezcal.toml)
  * [Mint](ingredients/mint.toml)
@@ -405,6 +429,7 @@ consult each definition for its exact meaning.
  * [Red chili](ingredients/red-chili.toml)
  * [Reposado tequila](ingredients/reposado-tequila.toml)
  * [Rhum agricole](ingredients/rhum-agricole.toml)
+ * [Rich simple syrup](ingredients/rich-simple-syrup.toml)
  * [Ruby port](ingredients/ruby-port.toml)
  * [Rum](ingredients/rum.toml)
  * [Rye whiskey](ingredients/rye.toml)

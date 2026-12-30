@@ -1,0 +1,14 @@
+id = "golden-cadillac"
+name = "Golden Cadillac"
+description = "Galliano, white crème de cacao, and cream in equal measures."
+sources = ["https://www.liquor.com/recipes/golden-cadillac/"]
+notes = ["Retains Galliano L'Autentico and the Bols white cacao liqueur named in the source's structured recipe data.", "The decorative chocolate shavings are omitted."]
+ingredients = [
+  { ingredient = "galliano", amount = "1", unit = "fl_oz" },
+  { ingredient = "bols-white-creme-de-cacao", amount = "1", unit = "fl_oz" },
+  { ingredient = "heavy-cream", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice until cold.",
+  "Strain into a chilled cocktail glass or coupe.",
+]

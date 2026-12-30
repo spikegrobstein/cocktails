@@ -1,0 +1,17 @@
+id = "illegal"
+name = "Illegal"
+description = "Espadín mezcal and Jamaican overproof rum shaken with falernum and lime."
+sources = ["https://iba-world.com/iba-cocktail/illegal/"]
+notes = ["IBA metric volumes are rounded to practical ounce measures. Its bar spoon of Luxardo Maraschino is represented as one level teaspoon.", "The optional egg-white drops are omitted, leaving six ingredients. The specific rum style and agave variety are retained."]
+ingredients = [
+  { ingredient = "espadin-mezcal", amount = "1", unit = "fl_oz" },
+  { ingredient = "jamaican-overproof-white-rum", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "falernum", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "luxardo-maraschino", amount = "1", unit = "tsp" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients vigorously with ice.",
+  "Strain into a chilled cocktail glass, or serve over fresh ice in a clay mug.",
+]

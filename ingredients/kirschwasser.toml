@@ -1,0 +1,8 @@
+id = "kirschwasser"
+name = "Kirschwasser"
+aliases = ["kirsch", "kirshwasser", "kirsch water"]
+parents = ["brandy"]
+inventory_group = "booze"
+store_search = true
+description = "A clear, unsweetened cherry eau-de-vie, also called kirsch."
+notes = ["Not interchangeable with sweet cherry liqueur, Cherry Heering, or maraschino liqueur."]

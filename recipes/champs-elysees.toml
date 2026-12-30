@@ -1,0 +1,16 @@
+id = "champs-elysees"
+name = "Champs-Élysées"
+description = "Cognac, green Chartreuse, lemon, and aromatic bitters in a shaken sour."
+sources = ["https://www.liquor.com/champs-elysees-cocktail-recipe-8558284"]
+notes = ["Angostura Aromatic Bitters is retained as specified. The decorative lemon twist is omitted."]
+ingredients = [
+  { ingredient = "cognac", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "green-chartreuse", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "angostura-bitters", amount = "2", unit = "dash" },
+]
+instructions = [
+  "Shake all ingredients with ice until chilled.",
+  "Strain into a chilled coupe or Nick and Nora glass.",
+]

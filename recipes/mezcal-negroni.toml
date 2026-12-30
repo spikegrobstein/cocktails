@@ -1,0 +1,14 @@
+id = "mezcal-negroni"
+name = "Mezcal Negroni"
+description = "Mezcal replaces gin in an equal-parts Negroni."
+sources = ["https://www.liquor.com/recipes/mezcal-negroni/"]
+notes = ["The decorative orange half-wheel is omitted."]
+ingredients = [
+  { ingredient = "mezcal", amount = "1", unit = "fl_oz" },
+  { ingredient = "campari", amount = "1", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Stir all ingredients with ice until chilled.",
+  "Strain into a rocks glass over one large ice cube.",
+]

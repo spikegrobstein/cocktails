@@ -1,0 +1,7 @@
+id = "averna"
+name = "Averna"
+aliases = ["Amaro Averna"]
+parents = ["amaro"]
+inventory_group = "booze"
+store_search = true
+description = "A Sicilian amaro specified in the Black Manhattan."

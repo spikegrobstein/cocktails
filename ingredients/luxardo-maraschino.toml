@@ -1,0 +1,6 @@
+id = "luxardo-maraschino"
+name = "Luxardo Maraschino"
+parents = ["maraschino-liqueur"]
+inventory_group = "booze"
+store_search = true
+description = "Luxardo's maraschino liqueur, not syrup from cocktail cherries."

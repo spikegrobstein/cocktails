@@ -1,0 +1,6 @@
+id = "jamaican-overproof-white-rum"
+name = "Jamaican overproof white rum"
+parents = ["jamaican-rum", "white-rum"]
+inventory_group = "booze"
+store_search = true
+description = "Overproof white rum from Jamaica; not ordinary-strength white or aged Jamaican rum."

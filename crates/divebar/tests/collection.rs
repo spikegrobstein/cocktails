@@ -32,7 +32,7 @@ fn ancestors(catalog: &Catalog, id: &str) -> HashSet<String> {
 #[test]
 fn recipes_obey_collection_conventions() {
     let catalog = catalog();
-    assert_eq!(catalog.recipes().len(), 228);
+    assert_eq!(catalog.recipes().len(), 240);
     for recipe in catalog.recipes() {
         assert!((1..=6).contains(&recipe.ingredients.len()), "{}", recipe.id);
         assert!(

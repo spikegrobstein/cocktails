@@ -1,0 +1,16 @@
+id = "champagne-cobbler"
+name = "Champagne Cobbler"
+description = "Champagne with orange, pineapple, and maraschino liqueur."
+sources = ["https://www.liquor.com/recipes/champagne-cobbler/"]
+notes = ["The decorative lemon peel is omitted."]
+ingredients = [
+  { ingredient = "orange-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "champagne", amount = "4", unit = "fl_oz" },
+]
+instructions = [
+  "Stir the juices and maraschino liqueur together in a mixing glass.",
+  "Add Champagne and ice, stirring gently.",
+  "Strain into a Champagne flute.",
+]

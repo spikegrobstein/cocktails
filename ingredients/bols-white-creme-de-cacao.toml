@@ -1,0 +1,6 @@
+id = "bols-white-creme-de-cacao"
+name = "Bols White Crème de Cacao"
+parents = ["white-creme-de-cacao"]
+inventory_group = "booze"
+store_search = true
+description = "Bols' clear chocolate liqueur, specified in the Golden Cadillac source's recipe data."

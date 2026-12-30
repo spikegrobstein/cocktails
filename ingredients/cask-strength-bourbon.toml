@@ -1,0 +1,8 @@
+id = "cask-strength-bourbon"
+name = "Cask-strength bourbon"
+aliases = ["cask-proof bourbon", "barrel-proof bourbon"]
+parents = ["bourbon"]
+inventory_group = "booze"
+store_search = true
+description = "Bourbon bottled at cask strength, as specified in the Amaretto Sour."
+notes = ["Ordinary-strength bourbon does not automatically satisfy this narrower requirement."]

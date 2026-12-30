@@ -1,0 +1,14 @@
+id = "rose"
+name = "Rose"
+description = "Dry vermouth and kirschwasser lightly sweetened with raspberry syrup."
+sources = ["https://www.liquor.com/recipes/the-rose-2/"]
+notes = ["Follows Allen Katz's raspberry-syrup version on Liquor.com, not versions made with strawberry syrup or sweet cherry liqueur.", "The decorative brandied cherry is omitted."]
+ingredients = [
+  { ingredient = "dry-vermouth", amount = "2", unit = "fl_oz" },
+  { ingredient = "kirschwasser", amount = "1", unit = "fl_oz" },
+  { ingredient = "raspberry-syrup", amount = "1", unit = "tsp" },
+]
+instructions = [
+  "Stir all ingredients with ice until cold.",
+  "Strain into a chilled cocktail glass.",
+]

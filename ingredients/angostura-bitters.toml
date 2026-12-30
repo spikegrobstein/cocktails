@@ -1,0 +1,6 @@
+id = "angostura-bitters"
+name = "Angostura Aromatic Bitters"
+parents = ["aromatic-bitters"]
+inventory_group = "booze"
+store_search = true
+description = "The branded aromatic bitters; distinct from Angostura's orange bitters."

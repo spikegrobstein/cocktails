@@ -143,20 +143,20 @@ fn lists_and_overview() {
             .as_array()
             .unwrap()
             .len(),
-        170
+        180
     );
     assert_eq!(
         json(&["recipes", "list"])["recipes"]
             .as_array()
             .unwrap()
             .len(),
-        228
+        240
     );
     let overview = json(&["overview"]);
     assert_eq!(overview["application"], "divebar");
     assert_eq!(overview["version"], env!("CARGO_PKG_VERSION"));
-    assert_eq!(overview["recipes"], 228);
-    assert_eq!(overview["ingredients"], 170);
+    assert_eq!(overview["recipes"], 240);
+    assert_eq!(overview["ingredients"], 180);
     assert!(overview.get("inventory_items").is_none());
 }
 
@@ -349,7 +349,7 @@ fn ingredient_histogram_columns_are_aligned() {
         ]);
 
         let rows: Vec<_> = text.lines().filter(|line| line.contains(" | ")).collect();
-        assert_eq!(rows.len(), 171, "{text}");
+        assert_eq!(rows.len(), 181, "{text}");
 
         let widths: Vec<_> = rows
             .iter()
@@ -503,7 +503,7 @@ fn fuzzy_recipe_search() {
     );
 }
 
-/// Detail and explicit similarity views include a Boulevardier when examining Negroni.
+/// Detail and explicit similarity views include a Mezcal Negroni when examining Negroni.
 #[test]
 fn recipe_details_and_similarity() {
     let shown = json(&["recipes", "show", "Negroni"]);
@@ -513,7 +513,7 @@ fn recipe_details_and_similarity() {
             .as_array()
             .unwrap()
             .iter()
-            .any(|i| i["id"] == "boulevardier")
+            .any(|i| i["id"] == "mezcal-negroni")
     );
     assert!(
         !shown["recipe"]["instructions"]
@@ -659,7 +659,7 @@ fn terminal_formats_and_color() {
         "Ingredients",
         "Instructions",
         "1 oz Campari",
-        "Boulevardier",
+        "Mezcal Negroni",
     ] {
         assert!(plain.contains(text), "{text}");
     }
@@ -812,7 +812,7 @@ fn path_environment_and_flag_overrides() {
             .output()
             .unwrap(),
     );
-    assert_eq!(value["recipes"], 228);
+    assert_eq!(value["recipes"], 240);
     let value = output_json(
         command()
             .current_dir(directory.path())
@@ -838,7 +838,7 @@ fn path_environment_and_flag_overrides() {
 fn validates_cross_file_references() {
     let report = json(&["validate"]);
     assert_eq!(report["valid"], true);
-    assert_eq!(report["recipes"], 228);
+    assert_eq!(report["recipes"], 240);
     let directory = fixture();
     fs::remove_file(directory.path().join("ingredients/gin.toml")).unwrap();
     validation_failure(
@@ -1017,7 +1017,7 @@ fn missing_default_inventory_is_optional() {
             .output()
             .unwrap(),
     );
-    assert_eq!(value["recipes"].as_array().unwrap().len(), 228);
+    assert_eq!(value["recipes"].as_array().unwrap().len(), 240);
 }
 
 /// Environment inventory paths, CLI overrides, and disable precedence are independent.
@@ -1067,7 +1067,7 @@ fn inventory_overrides_and_disable() {
                 .output()
                 .unwrap(),
         );
-        assert_eq!(value["recipes"].as_array().unwrap().len(), 228);
+        assert_eq!(value["recipes"].as_array().unwrap().len(), 240);
     }
 }
 
@@ -1105,7 +1105,7 @@ fn inventory_applies_to_lists_searches_and_recommendations() {
     );
     assert_eq!(overview["available_recipes"], 0);
     assert_eq!(overview["inventory_items"], 0);
-    assert_eq!(overview["recipes"], 228);
+    assert_eq!(overview["recipes"], 240);
 }
 
 /// Availability filtering happens before result limits so lower-ranked viable matches survive.
