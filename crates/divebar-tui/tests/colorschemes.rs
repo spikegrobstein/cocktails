@@ -2,6 +2,63 @@
 
 use divebar_tui::{Colorscheme, ColorschemeError};
 
+/// Palette roles render consistently at every depth without color leaks in monochrome.
+#[test]
+fn semantic_styles_and_color_depths() {
+    use divebar_tui::{ColorDepth, Theme};
+    use ratatui::style::{Color, Modifier};
+
+    for scheme in [Colorscheme::tokyonight(), Colorscheme::catppuccin()] {
+        let colors = scheme.colors().clone();
+        for depth in [
+            ColorDepth::Truecolor,
+            ColorDepth::Ansi256,
+            ColorDepth::Ansi16,
+            ColorDepth::Monochrome,
+        ] {
+            let theme = Theme::new(scheme.clone(), depth);
+            assert_eq!(theme.name(), scheme.name());
+            assert_eq!(theme.depth(), depth);
+            assert!(theme.link().add_modifier.contains(Modifier::UNDERLINED));
+            assert!(theme.title().add_modifier.contains(Modifier::BOLD));
+            let styles = [
+                theme.base(),
+                theme.accent(),
+                theme.title(),
+                theme.muted(),
+                theme.border(false),
+                theme.border(true),
+                theme.link(),
+                theme.selection(),
+                theme.success(),
+                theme.error(),
+            ];
+
+            if depth == ColorDepth::Monochrome {
+                assert!(
+                    styles
+                        .iter()
+                        .all(|style| style.fg.is_none() && style.bg.is_none())
+                );
+                assert!(theme.selection().add_modifier.contains(Modifier::REVERSED));
+            } else {
+                assert_eq!(theme.base().bg, Some(depth.color(colors.background)));
+                assert_eq!(theme.link().fg, Some(depth.color(colors.link)));
+                assert_eq!(theme.error().fg, Some(depth.color(colors.error)));
+                if depth == ColorDepth::Ansi256 {
+                    assert!(
+                        styles
+                            .iter()
+                            .flat_map(|s| [s.fg, s.bg])
+                            .flatten()
+                            .all(|color| matches!(color, Color::Indexed(_)))
+                    );
+                }
+            }
+        }
+    }
+}
+
 /// Every built-in uses the public plugin format and survives TOML round trips.
 #[test]
 fn builtin_round_trips() {

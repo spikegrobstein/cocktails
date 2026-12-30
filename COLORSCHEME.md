@@ -69,3 +69,17 @@ Malformed or missing plugins produce errors rather than silently changing themes
 
 When adding another built-in, use this same schema, retain its palette's
 attribution in comments, and add validation/round-trip tests.
+
+## Terminal capability
+
+`Theme` converts the palette to RGB, 256-color, 16-color, or monochrome styles.
+Automatic detection recognizes `COLORTERM=truecolor`/`24bit`, direct-color and
+Kitty `TERM` values, and Windows Terminal's `WT_SESSION`. A `256color` `TERM`
+uses indexed colors; other terminals conservatively use 16 colors. Fallback
+mapping uses nearest sRGB distance, with stable tie-breaking.
+
+Indexed conversion uses xterm's fixed cube/grayscale entries (16–255), avoiding
+the user-configurable first sixteen slots. Actual ANSI-16 hues depend on the
+terminal's own palette. Monochrome preserves bold/underline/reverse-video focus
+without setting foreground/background colors. A colorscheme cannot override the
+user's no-color policy.

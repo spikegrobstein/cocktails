@@ -23,6 +23,9 @@ mod colorscheme;
 /// Versioned colorscheme wire format.
 mod colorscheme_definition;
 
+/// Terminal RGB/indexed/ANSI capability and conversion.
+mod color_depth;
+
 /// Colorscheme loading errors.
 mod colorscheme_error;
 
@@ -71,10 +74,14 @@ mod sort_order;
 /// RAII terminal setup and restoration.
 mod terminal;
 
+/// Shared semantic widget styles.
+mod theme;
+
 /// Ratatui layout, tables, details, and contextual legends.
 mod ui;
 
 pub use app::App;
+pub use color_depth::ColorDepth;
 pub use colorscheme::Colorscheme;
 pub use colorscheme_error::ColorschemeError;
 pub use link_target::LinkTarget;
@@ -82,6 +89,7 @@ pub use mode::Mode;
 pub use palette::Palette;
 pub use rgb_color::RgbColor;
 pub use sort_order::SortOrder;
+pub use theme::Theme;
 
 /// Run the interactive browser until the user quits.
 ///
