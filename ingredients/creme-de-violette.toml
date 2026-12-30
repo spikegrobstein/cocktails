@@ -1,5 +1,6 @@
 id = "creme-de-violette"
 store_search = true
+inventory_group = "booze"
 name = "Crème de violette"
 aliases = ["creme de violette", "violet liqueur"]
 parents = ["liqueur"]

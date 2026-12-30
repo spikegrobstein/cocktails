@@ -1,5 +1,6 @@
 id = "rum"
 store_search = true
+inventory_group = "booze"
 name = "Rum"
 description = "A broad spirit category distilled from sugarcane products."
 notes = ["Origin, aging, production style, and alcohol strength vary widely. A rum category match does not imply every rum is an equivalent replacement."]

@@ -1,4 +1,5 @@
 id = "vodka"
 store_search = true
+inventory_group = "booze"
 name = "Vodka"
 description = "A relatively neutral spirit; these recipes assume an unflavored bottling."

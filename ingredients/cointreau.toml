@@ -1,5 +1,6 @@
 id = "cointreau"
 store_search = true
+inventory_group = "booze"
 name = "Cointreau"
 parents = ["triple-sec"]
 description = "A branded triple sec orange liqueur."

@@ -1,5 +1,6 @@
 id = "dark-rum"
 store_search = true
+inventory_group = "booze"
 name = "Dark rum"
 parents = ["rum"]
 description = "A broad commercial style of dark-colored rum."

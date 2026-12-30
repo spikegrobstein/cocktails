@@ -1,5 +1,6 @@
 id = "grappa"
 store_search = true
+inventory_group = "booze"
 name = "Grappa"
 parents = ["brandy"]
 description = "An Italian grape-pomace brandy."

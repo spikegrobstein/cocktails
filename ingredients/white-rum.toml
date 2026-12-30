@@ -1,5 +1,6 @@
 id = "white-rum"
 store_search = true
+inventory_group = "booze"
 name = "White rum"
 aliases = ["light rum"]
 parents = ["rum"]

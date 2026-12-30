@@ -1,5 +1,6 @@
 id = "cynar"
 store_search = true
+inventory_group = "booze"
 name = "Cynar"
 aliases = ["regular Cynar", "Cynar 33 proof"]
 parents = ["amaro"]

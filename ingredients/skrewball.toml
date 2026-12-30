@@ -1,5 +1,6 @@
 id = "skrewball"
 store_search = true
+inventory_group = "booze"
 name = "Skrewball Peanut Butter Whiskey"
 aliases = ["Skrewball", "Screwball", "Skrewball peanut butter whiskey"]
 parents = ["whiskey"]

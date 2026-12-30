@@ -1,5 +1,6 @@
 id = "fino-sherry"
 store_search = true
+inventory_group = "booze"
 name = "Fino sherry"
 description = "A dry, pale, biologically aged sherry."
 notes = ["Refrigerate after opening."]

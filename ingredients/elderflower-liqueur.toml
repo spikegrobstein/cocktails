@@ -1,5 +1,6 @@
 id = "elderflower-liqueur"
 store_search = true
+inventory_group = "booze"
 name = "Elderflower liqueur"
 parents = ["liqueur"]
 description = "A sweet, floral elderflower liqueur."

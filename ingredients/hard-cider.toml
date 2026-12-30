@@ -1,5 +1,6 @@
 id = "hard-cider"
 store_search = true
+inventory_group = "booze"
 name = "Hard cider"
 aliases = ["alcoholic cider"]
 description = "Fermented alcoholic apple cider."

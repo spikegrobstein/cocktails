@@ -1,5 +1,6 @@
 id = "apricot-liqueur"
 store_search = true
+inventory_group = "booze"
 name = "Apricot liqueur"
 aliases = ["apricot brandy liqueur"]
 parents = ["liqueur"]

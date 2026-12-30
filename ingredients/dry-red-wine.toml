@@ -1,4 +1,5 @@
 id = "dry-red-wine"
 store_search = true
+inventory_group = "booze"
 name = "Dry red wine"
 description = "A still, dry red wine for a New York Sour float."

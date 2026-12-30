@@ -1,5 +1,6 @@
 id = "grand-marnier"
 store_search = true
+inventory_group = "booze"
 name = "Grand Marnier Cordon Rouge"
 aliases = ["Grand Marnier"]
 parents = ["orange-liqueur"]

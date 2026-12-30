@@ -1,5 +1,6 @@
 id = "dry-vermouth"
 store_search = true
+inventory_group = "booze"
 name = "Dry vermouth"
 aliases = ["French dry vermouth"]
 parents = ["vermouth"]

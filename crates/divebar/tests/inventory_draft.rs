@@ -104,3 +104,30 @@ fn inventory_groups_are_independent_metadata() {
             .is_err()
     );
 }
+
+/// Checked-in group choices distinguish bar alcohol from produce/preparations.
+#[test]
+fn repository_inventory_groups() {
+    let catalog =
+        Catalog::from_directory(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
+            .unwrap();
+    for (id, expected) in [
+        ("gin", InventoryGroup::Booze),
+        ("campari", InventoryGroup::Booze),
+        ("lillet-blanc", InventoryGroup::Booze),
+        ("mint", InventoryGroup::Extra),
+        ("salt", InventoryGroup::Extra),
+        ("lemon", InventoryGroup::Extra),
+        ("simple-syrup", InventoryGroup::Extra),
+    ] {
+        assert_eq!(
+            catalog
+                .ingredients()
+                .iter()
+                .find(|i| i.id == id)
+                .unwrap()
+                .inventory_group,
+            expected
+        );
+    }
+}

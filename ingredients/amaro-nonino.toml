@@ -1,5 +1,6 @@
 id = "amaro-nonino"
 store_search = true
+inventory_group = "booze"
 name = "Amaro Nonino"
 aliases = ["Amaro Nonino Quintessentia"]
 parents = ["amaro"]

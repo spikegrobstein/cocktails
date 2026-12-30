@@ -1,5 +1,6 @@
 id = "sweet-vermouth"
 store_search = true
+inventory_group = "booze"
 name = "Sweet vermouth"
 aliases = ["rosso vermouth", "red vermouth"]
 parents = ["vermouth"]

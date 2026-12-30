@@ -1,5 +1,6 @@
 id = "creme-de-cassis"
 store_search = true
+inventory_group = "booze"
 name = "Crème de cassis"
 aliases = ["creme de cassis", "cassis", "blackcurrant liqueur"]
 parents = ["liqueur"]

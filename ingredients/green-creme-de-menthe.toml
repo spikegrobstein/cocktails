@@ -1,5 +1,6 @@
 id = "green-creme-de-menthe"
 store_search = true
+inventory_group = "booze"
 name = "Green crème de menthe"
 aliases = ["green creme de menthe"]
 parents = ["liqueur"]

@@ -1,5 +1,6 @@
 id = "peychauds-bitters"
 store_search = true
+inventory_group = "booze"
 name = "Peychaud's Bitters"
 aliases = ["Peychauds bitters"]
 parents = ["bitters"]

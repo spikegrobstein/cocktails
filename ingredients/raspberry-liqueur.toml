@@ -1,5 +1,6 @@
 id = "raspberry-liqueur"
 store_search = true
+inventory_group = "booze"
 name = "Raspberry liqueur"
 parents = ["liqueur"]
 description = "A sweet raspberry-flavored liqueur."

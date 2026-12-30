@@ -1,5 +1,6 @@
 id = "benedictine"
 store_search = true
+inventory_group = "booze"
 name = "Bénédictine"
 aliases = ["Benedictine", "Benedictine DOM"]
 parents = ["liqueur"]

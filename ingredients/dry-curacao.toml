@@ -1,5 +1,6 @@
 id = "dry-curacao"
 store_search = true
+inventory_group = "booze"
 name = "Dry curaçao"
 aliases = ["dry curacao", "dry orange curacao"]
 parents = ["orange-liqueur"]

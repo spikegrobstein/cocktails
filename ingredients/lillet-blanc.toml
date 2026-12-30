@@ -1,5 +1,6 @@
 id = "lillet-blanc"
 store_search = true
+inventory_group = "booze"
 name = "Lillet Blanc"
 description = "A French aromatized wine aperitif."
 notes = ["Not dry vermouth; refrigerate after opening."]

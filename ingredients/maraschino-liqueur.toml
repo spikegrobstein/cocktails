@@ -1,5 +1,6 @@
 id = "maraschino-liqueur"
 store_search = true
+inventory_group = "booze"
 name = "Maraschino liqueur"
 aliases = ["maraschino"]
 parents = ["liqueur"]

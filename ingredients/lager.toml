@@ -1,4 +1,5 @@
 id = "lager"
 store_search = true
+inventory_group = "booze"
 name = "Lager"
 description = "A pale lager beer for beer-based mixed drinks."

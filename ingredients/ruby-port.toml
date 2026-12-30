@@ -1,4 +1,5 @@
 id = "ruby-port"
 store_search = true
+inventory_group = "booze"
 name = "Ruby port"
 description = "A sweet red fortified wine with fresh-fruit character."

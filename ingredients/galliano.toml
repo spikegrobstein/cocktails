@@ -1,5 +1,6 @@
 id = "galliano"
 store_search = true
+inventory_group = "booze"
 name = "Galliano L'Autentico"
 aliases = ["Galliano", "Galliano LAutentico"]
 parents = ["liqueur"]

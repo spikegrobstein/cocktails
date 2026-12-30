@@ -1,5 +1,6 @@
 id = "apple-schnapps"
 store_search = true
+inventory_group = "booze"
 name = "Apple schnapps"
 parents = ["liqueur"]
 description = "Sweet apple-flavored liqueur for an Appletini."

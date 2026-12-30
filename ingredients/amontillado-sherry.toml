@@ -1,5 +1,6 @@
 id = "amontillado-sherry"
 store_search = true
+inventory_group = "booze"
 name = "Amontillado sherry"
 description = "A dry, nutty style of fortified wine from the sherry region."
 notes = ["Not interchangeable with sweet cream sherry."]

@@ -1,5 +1,6 @@
 id = "kahlua"
 store_search = true
+inventory_group = "booze"
 name = "Kahlúa"
 aliases = ["Kahlua"]
 parents = ["coffee-liqueur"]

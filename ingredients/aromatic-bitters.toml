@@ -1,5 +1,6 @@
 id = "aromatic-bitters"
 store_search = true
+inventory_group = "booze"
 name = "Aromatic bitters"
 parents = ["bitters"]
 description = "Concentrated aromatic cocktail bitters, used by the dash."

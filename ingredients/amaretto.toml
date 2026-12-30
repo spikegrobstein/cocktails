@@ -1,5 +1,6 @@
 id = "amaretto"
 store_search = true
+inventory_group = "booze"
 name = "Amaretto"
 parents = ["liqueur"]
 description = "A sweet liqueur with almond-like flavor."

@@ -1,4 +1,5 @@
 id = "stout"
 store_search = true
+inventory_group = "booze"
 name = "Stout"
 description = "A dark stout beer for a Black Velvet."

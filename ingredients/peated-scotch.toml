@@ -1,5 +1,6 @@
 id = "peated-scotch"
 store_search = true
+inventory_group = "booze"
 name = "Peated Scotch whisky"
 aliases = ["peated Scotch", "smoky Scotch"]
 parents = ["scotch"]

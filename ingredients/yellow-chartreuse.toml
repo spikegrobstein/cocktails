@@ -1,5 +1,6 @@
 id = "yellow-chartreuse"
 store_search = true
+inventory_group = "booze"
 name = "Yellow Chartreuse"
 parents = ["liqueur"]
 description = "A sweet herbal yellow liqueur, gentler than Green Chartreuse."

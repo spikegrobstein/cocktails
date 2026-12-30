@@ -1,5 +1,6 @@
 id = "fernet-branca"
 store_search = true
+inventory_group = "booze"
 name = "Fernet-Branca"
 aliases = ["Fernet Branca"]
 parents = ["amaro"]

@@ -1,5 +1,6 @@
 id = "irish-cream"
 store_search = true
+inventory_group = "booze"
 name = "Irish cream liqueur"
 aliases = ["Irish cream"]
 parents = ["liqueur"]

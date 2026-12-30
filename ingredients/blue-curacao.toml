@@ -1,5 +1,6 @@
 id = "blue-curacao"
 store_search = true
+inventory_group = "booze"
 name = "Blue curaçao"
 aliases = ["blue curacao"]
 parents = ["orange-liqueur"]

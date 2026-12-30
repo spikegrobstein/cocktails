@@ -1,5 +1,6 @@
 id = "advocaat"
 store_search = true
+inventory_group = "booze"
 name = "Advocaat"
 parents = ["liqueur"]
 description = "A thick, sweet egg-based liqueur."

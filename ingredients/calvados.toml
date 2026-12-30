@@ -1,5 +1,6 @@
 id = "calvados"
 store_search = true
+inventory_group = "booze"
 name = "Calvados"
 parents = ["brandy"]
 description = "An apple-based brandy from Normandy, sometimes incorporating pears."

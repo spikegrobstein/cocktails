@@ -1,5 +1,6 @@
 id = "rhum-agricole"
 store_search = true
+inventory_group = "booze"
 name = "Rhum agricole"
 parents = ["rum"]
 description = "A French-Caribbean rum style distilled from fresh sugarcane juice."

@@ -1,5 +1,6 @@
 id = "drambuie"
 store_search = true
+inventory_group = "booze"
 name = "Drambuie"
 parents = ["liqueur"]
 description = "A Scotch-based honey and herbal liqueur."

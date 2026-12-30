@@ -1,5 +1,6 @@
 id = "creme-de-mure"
 store_search = true
+inventory_group = "booze"
 name = "Crème de mûre"
 aliases = ["creme de mure", "blackberry liqueur"]
 parents = ["liqueur"]

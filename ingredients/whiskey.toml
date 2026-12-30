@@ -1,5 +1,6 @@
 id = "whiskey"
 store_search = true
+inventory_group = "booze"
 name = "Whiskey"
 aliases = ["whisky"]
 description = "A broad grain-spirit category including bourbon, rye, and Scotch."

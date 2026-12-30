@@ -1,5 +1,6 @@
 id = "sloe-gin"
 store_search = true
+inventory_group = "booze"
 name = "Sloe gin"
 parents = ["liqueur"]
 description = "A sweet sloe-berry liqueur made with gin."

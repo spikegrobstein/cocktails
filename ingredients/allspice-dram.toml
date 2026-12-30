@@ -1,5 +1,6 @@
 id = "allspice-dram"
 store_search = true
+inventory_group = "booze"
 name = "Allspice dram"
 aliases = ["pimento dram", "allspice liqueur"]
 parents = ["liqueur"]

@@ -1,5 +1,6 @@
 id = "pisco"
 store_search = true
+inventory_group = "booze"
 name = "Pisco"
 parents = ["brandy"]
 description = "A grape brandy associated with Peru and Chile."

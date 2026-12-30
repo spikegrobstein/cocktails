@@ -1,5 +1,6 @@
 id = "bitters"
 store_search = true
+inventory_group = "booze"
 name = "Cocktail bitters"
 aliases = ["cocktail bitters"]
 description = "Concentrated cocktail seasonings generally measured in dashes."

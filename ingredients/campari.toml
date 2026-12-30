@@ -1,5 +1,6 @@
 id = "campari"
 store_search = true
+inventory_group = "booze"
 name = "Campari"
 parents = ["liqueur"]
 description = "An intensely bitter, citrusy red aperitif used in Negronis and Boulevardiers."
