@@ -19,6 +19,7 @@ pub(super) fn draw_shopping(frame: &mut Frame<'_>, area: Rect, bottom: u16, app:
         return;
     };
     app.mouse_regions.clear();
+    app.scroll_regions.clear();
     let available_height = area.height.saturating_sub(bottom);
     let width = area.width.saturating_sub(4).min(80);
     let desired_height = u16::try_from(menu.links.len().saturating_add(2))
@@ -94,4 +95,17 @@ pub(super) fn draw_shopping(frame: &mut Frame<'_>, area: Rect, bottom: u16, app:
             });
         }
     }
+    let length = menu.links.len();
+    let ingredient = menu.ingredient;
+    super::scroll_panel(
+        frame,
+        app,
+        crate::scroll_region::ScrollRegion {
+            area: rect,
+            rows: usize::from(height.saturating_sub(2)),
+            target: crate::scroll_target::ScrollTarget::Shopping(ingredient),
+        },
+        length,
+        offset,
+    );
 }

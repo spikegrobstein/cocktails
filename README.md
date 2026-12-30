@@ -117,7 +117,8 @@ Start with ingredients on the left and ingredient information on the right. Pres
 | Tab / Shift+Tab | Focus detail links and move to the next / previous link |
 | `↑` / `↓` or `k` / `j` in details | Cycle links, wrapping at either end |
 | Enter in details | Follow the selected ingredient/drink or open its web source |
-| PgUp / PgDn | Scroll details; full-screen views also support Home / End |
+| PgUp / PgDn | Move the focused list or scroll details by one full viewport; also works in searches and choosers |
+| Scroll wheel over a pane | Scroll that list, detail panel, or chooser by three rows |
 | `c` in ingredient browsing | Toggle category descendants in recipe matches and use counts |
 | `f` in ingredient browsing | Toggle hiding ingredients with zero matching drinks |
 | `a` with a loaded inventory | Toggle availability filtering |
@@ -142,6 +143,11 @@ The interactive browser displays names rather than internal catalog IDs, includi
 Ingredient references, explicit alternatives, category/substitution references, similar drinks, and HTTP(S) sources all use **one shared bold link color**, distinct from section headers in the built-ins. Links are not underlined. Non-URL citations remain ordinary text.
 Web sources display only their website hostname; each link still targets its full original URL, including path, query, and fragment.
 Mouse capture is enabled only while the TUI is running and restored on exit.
+Overflowing lists, wrapped details, and choosers show a themed scrollbar on their
+right border. Page size uses visible content rows, excluding borders and table
+headers, and follows terminal resizing. Wheel events target the pane under the
+pointer, including the pinned ingredient column, without activating links.
+Overlays block wheel events from reaching panes underneath.
 Single-click list rows to select them; single-click linked text to follow it.
 Bullets, quantities, borders, and text outside links do not activate them, and
 modals block clicks to the page beneath. Modified clicks are left to terminal

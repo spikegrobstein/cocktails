@@ -6,12 +6,37 @@ use ratatui::layout::Position;
 use crate::{App, Mode, mouse_action::MouseAction};
 
 impl App {
-    /// Select a visible list row or activate a text/chooser link on a left-button press.
+    /// Select/activate a left-click target, or scroll the pane under the wheel pointer.
     ///
-    /// Returns whether an action was handled. Headers, borders, empty space,
-    /// modified clicks, releases, drags, motion, and other buttons are ignored.
+    /// Returns whether an action was handled. Clicks on headers, borders, and empty
+    /// space are ignored, as are modified events, releases, drags, and motion.
+    /// The wheel scrolls three rows in the pane under the pointer, not keyboard focus.
     /// Overlay state is checked again so a stale map cannot click through a modal.
     pub fn handle_mouse(&mut self, event: MouseEvent) -> bool {
+        if event.modifiers.is_empty()
+            && matches!(
+                event.kind,
+                MouseEventKind::ScrollDown | MouseEventKind::ScrollUp
+            )
+        {
+            let point = Position::new(event.column, event.row);
+            let region = self
+                .scroll_regions
+                .iter()
+                .rev()
+                .find(|region| region.area.contains(point))
+                .copied();
+            return region.is_some_and(|region| {
+                self.scroll_pane(
+                    region,
+                    if event.kind == MouseEventKind::ScrollDown {
+                        3
+                    } else {
+                        -3
+                    },
+                )
+            });
+        }
         if event.kind != MouseEventKind::Down(MouseButton::Left) || !event.modifiers.is_empty() {
             return false;
         }

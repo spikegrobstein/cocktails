@@ -626,6 +626,7 @@ fn side_scrolling_and_small_viewports() {
     let mut app = app();
 
     key(&mut app, KeyCode::Char('2'));
+    key(&mut app, KeyCode::Tab);
     screen(&mut app, 100, 20);
     key(&mut app, KeyCode::PageDown);
     assert!(app.scroll_offset() > 0);
@@ -639,6 +640,7 @@ fn side_scrolling_and_small_viewports() {
 
     assert!(screen(&mut app, 50, 20).contains("Terminal too small"));
 
+    key(&mut app, KeyCode::Esc);
     key(&mut app, KeyCode::Char('1'));
     ingredient(&mut app, "gin");
     key(&mut app, KeyCode::Char('r'));

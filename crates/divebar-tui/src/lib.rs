@@ -95,6 +95,15 @@ mod mouse_action;
 /// One rendered mouse hit region.
 mod mouse_region;
 
+/// Typed scrollable pane destinations.
+mod scroll_target;
+
+/// Last-rendered pane geometry for wheel routing and paging.
+mod scroll_region;
+
+/// Shared bounded list movement and themed scrollbars.
+mod scrolling;
+
 /// Search rollback information.
 mod search_session;
 

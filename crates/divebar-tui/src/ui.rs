@@ -10,6 +10,7 @@ use ratatui::{
 use unicode_width::UnicodeWidthStr;
 
 use crate::{App, Mode, SortOrder, Theme, detail_document::DetailDocument, details};
+use crate::{scroll_region::ScrollRegion, scroll_target::ScrollTarget, scrolling::draw_bar};
 
 /// Centered ingredient store-link chooser.
 mod shopping;
@@ -24,6 +25,7 @@ impl App {
     pub fn draw(&mut self, frame: &mut Frame<'_>) {
         self.screen_links.clear();
         self.mouse_regions.clear();
+        self.scroll_regions.clear();
         let area = frame.area();
         frame.render_widget(Block::default().style(self.theme.base()), area);
         let footer_lines = legend_lines(self, usize::from(area.width));
@@ -169,6 +171,7 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
         return;
     };
     app.mouse_regions.clear();
+    app.scroll_regions.clear();
     let available_height = area.height.saturating_sub(footer_height);
     let width = area.width.saturating_sub(4).min(80);
     let desired_height = u16::try_from(recent.items.len().saturating_add(3))
@@ -230,6 +233,7 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
     );
     let menu = app.recent_modal.as_ref().expect("chooser is open");
     let offset = menu.state.offset();
+    let length = menu.items.len();
     for (row, &target) in menu
         .items
         .iter()
@@ -250,6 +254,17 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
             },
         });
     }
+    scroll_panel(
+        frame,
+        app,
+        ScrollRegion {
+            area: rect,
+            rows: usize::from(height.saturating_sub(3)),
+            target: ScrollTarget::Recent,
+        },
+        length,
+        offset,
+    );
 }
 
 /// Render mode shortcuts and the active filter/order/inventory status.
@@ -327,6 +342,17 @@ fn draw_ingredients(frame: &mut Frame<'_>, area: Rect, app: &mut App, focused: b
         .highlight_symbol("› ");
 
     frame.render_stateful_widget(table, area, &mut app.ingredients.state);
+    scroll_panel(
+        frame,
+        app,
+        ScrollRegion {
+            area,
+            rows: usize::from(area.height.saturating_sub(3)),
+            target: ScrollTarget::Ingredients,
+        },
+        app.ingredient_rows.len(),
+        app.ingredients.state.offset(),
+    );
     for (row, &index) in app
         .ingredient_rows
         .iter()
@@ -378,6 +404,17 @@ fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
 
     frame.render_stateful_widget(table, area, &mut app.active_browser_mut().state);
     let offset = app.active_browser().state.offset();
+    scroll_panel(
+        frame,
+        app,
+        ScrollRegion {
+            area,
+            rows: usize::from(area.height.saturating_sub(3)),
+            target: ScrollTarget::Recipes(app.mode),
+        },
+        indices.len(),
+        offset,
+    );
     for (row, &index) in indices
         .iter()
         .skip(offset)
@@ -498,11 +535,38 @@ fn draw_details(
         app.details_active || app.modal.is_some(),
         &app.theme,
     );
+    let length = document.lines.len();
     let text = Paragraph::new(document.lines)
         .block(block)
         .scroll((app.scroll_offset(), 0));
 
     frame.render_widget(text, area);
+    scroll_panel(
+        frame,
+        app,
+        ScrollRegion {
+            area,
+            rows: height,
+            target: ScrollTarget::Details {
+                owner: app.current_target(),
+                modal: app.modal.is_some(),
+            },
+        },
+        length,
+        usize::from(app.scroll_offset()),
+    );
+}
+
+/// Draw a right-border scrollbar and retain the exact content height for input routing.
+fn scroll_panel(
+    frame: &mut Frame<'_>,
+    app: &mut App,
+    region: ScrollRegion,
+    length: usize,
+    offset: usize,
+) {
+    draw_bar(frame, region.area, length, offset, region.rows, &app.theme);
+    app.scroll_regions.push(region);
 }
 
 /// Render the editable search field and keep its cursor visible for long Unicode queries.

@@ -22,6 +22,9 @@ mod shopping;
 /// Mouse list selection and detail activation.
 mod mouse;
 
+/// Viewport-sized paging and pointer-directed scrolling.
+mod scroll;
+
 /// Browser state independent of terminal ownership.
 #[derive(Debug)]
 pub struct App {
@@ -91,6 +94,9 @@ pub struct App {
     /// Clickable regions from the last rendered frame.
     pub(crate) mouse_regions: Vec<crate::mouse_region::MouseRegion>,
 
+    /// Scrollable pane geometry from the latest frame.
+    pub(crate) scroll_regions: Vec<crate::scroll_region::ScrollRegion>,
+
     /// Deliberate detail visits, independent of list selection and filters.
     pub(crate) history: crate::navigation_history::NavigationHistory,
 
@@ -154,6 +160,7 @@ impl App {
             notice: None,
             screen_links: Vec::new(),
             mouse_regions: Vec::new(),
+            scroll_regions: Vec::new(),
             history: Default::default(),
             recent_items: Vec::new(),
             recent_modal: None,

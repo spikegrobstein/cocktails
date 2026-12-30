@@ -19,6 +19,15 @@ impl App {
             return;
         }
 
+        if !key
+            .modifiers
+            .intersects(KeyModifiers::CONTROL | KeyModifiers::ALT)
+            && matches!(key.code, KeyCode::PageDown | KeyCode::PageUp)
+        {
+            self.page_scroll(key.code == KeyCode::PageDown);
+            return;
+        }
+
         if self.search.is_some() {
             self.handle_search(key);
             return;
@@ -114,8 +123,6 @@ impl App {
                 KeyCode::Up | KeyCode::Char('k') | KeyCode::BackTab => self.move_link(true),
                 KeyCode::Tab => self.move_link(key.modifiers.contains(KeyModifiers::SHIFT)),
                 KeyCode::Enter if key.kind == KeyEventKind::Press => self.follow_link(),
-                KeyCode::PageDown => self.scroll_by(10),
-                KeyCode::PageUp => self.scroll_by(-10),
                 KeyCode::Home => self.modal.as_mut().expect("modal is open").scroll = 0,
                 KeyCode::End => {
                     let modal = self.modal.as_mut().expect("modal is open");
@@ -139,8 +146,6 @@ impl App {
                 KeyCode::Down | KeyCode::Char('j') => self.move_link(false),
                 KeyCode::Up | KeyCode::Char('k') => self.move_link(true),
                 KeyCode::Enter if key.kind == KeyEventKind::Press => self.follow_link(),
-                KeyCode::PageDown => self.scroll_by(10),
-                KeyCode::PageUp => self.scroll_by(-10),
                 KeyCode::Esc | KeyCode::Left | KeyCode::Char('h') => self.details_active = false,
                 _ => {}
             }
@@ -152,8 +157,6 @@ impl App {
             KeyCode::Up | KeyCode::Char('k') => self.move_selection(-1),
             KeyCode::Home => self.move_selection(isize::MIN),
             KeyCode::End => self.move_selection(isize::MAX),
-            KeyCode::PageDown => self.scroll_by(10),
-            KeyCode::PageUp => self.scroll_by(-10),
             KeyCode::Char('/') => self.start_search(),
             KeyCode::Char('1' | 'i') => self.switch_mode(Mode::Ingredients),
             KeyCode::Char('2' | 'b') => self.switch_mode(Mode::Recipes),
@@ -325,7 +328,7 @@ impl App {
     }
 
     /// Bound scrolling to the last rendered side-panel or modal content extent.
-    fn scroll_by(&mut self, change: i32) {
+    pub(crate) fn scroll_by(&mut self, change: i32) {
         if let Some(modal) = &mut self.modal {
             modal.scroll = modal
                 .scroll
