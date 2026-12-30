@@ -50,7 +50,7 @@ fn ingredient_links_and_saved_focus() {
     assert!(app.modal_recipe().is_none());
     assert_eq!(app.modal_ingredient().unwrap().id, "gin");
     assert_eq!(app.focused_link(), None);
-    assert!(screen(&mut app, 100, 20).contains("ID: gin"));
+    assert!(screen(&mut app, 100, 20).contains("Gin · Esc to close"));
 
     key(&mut app, KeyCode::Char('{'));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
@@ -62,6 +62,43 @@ fn ingredient_links_and_saved_focus() {
     assert_eq!(app.modal_ingredient().unwrap().id, "gin");
     key(&mut app, KeyCode::Down);
     assert_eq!(app.focused_link(), None); // Gin has no outgoing definition links.
+}
+
+/// Catalog IDs remain navigation keys, never extra labels in previews, modals, or recents.
+#[test]
+fn rendered_details_use_names_without_ids() {
+    let mut app = app();
+    ingredient(&mut app, "sweet-vermouth");
+    let preview = screen(&mut app, 200, 100);
+    assert!(preview.contains("Sweet vermouth"));
+    assert!(!preview.contains("ID:"));
+
+    key(&mut app, KeyCode::Char('2'));
+    search(&mut app, "Negroni");
+    let preview = screen(&mut app, 200, 100);
+    assert!(preview.contains("Boulevardier") && preview.contains("Gin Sipper"));
+    assert!(!preview.contains("ID:"));
+    assert!(!preview.contains("[boulevardier]") && !preview.contains("[gin-sipper]"));
+
+    key(&mut app, KeyCode::Enter);
+    let recipe = screen(&mut app, 200, 100);
+    assert!(recipe.contains("Negroni · Esc to close"));
+    assert!(!recipe.contains("ID:") && !recipe.contains("[negroni]"));
+
+    key(&mut app, KeyCode::Tab);
+    assert_eq!(
+        app.focused_link(),
+        Some(LinkTarget::Ingredient("gin".into()))
+    );
+    key(&mut app, KeyCode::Enter);
+    let ingredient = screen(&mut app, 200, 100);
+    assert!(ingredient.contains("Gin · Esc to close"));
+    assert!(!ingredient.contains("ID:") && !ingredient.contains("[gin]"));
+
+    key(&mut app, KeyCode::Char('H'));
+    let recent = screen(&mut app, 200, 100);
+    assert!(recent.contains("Recently viewed"));
+    assert!(!recent.contains("ID:") && !recent.contains("[negroni]"));
 }
 
 /// Only shifted brackets/braces navigate; old bindings and plain brackets do not.

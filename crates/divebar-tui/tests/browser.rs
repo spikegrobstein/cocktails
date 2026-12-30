@@ -104,16 +104,16 @@ fn rich_detail_styles_and_monochrome() {
             if color { Color::Cyan } else { Color::Reset },
             true,
         );
-        assert_detail_style(
-            &mut app,
-            "ID: bourbon",
-            if color { Color::Gray } else { Color::Reset },
-            false,
-        );
 
         key(&mut app, KeyCode::Char('2'));
         search(&mut app, "gin-sipper");
         key(&mut app, KeyCode::Char('a'));
+        assert_detail_style(
+            &mut app,
+            "Makes one drink",
+            if color { Color::Gray } else { Color::Reset },
+            false,
+        );
         assert_detail_style(
             &mut app,
             "Inventory: available",

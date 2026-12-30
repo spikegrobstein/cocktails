@@ -8,7 +8,7 @@ use ratatui::{
 
 use crate::{LinkTarget, detail_document::DetailDocument, link_target::web_url};
 
-/// Render every meaningful ingredient field, including preparation and caveated substitutions.
+/// Render user-facing ingredient information without internal catalog IDs.
 pub(crate) fn ingredient(
     catalog: &Catalog,
     ingredient: &Ingredient,
@@ -23,7 +23,6 @@ pub(crate) fn ingredient(
     };
     let mut lines = vec![
         Line::styled(ingredient.name.clone(), heading(color, Color::Yellow)),
-        Line::styled(format!("ID: {}", ingredient.id), tint(color, Color::Gray)),
         Line::from(format!("Drinks: {count} ({scope})")),
     ];
 
@@ -76,7 +75,7 @@ pub(crate) fn ingredient(
     document
 }
 
-/// Render a complete one-drink recipe, availability, provenance, and compact related drinks.
+/// Render a one-drink recipe, availability, provenance, and related drink names without IDs.
 pub(crate) fn recipe(
     catalog: &Catalog,
     recipe: &Recipe,
@@ -85,7 +84,6 @@ pub(crate) fn recipe(
 ) -> DetailDocument {
     let mut lines = vec![
         Line::styled(recipe.name.clone(), heading(color, Color::Yellow)),
-        Line::styled(format!("ID: {}", recipe.id), tint(color, Color::Gray)),
         Line::styled("Makes one drink", tint(color, Color::Gray)),
     ];
 
@@ -164,10 +162,7 @@ pub(crate) fn recipe(
         section_heading(&mut document.lines, "Similar drinks", color);
         for item in similar {
             document.link(
-                format!(
-                    "• {} [{}] · {:.3}",
-                    item.recipe.name, item.recipe.id, item.score
-                ),
+                format!("• {} · {:.3}", item.recipe.name, item.score),
                 LinkTarget::Recipe(item.recipe.id.clone()),
             );
         }

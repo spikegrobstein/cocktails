@@ -70,15 +70,15 @@ impl App {
         }
 
         if self.modal.is_some() {
-            let (name, id) = if let Some(recipe) = self.modal_recipe() {
-                (&recipe.name, &recipe.id)
+            let name = if let Some(recipe) = self.modal_recipe() {
+                &recipe.name
             } else {
                 let ingredient = self
                     .modal_ingredient()
                     .expect("modal has a catalog destination");
-                (&ingredient.name, &ingredient.id)
+                &ingredient.name
             };
-            let title = format!("{name} [{id}] · Esc to close");
+            let title = format!("{name} · Esc to close");
             let lines = self.current_document();
             let modal_area = Rect::new(
                 area.x,
