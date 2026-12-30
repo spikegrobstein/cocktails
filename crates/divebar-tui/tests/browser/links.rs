@@ -206,6 +206,53 @@ fn selected_links_are_revealed_and_inverted() {
     }
 }
 
+/// The rendered bullet, spacing, and amount stay plain when the ingredient name is focused.
+#[test]
+fn focused_ingredient_excludes_bullet_and_amount() {
+    for color in [false, true] {
+        let mut app = App::new(catalog(), None, color);
+        key(&mut app, KeyCode::Char('2'));
+        search(&mut app, "Negroni");
+        key(&mut app, KeyCode::Enter);
+        key(&mut app, KeyCode::Tab);
+        let mut terminal = Terminal::new(TestBackend::new(100, 30)).unwrap();
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        let buffer = terminal.backend().buffer();
+        let (x, y) = (0..30)
+            .find_map(|y| {
+                let text: String = (0..100).map(|x| buffer[(x, y)].symbol()).collect();
+                text.find("• 1 oz Gin")
+                    .map(|offset| (text[..offset].chars().count() as u16, y))
+            })
+            .expect("ingredient row is visible");
+
+        for column in x..x + 7 {
+            let cell = &buffer[(column, y)];
+            assert!(
+                !cell
+                    .modifier
+                    .intersects(Modifier::REVERSED | Modifier::UNDERLINED)
+            );
+            assert_eq!(cell.fg, Color::Reset);
+        }
+        for column in x + 7..x + 10 {
+            let cell = &buffer[(column, y)];
+            assert!(
+                cell.modifier
+                    .contains(Modifier::REVERSED | Modifier::UNDERLINED)
+            );
+            assert_eq!(
+                cell.fg,
+                if color {
+                    Color::LightMagenta
+                } else {
+                    Color::Reset
+                }
+            );
+        }
+    }
+}
+
 /// Horizontal vim aliases act exactly like arrows without appearing in the footer.
 #[test]
 fn horizontal_vim_navigation_and_search_text() {

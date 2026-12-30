@@ -48,7 +48,9 @@ pub(crate) fn ingredient(
         section_heading(&mut document.lines, "Categories", color);
         for id in &ingredient.parents {
             document.link(
-                format!("• {}", name(catalog, id)),
+                "• ",
+                name(catalog, id),
+                "",
                 LinkTarget::Ingredient(id.clone()),
             );
         }
@@ -62,11 +64,9 @@ pub(crate) fn ingredient(
         );
         for substitution in &ingredient.substitutions {
             document.link(
-                format!(
-                    "• {}: {}",
-                    name(catalog, &substitution.ingredient),
-                    substitution.notes
-                ),
+                "• ",
+                name(catalog, &substitution.ingredient),
+                &format!(": {}", substitution.notes),
                 LinkTarget::Ingredient(substitution.ingredient.clone()),
             );
         }
@@ -109,24 +109,24 @@ pub(crate) fn recipe(
             "leaf" => "leaves",
             other => other,
         };
-        let mut text = format!(
-            "{} {unit} {}",
-            ingredient.amount,
-            name(catalog, &ingredient.ingredient)
-        );
-
-        if let Some(preparation) = &ingredient.preparation {
-            text.push_str(&format!("; {preparation}"));
-        }
+        let preparation = ingredient
+            .preparation
+            .as_ref()
+            .map(|preparation| format!("; {preparation}"))
+            .unwrap_or_default();
 
         document.link(
-            format!("• {text}"),
+            &format!("• {} {unit} ", ingredient.amount),
+            name(catalog, &ingredient.ingredient),
+            &preparation,
             LinkTarget::Ingredient(ingredient.ingredient.clone()),
         );
 
         for alternative in &ingredient.alternatives {
             document.link(
-                format!("  or {}", name(catalog, alternative)),
+                "  or ",
+                name(catalog, alternative),
+                "",
                 LinkTarget::Ingredient(alternative.clone()),
             );
         }
@@ -144,7 +144,7 @@ pub(crate) fn recipe(
         section_heading(&mut document.lines, "Sources", color);
         for source in &recipe.sources {
             if let Some(url) = web_url(source) {
-                document.link(format!("• {source}"), LinkTarget::Url(url));
+                document.link("• ", source.clone(), "", LinkTarget::Url(url));
             } else {
                 document.lines.push(Line::from(format!("• {source}")));
             }
@@ -162,7 +162,9 @@ pub(crate) fn recipe(
         section_heading(&mut document.lines, "Similar drinks", color);
         for item in similar {
             document.link(
-                format!("• {} · {:.3}", item.recipe.name, item.score),
+                "• ",
+                item.recipe.name.clone(),
+                &format!(" · {:.3}", item.score),
                 LinkTarget::Recipe(item.recipe.id.clone()),
             );
         }

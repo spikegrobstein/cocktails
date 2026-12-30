@@ -360,9 +360,11 @@ fn draw_details(
     let mut scroll = usize::from(app.scroll_offset());
 
     if let Some(rows) = &selected {
-        for line in &mut document.lines[rows.clone()] {
-            line.style = line.style.add_modifier(Modifier::REVERSED);
-        }
+        document.highlight(
+            app.link_cursor()
+                .selected
+                .expect("selected link is present"),
+        );
         if app.link_cursor().reveal || resized {
             if rows.start < scroll || rows.len() >= height {
                 scroll = rows.start;
