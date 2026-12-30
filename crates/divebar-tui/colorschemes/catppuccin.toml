@@ -1,0 +1,16 @@
+# Catppuccin — Mocha variant, based on catppuccin/palette.
+version = 1
+name = "Catppuccin Mocha"
+
+[colors]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+muted = "#a6adc8"
+border = "#45475a"
+accent = "#cba6f7"
+title = "#f5e0dc"
+link = "#89b4fa"
+selection_background = "#313244"
+selection_foreground = "#cdd6f4"
+success = "#a6e3a1"
+error = "#f38ba8"

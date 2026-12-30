@@ -17,6 +17,21 @@ mod app;
 /// A list's query, sorting, and table selection.
 mod browser_list;
 
+/// Built-in and local plugin colorschemes.
+mod colorscheme;
+
+/// Versioned colorscheme wire format.
+mod colorscheme_definition;
+
+/// Colorscheme loading errors.
+mod colorscheme_error;
+
+/// Semantic colorscheme roles.
+mod palette;
+
+/// Strict hexadecimal RGB values.
+mod rgb_color;
+
 /// Human-readable ingredient and recipe text.
 mod details;
 
@@ -60,8 +75,12 @@ mod terminal;
 mod ui;
 
 pub use app::App;
+pub use colorscheme::Colorscheme;
+pub use colorscheme_error::ColorschemeError;
 pub use link_target::LinkTarget;
 pub use mode::Mode;
+pub use palette::Palette;
+pub use rgb_color::RgbColor;
 pub use sort_order::SortOrder;
 
 /// Run the interactive browser until the user quits.

@@ -1,0 +1,71 @@
+# Divebar colorschemes
+
+Colorschemes are **data-only TOML plugins**: no code, shell commands, downloads, or
+external services are involved. A plugin supplies a complete palette through the
+same loader used for built-ins. Paths are local; relative paths resolve from the
+process's current working directory, independently of catalog paths.
+
+## Built-ins
+
+* `tokyonight`: Tokyo Night's dark **Night** variant (the default).
+* `catppuccin`: Catppuccin's dark **Mocha** variant.
+
+The built-in files live in [`crates/divebar-tui/colorschemes/`](crates/divebar-tui/colorschemes/).
+They are valid examples of the public plugin format.
+
+## Version 1 format
+
+Copy this complete example into a UTF-8 file such as `my-theme.toml`:
+
+```toml
+version = 1
+name = "My Theme"
+
+[colors]
+background = "#1a1b26"
+foreground = "#c0caf5"
+muted = "#737aa2"
+border = "#414868"
+accent = "#7aa2f7"
+title = "#bb9af7"
+link = "#7aa2f7"
+selection_background = "#292e42"
+selection_foreground = "#c0caf5"
+success = "#9ece6a"
+error = "#f7768e"
+```
+
+All fields and roles are required. Unknown fields, duplicate TOML keys, unsupported
+versions, invalid hex strings, and blank/control-containing names are errors.
+Colors must be quoted `#RRGGBB` sRGB values; hex digits are case-insensitive.
+Named colors, shorthand hex, transparency, inheritance, and executable hooks are
+not supported. Comments are welcome for author credits and attribution.
+
+| Role | Used for |
+| --- | --- |
+| `background` | Entire application and overlay backgrounds |
+| `foreground` | Main text |
+| `muted` | Secondary metadata/status text |
+| `border` | Unfocused panel borders |
+| `accent` | Focused borders, section headings, and keyboard legend |
+| `title` | Ingredient and recipe titles |
+| `link` | **All** linked names and URLs, regardless of target type |
+| `selection_background` | Selected list-row background |
+| `selection_foreground` | Selected list-row text |
+| `success` | Positive inventory status |
+| `error` | Missing supplies and nonfatal errors |
+
+Choose readable foreground/background pairs. Links also use underlining, and
+focused links invert **only their linked text**, not bullets or surrounding
+metadata. A theme cannot alter keyboard bindings, link targets, catalog data, or
+availability behavior.
+
+## Library loading
+
+`divebar_tui::Colorscheme::load("tokyonight")` loads a built-in.
+`Colorscheme::load("./my-theme.toml")` loads a plugin. Built-in names are reserved;
+use `./tokyonight` to select a local file literally named `tokyonight`.
+Malformed or missing plugins produce errors rather than silently changing themes.
+
+When adding another built-in, use this same schema, retain its palette's
+attribution in comments, and add validation/round-trip tests.
