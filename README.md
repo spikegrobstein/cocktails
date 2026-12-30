@@ -340,14 +340,14 @@ Start with ingredients on the left and ingredient information on the right. Pres
 | `a` with a loaded inventory | Toggle availability filtering |
 | Escape | Close modal, return to ingredients, or clear the current filter |
 | `q` / Ctrl+c | Quit (while typing a search, use Ctrl+c) |
-| Ctrl+← / Ctrl+→ or Ctrl+h / Ctrl+l | Back / forward through explicitly opened recipes |
+| Shift+[ / Shift+] (`{` / `}` on a US keyboard) | Back / forward through explicitly opened ingredients and recipes |
 | Shift+H | Open / close the centered recently viewed chooser |
 
 Navigation history lasts for the current session, saves ingredient/recipe scroll positions and link focus, and does not record passive list selection or URL opening. Opening a different item after going back discards the forward branch. Search editing keeps priority over history shortcuts.
 
 New full-screen detail views have no link selected. Down/Tab selects the first link; Up/Shift+Tab selects the last. Further movement wraps without deselecting. In list browsing, Tab enters detail-link focus; Escape returns to the list. Focused links use reverse video and automatically scroll into view. Ingredient links open their own detail view without changing list filters or treating substitutions as equivalents. HTTP(S) source links open the system browser through the cross-platform `webbrowser` crate; failures are shown in the TUI.
 
-Vim aliases are intentionally omitted from the on-screen legend: `h`/`l` mirror Left/Right wherever those arrows act, alongside `j`/`k`, Ctrl+j/Ctrl+k in search, and Ctrl+h/Ctrl+l for navigation history. Search mode treats ordinary letters as query text.
+Vim aliases are intentionally omitted from the on-screen legend: `h`/`l` mirror Left/Right wherever those arrows act, alongside `j`/`k` and Ctrl+j/Ctrl+k in search. Search mode treats ordinary letters and braces as query text. History uses Shift+[ / Shift+] rather than Ctrl+[ (which conflicts with Escape in traditional terminals); Escape keeps its dismissal behavior.
 
 Recently viewed lists explicitly opened recipes and ingredients, newest first without duplicates, for the current session. Use arrows or Tab/Shift+Tab to choose, Enter to reopen, and Escape to dismiss without navigating. It remains separate from back/forward history: dismissed choosers do not discard the forward branch, and items on discarded branches remain in recents. Plain `h` remains a Left-arrow alias, not the history-popup key.
 

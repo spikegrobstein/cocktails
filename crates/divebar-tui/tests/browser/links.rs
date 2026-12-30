@@ -52,16 +52,53 @@ fn ingredient_links_and_saved_focus() {
     assert_eq!(app.focused_link(), None);
     assert!(screen(&mut app, 100, 20).contains("ID: gin"));
 
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
     assert_eq!(
         app.focused_link(),
         Some(LinkTarget::Ingredient("gin".into()))
     );
-    app.handle_key(KeyEvent::new(KeyCode::Right, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('}'));
     assert_eq!(app.modal_ingredient().unwrap().id, "gin");
     key(&mut app, KeyCode::Down);
     assert_eq!(app.focused_link(), None); // Gin has no outgoing definition links.
+}
+
+/// Only shifted brackets/braces navigate; old bindings and plain brackets do not.
+#[test]
+fn shifted_bracket_history_bindings() {
+    let mut app = recipe_app();
+    key(&mut app, KeyCode::Tab);
+    key(&mut app, KeyCode::Enter);
+    assert_eq!(app.modal_ingredient().unwrap().id, "gin");
+
+    for event in [
+        KeyEvent::new(KeyCode::Char('['), KeyModifiers::NONE),
+        KeyEvent::new(KeyCode::Char(']'), KeyModifiers::NONE),
+        KeyEvent::new(KeyCode::Char('['), KeyModifiers::CONTROL),
+        KeyEvent::new(KeyCode::Char(']'), KeyModifiers::CONTROL),
+        KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL),
+        KeyEvent::new(KeyCode::Right, KeyModifiers::CONTROL),
+        KeyEvent::new(KeyCode::Char('h'), KeyModifiers::CONTROL),
+        KeyEvent::new(KeyCode::Char('l'), KeyModifiers::CONTROL),
+        KeyEvent::new(KeyCode::Char('{'), KeyModifiers::ALT),
+    ] {
+        app.handle_key(event);
+        assert_eq!(app.modal_ingredient().unwrap().id, "gin", "{event:?}");
+    }
+
+    let mut release = KeyEvent::new(KeyCode::Char('{'), KeyModifiers::SHIFT);
+    release.kind = KeyEventKind::Release;
+    app.handle_key(release);
+    assert_eq!(app.modal_ingredient().unwrap().id, "gin");
+    app.handle_key(KeyEvent::new(KeyCode::Char('{'), KeyModifiers::SHIFT));
+    assert_eq!(app.modal_recipe().unwrap().id, "negroni");
+    app.handle_key(KeyEvent::new(KeyCode::Char('}'), KeyModifiers::SHIFT));
+    assert_eq!(app.modal_ingredient().unwrap().id, "gin");
+
+    assert!(screen(&mut app, 100, 30).contains("Shift+[/]"));
+    key(&mut app, KeyCode::Esc);
+    assert!(app.modal_ingredient().is_none() && app.modal_recipe().is_none());
 }
 
 /// Following similar recipes participates in back/forward history without moving the list.
@@ -77,10 +114,10 @@ fn similar_drink_links_have_history() {
     assert_eq!(app.selected_recipe().unwrap().id, "negroni");
     assert_eq!(app.focused_link(), None);
 
-    app.handle_key(KeyEvent::new(KeyCode::Char('h'), KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
     assert_eq!(app.focused_link(), Some(LinkTarget::Recipe(id.clone())));
-    app.handle_key(KeyEvent::new(KeyCode::Char('l'), KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('}'));
     assert_eq!(app.modal_recipe().unwrap().id, id);
 }
 
@@ -106,7 +143,7 @@ fn side_panel_focus_and_history_origin() {
     key(&mut app, KeyCode::Tab);
     key(&mut app, KeyCode::Enter);
     assert!(app.modal_ingredient().is_some());
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
 }
 

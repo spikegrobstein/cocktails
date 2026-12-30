@@ -462,7 +462,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "↵ Open",
                 "Pg Scroll",
                 "Esc Back",
-                "Ctrl+←/→ Nav",
+                "Shift+[/] Nav",
                 "H Recent",
                 "q Quit",
             ]
@@ -474,7 +474,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "PgUp/PgDn Page",
                 "Home/End Jump",
                 "Esc Close recipe",
-                "Ctrl+←/→ Back/Forward",
+                "Shift+[/] Back/Forward",
                 "H Recently viewed",
                 "q Quit",
             ]

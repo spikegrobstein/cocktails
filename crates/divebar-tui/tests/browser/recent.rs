@@ -46,7 +46,7 @@ fn recent_modal_key_and_centered_layout() {
 #[test]
 fn recent_dismissal_preserves_forward_history() {
     let mut app = two_visits();
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
     let before: Vec<_> = app.recent_items().collect();
     assert_eq!(
@@ -60,7 +60,7 @@ fn recent_dismissal_preserves_forward_history() {
     key(&mut app, KeyCode::Down);
     key(&mut app, KeyCode::Esc);
     assert_eq!(app.recent_items().collect::<Vec<_>>(), before);
-    app.handle_key(KeyEvent::new(KeyCode::Right, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('}'));
     assert_eq!(app.modal_ingredient().unwrap().id, "gin");
 }
 
@@ -86,7 +86,7 @@ fn reopen_recent_and_wrap_selection() {
     key(&mut app, KeyCode::BackTab); // Gin again.
     key(&mut app, KeyCode::Char('l'));
     assert_eq!(app.modal_ingredient().unwrap().id, "gin");
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
 }
 

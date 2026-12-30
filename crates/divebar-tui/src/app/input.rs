@@ -25,13 +25,23 @@ impl App {
         }
 
         if key.modifiers.contains(KeyModifiers::CONTROL) {
-            match key.code {
-                KeyCode::Left | KeyCode::Char('h') => self.travel_history(false),
-                KeyCode::Right | KeyCode::Char('l') => self.travel_history(true),
-                _ => {}
-            }
-
             return;
+        }
+
+        // Traditional terminals send literal braces; enhanced protocols may retain
+        // the bracket key plus Shift. Neither form conflicts with Escape.
+        if !key.modifiers.contains(KeyModifiers::ALT) {
+            let direction = match key.code {
+                KeyCode::Char('{') => Some(false),
+                KeyCode::Char('}') => Some(true),
+                KeyCode::Char('[') if key.modifiers.contains(KeyModifiers::SHIFT) => Some(false),
+                KeyCode::Char(']') if key.modifiers.contains(KeyModifiers::SHIFT) => Some(true),
+                _ => None,
+            };
+            if let Some(forward) = direction {
+                self.travel_history(forward);
+                return;
+            }
         }
 
         if key.code == KeyCode::Char('q') {

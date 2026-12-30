@@ -21,7 +21,7 @@ mod recent;
 #[test]
 fn recipe_navigation_history() {
     let mut app = app();
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert!(app.modal_recipe().is_none());
     key(&mut app, KeyCode::Char('2'));
     search(&mut app, "negroni");
@@ -34,28 +34,29 @@ fn recipe_navigation_history() {
 
     search(&mut app, "boulevardier");
     key(&mut app, KeyCode::Enter);
-    app.handle_key(KeyEvent::new(KeyCode::Char('h'), KeyModifiers::CONTROL));
+    app.handle_key(KeyEvent::new(KeyCode::Char('['), KeyModifiers::SHIFT));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
     assert_eq!(app.scroll_offset(), saved_scroll);
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert_eq!(app.modal_recipe().unwrap().id, "negroni");
-    app.handle_key(KeyEvent::new(KeyCode::Right, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('}'));
     assert_eq!(app.modal_recipe().unwrap().id, "boulevardier");
-    app.handle_key(KeyEvent::new(KeyCode::Char('l'), KeyModifiers::CONTROL));
+    app.handle_key(KeyEvent::new(KeyCode::Char(']'), KeyModifiers::SHIFT));
     assert_eq!(app.modal_recipe().unwrap().id, "boulevardier");
 
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     key(&mut app, KeyCode::Esc);
     search(&mut app, "black-russian");
     key(&mut app, KeyCode::Enter);
-    app.handle_key(KeyEvent::new(KeyCode::Right, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('}'));
     assert_eq!(app.modal_recipe().unwrap().id, "black-russian");
 
     key(&mut app, KeyCode::Esc);
     key(&mut app, KeyCode::Char('/'));
-    app.handle_key(KeyEvent::new(KeyCode::Left, KeyModifiers::CONTROL));
+    key(&mut app, KeyCode::Char('{'));
     assert!(app.is_searching());
     assert!(app.modal_recipe().is_none());
+    assert_eq!(app.query(), "black-russian{");
 }
 
 /// Check a detail label's rendered cells, not just its unstyled text.
