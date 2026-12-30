@@ -37,7 +37,7 @@ impl App {
     }
 
     /// Resolve the current catalog item without consulting displayed text.
-    fn current_target(&self) -> Option<DetailTarget> {
+    pub(crate) fn current_target(&self) -> Option<DetailTarget> {
         self.modal.as_ref().map(|view| view.target).or_else(|| {
             if self.mode == Mode::Ingredients {
                 self.ingredients

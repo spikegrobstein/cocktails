@@ -228,6 +228,28 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
         rect,
         &mut app.recent_modal.as_mut().expect("chooser is open").state,
     );
+    let menu = app.recent_modal.as_ref().expect("chooser is open");
+    let offset = menu.state.offset();
+    for (row, &target) in menu
+        .items
+        .iter()
+        .skip(offset)
+        .take(usize::from(height.saturating_sub(3)))
+        .enumerate()
+    {
+        app.mouse_regions.push(crate::mouse_region::MouseRegion {
+            area: Rect::new(
+                rect.x + 1,
+                rect.y + 2 + row as u16,
+                width.saturating_sub(2),
+                1,
+            ),
+            action: crate::mouse_action::MouseAction::RecentItem {
+                index: offset + row,
+                target,
+            },
+        });
+    }
 }
 
 /// Render mode shortcuts and the active filter/order/inventory status.
@@ -428,10 +450,8 @@ fn draw_details(
 
     // An overlay must not leave clickable source regions beneath its cells.
     if app.recent_modal.is_none() && app.shopping.is_none() {
-        for link in &document.links {
-            let crate::LinkTarget::Url(url) = &link.target else {
-                continue;
-            };
+        let owner = app.current_target();
+        for (index, link) in document.links.iter().enumerate() {
             for (row, range) in &link.fragments {
                 let offset = usize::from(scroll);
                 if *row < offset || *row >= offset + height {
@@ -442,12 +462,26 @@ fn draw_details(
                 let count =
                     UnicodeWidthStr::width(&text[range.clone()]).min(width.saturating_sub(left));
                 if count > 0 {
-                    app.screen_links.push(crate::screen_link::ScreenLink {
-                        x: area.x + 1 + left as u16,
-                        y: area.y + 1 + (*row - offset) as u16,
-                        width: count as u16,
-                        url: url.clone(),
-                    });
+                    let x = area.x + 1 + left as u16;
+                    let y = area.y + 1 + (*row - offset) as u16;
+                    if let Some(owner) = owner {
+                        app.mouse_regions.push(crate::mouse_region::MouseRegion {
+                            area: Rect::new(x, y, count as u16, 1),
+                            action: crate::mouse_action::MouseAction::DetailLink {
+                                owner,
+                                index,
+                                target: link.target.clone(),
+                            },
+                        });
+                    }
+                    if let crate::LinkTarget::Url(url) = &link.target {
+                        app.screen_links.push(crate::screen_link::ScreenLink {
+                            x,
+                            y,
+                            width: count as u16,
+                            url: url.clone(),
+                        });
+                    }
                 }
             }
         }

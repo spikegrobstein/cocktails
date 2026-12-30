@@ -112,3 +112,72 @@ fn mouse_ignores_non_clicks_and_overlay_backgrounds() {
     key(&mut app, KeyCode::Enter);
     assert!(!click(&mut app, 5, 5));
 }
+
+/// Clicks activate only linked names, in both the preview and full-screen recipe.
+#[test]
+fn click_detail_links_and_preserve_history() {
+    let mut app = app();
+    key(&mut app, KeyCode::Char('2'));
+    search(&mut app, "Negroni");
+    let text = screen(&mut app, 120, 40);
+    let (x, y) = position(&text, "Gin", 47, 119).unwrap();
+    assert!(!click(&mut app, x - 2, y)); // Quantity/spacing is not a link.
+    assert!(click(&mut app, x, y));
+    assert_eq!(app.modal_ingredient().unwrap().id, "gin");
+    key(&mut app, KeyCode::Char('{'));
+    assert_eq!(app.modal_recipe().unwrap().id, "negroni");
+    assert_eq!(
+        app.focused_link(),
+        Some(divebar_tui::LinkTarget::Ingredient("gin".into()))
+    );
+
+    let text = screen(&mut app, 120, 100);
+    let (x, y) = position(&text, "Boulevardier", 1, 119).unwrap();
+    assert!(click(&mut app, x, y));
+    assert_eq!(app.modal_recipe().unwrap().id, "boulevardier");
+    assert_eq!(app.selected_recipe().unwrap().id, "negroni");
+    key(&mut app, KeyCode::Char('{'));
+    assert_eq!(app.modal_recipe().unwrap().id, "negroni");
+}
+
+/// Product/search chooser clicks activate links; covered recipe links cannot be clicked through.
+#[test]
+fn click_shopping_entries() {
+    let catalog = catalog();
+    let mut ingredients = catalog.ingredients().to_vec();
+    ingredients
+        .iter_mut()
+        .find(|item| item.id == "gin")
+        .unwrap()
+        .store_search = true;
+    let mut app = App::new(
+        divebar::Catalog::new(ingredients, catalog.recipes().to_vec()).unwrap(),
+        None,
+        false,
+    );
+    ingredient(&mut app, "gin");
+    key(&mut app, KeyCode::Char('^'));
+    let text = screen(&mut app, 120, 30);
+    let (x, y) = position(&text, "Search Curiada", 20, 100).unwrap();
+    assert!(click(&mut app, x, y));
+    assert_eq!(app.selected_shopping_link().unwrap().name, "Search Curiada");
+    assert!(!click(&mut app, 5, 5));
+    assert!(app.is_shopping_open());
+}
+
+/// Recent-item clicks reopen that exact snapshot entry and dismiss the chooser.
+#[test]
+fn click_recent_entry() {
+    let mut app = app();
+    key(&mut app, KeyCode::Char('2'));
+    search(&mut app, "Negroni");
+    key(&mut app, KeyCode::Enter);
+    key(&mut app, KeyCode::Tab);
+    key(&mut app, KeyCode::Enter); // Gin.
+    key(&mut app, KeyCode::Char('H'));
+    let text = screen(&mut app, 120, 30);
+    let (x, y) = position(&text, "Negroni", 20, 100).unwrap();
+    assert!(click(&mut app, x, y));
+    assert!(!app.is_recent_open());
+    assert_eq!(app.modal_recipe().unwrap().id, "negroni");
+}

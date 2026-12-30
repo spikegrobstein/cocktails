@@ -78,6 +78,14 @@ pub(super) fn draw_shopping(frame: &mut Frame<'_>, area: Rect, bottom: u16, app:
         let count =
             UnicodeWidthStr::width(link.name.as_str()).min(usize::from(width.saturating_sub(4)));
         if count > 0 {
+            app.mouse_regions.push(crate::mouse_region::MouseRegion {
+                area: Rect::new(rect.x + 3, rect.y + 1 + row as u16, count as u16, 1),
+                action: crate::mouse_action::MouseAction::ShoppingItem {
+                    ingredient: menu.ingredient,
+                    index: offset + row,
+                    url: link.url.clone(),
+                },
+            });
             app.screen_links.push(ScreenLink {
                 x: rect.x + 3,
                 y: rect.y + 1 + row as u16,

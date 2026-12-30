@@ -326,6 +326,7 @@ Start with ingredients on the left and ingredient information on the right. Pres
 | Key | Action |
 | --- | --- |
 | Left click on an ingredient/recipe list row | Select that item and update its details |
+| Left click on linked text or a chooser entry | Follow that link or open the selected recent item |
 | `1` / `2` | Browse ingredients / recipes |
 | `↑` / `↓` or `k` / `j`, Home / End | Select an item, or jump to the first / last |
 | `r` / `→` / Enter on an ingredient | Browse its recipes |
@@ -360,6 +361,12 @@ Detail panels and full-screen recipes emphasize titles and section headings in b
 The interactive browser displays names rather than internal catalog IDs, including in modal titles and similar-drink links.
 Ingredient references, explicit alternatives, category/substitution references, similar drinks, and HTTP(S) sources all use **one shared bold link color**, distinct from section headers in the built-ins. Links are not underlined. Non-URL citations remain ordinary text.
 Web sources display only their website hostname; each link still targets its full original URL, including path, query, and fragment.
+Mouse capture is enabled only while the TUI is running and restored on exit.
+Single-click list rows to select them; single-click linked text to follow it.
+Bullets, quantities, borders, and text outside links do not activate them, and
+modals block clicks to the page beneath. Modified clicks are left to terminal
+conventions (such as Ctrl/Cmd+click for native OSC 8 links); plain text-selection
+behavior depends on the terminal, often using Shift while mouse capture is active.
 In terminals supporting OSC 8, those hostnames are clickable (often Ctrl/Cmd+click, depending on terminal settings). Enter still opens the full URL on terminals without hyperlink support. OSC 8 is emitted only by the interactive terminal layer, never embedded in layout text or noninteractive plain/JSON/TOML output.
 Link styling and reverse-video selection apply only to the linked name or URL, not bullets, quantities, or surrounding notes. Similar drinks show only names, ordered by similarity; scores stay out of the interactive UI.
 
