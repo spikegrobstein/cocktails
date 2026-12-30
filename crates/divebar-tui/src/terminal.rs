@@ -1,6 +1,6 @@
 //! Terminal ownership with explicit cleanup and a drop fallback.
 
-use std::io::{self, Stdout};
+use std::io::{self, Stdout, Write};
 
 use crossterm::{
     cursor::{Hide, Show},
@@ -9,7 +9,11 @@ use crossterm::{
 };
 use ratatui::{Terminal, backend::CrosstermBackend};
 
-use crate::App;
+use crate::{App, osc8, painted_link::PaintedLink};
+
+/// Shared test output recorder.
+#[cfg(test)]
+mod recording_writer;
 
 /// An alternate-screen/raw-mode session that restores the terminal on every exit path.
 pub(crate) struct TerminalSession {
@@ -18,6 +22,9 @@ pub(crate) struct TerminalSession {
 
     /// Whether drop still needs to restore raw/alternate-screen state.
     active: bool,
+
+    /// Last frame's hostname cells, erased before applying the next cell diff.
+    links: Vec<PaintedLink>,
 }
 
 impl TerminalSession {
@@ -34,6 +41,7 @@ impl TerminalSession {
             Ok(terminal) => Ok(Self {
                 terminal,
                 active: true,
+                links: Vec::new(),
             }),
             Err(error) => {
                 let _ = restore();
@@ -44,9 +52,7 @@ impl TerminalSession {
 
     /// Draw one application frame, including handling terminal resizes.
     pub(crate) fn draw(&mut self, app: &mut App) -> io::Result<()> {
-        self.terminal.draw(|frame| app.draw(frame))?;
-
-        Ok(())
+        draw_frame(&mut self.terminal, app, &mut self.links)
     }
 
     /// Explicitly restore terminal state, reporting restoration failures to the caller.
@@ -71,8 +77,177 @@ impl Drop for TerminalSession {
 
 /// Attempt both alternate-screen restoration and raw-mode restoration independently.
 fn restore() -> io::Result<()> {
+    let links = io::stdout().write_all(osc8::CLOSE);
     let screen = execute!(io::stdout(), Show, LeaveAlternateScreen);
     let raw = disable_raw_mode();
 
-    screen.and(raw)
+    links.and(screen).and(raw)
+}
+
+/// Draw ordinary TUI cells, then attach OSC 8 attributes to visible hostname cells.
+///
+/// Generic writers let tests exercise exactly the bytes emitted to a live terminal.
+fn draw_frame<W: Write>(
+    terminal: &mut Terminal<CrosstermBackend<W>>,
+    app: &mut App,
+    links: &mut Vec<PaintedLink>,
+) -> io::Result<()> {
+    terminal.autoresize()?;
+    let area = terminal.current_buffer_mut().area;
+    osc8::paint(terminal.backend_mut(), links, area, false)?;
+    let completed = terminal.draw(|frame| app.draw(frame))?;
+    *links = app
+        .screen_links
+        .iter()
+        .map(|link| PaintedLink {
+            url: link.url.clone(),
+            cells: (link.x..link.x + link.width)
+                .map(|x| (x, link.y, completed.buffer[(x, link.y)].clone()))
+                .collect(),
+        })
+        .collect();
+    osc8::paint(terminal.backend_mut(), links, area, true)
+}
+
+#[cfg(test)]
+mod tests {
+    //! Byte-level tests run the actual TUI draw path through a recording backend.
+
+    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+    use ratatui::{TerminalOptions, Viewport, layout::Rect};
+
+    use super::recording_writer::RecordingWriter;
+    use super::*;
+    use crate::detail_target::DetailTarget;
+
+    /// Two recipes deliberately share a hostname but link to different source pages.
+    fn app() -> App {
+        let ingredient = toml::from_str("id='gin'\nname='Gin'").unwrap();
+        let recipes = [("a", "https://example.com/a?q=1#section"),
+            ("b", "https://example.com/b")].into_iter().map(|(id, source)| {
+            toml::from_str(&format!("id={id:?}\nname={id:?}\ningredients=[{{ingredient='gin',amount='1',unit='fl_oz'}}]\ninstructions=['Stir.']\nsources=[{source:?}]")).unwrap()
+        }).collect();
+        let mut app = App::new(
+            divebar::Catalog::new(vec![ingredient], recipes).unwrap(),
+            None,
+            false,
+        );
+        app.visit(DetailTarget::Recipe(0));
+        app
+    }
+
+    /// A fixed viewport avoids all terminal capability/size queries in unit tests.
+    fn terminal() -> (Terminal<CrosstermBackend<RecordingWriter>>, RecordingWriter) {
+        let writer = RecordingWriter::default();
+        let terminal = Terminal::with_options(
+            CrosstermBackend::new(writer.clone()),
+            TerminalOptions {
+                viewport: Viewport::Fixed(Rect::new(0, 0, 80, 24)),
+            },
+        )
+        .unwrap();
+        (terminal, writer)
+    }
+
+    /// Independently decode OSC 8 payloads from output bytes, including empty closing markers.
+    fn targets(bytes: &[u8]) -> Vec<String> {
+        let text = String::from_utf8_lossy(bytes);
+        text.split("\x1b]8;;")
+            .skip(1)
+            .map(|part| {
+                part.split_once("\x1b\\")
+                    .expect("OSC 8 must use a complete string terminator")
+                    .0
+                    .to_owned()
+            })
+            .collect()
+    }
+
+    /// A real rendered source emits exact OSC 8 opening/closing bytes around hostname cells.
+    #[test]
+    fn tui_renders_osc8_escape_codes() {
+        let mut app = app();
+        let (mut terminal, writer) = terminal();
+        let mut links = Vec::new();
+        draw_frame(&mut terminal, &mut app, &mut links).unwrap();
+        let bytes = writer.take();
+        assert!(
+            bytes
+                .windows(b"\x1b]8;;https://example.com/a?q=1#section\x1b\\".len())
+                .any(|window| window == b"\x1b]8;;https://example.com/a?q=1#section\x1b\\")
+        );
+        let payloads = targets(&bytes);
+        assert_eq!(
+            payloads
+                .iter()
+                .filter(|url| !url.is_empty())
+                .collect::<Vec<_>>(),
+            ["https://example.com/a?q=1#section"]
+        );
+        assert_eq!(payloads.last().unwrap(), "");
+        assert_eq!(links.len(), 1);
+        let label: String = links[0]
+            .cells
+            .iter()
+            .map(|(_, _, cell)| cell.symbol())
+            .collect();
+        assert_eq!(label, "example.com");
+        assert!(
+            links[0]
+                .cells
+                .iter()
+                .all(|(_, _, cell)| !cell.symbol().contains('\x1b'))
+        );
+        assert!(
+            bytes
+                .windows(osc8::CLOSE.len())
+                .any(|window| window == osc8::CLOSE)
+        );
+    }
+
+    /// Unchanged hostname text cannot keep its old destination; overlays have no hidden links.
+    #[test]
+    fn redraw_updates_destinations_and_clears_overlay_links() {
+        let mut app = app();
+        let (mut terminal, writer) = terminal();
+        let mut links = Vec::new();
+        draw_frame(&mut terminal, &mut app, &mut links).unwrap();
+        writer.take();
+        app.visit(DetailTarget::Recipe(1));
+        draw_frame(&mut terminal, &mut app, &mut links).unwrap();
+        assert_eq!(
+            targets(&writer.take())
+                .into_iter()
+                .filter(|s| !s.is_empty())
+                .collect::<Vec<_>>(),
+            ["https://example.com/b"]
+        );
+
+        app.handle_key(KeyEvent::new(KeyCode::Char('H'), KeyModifiers::NONE));
+        draw_frame(&mut terminal, &mut app, &mut links).unwrap();
+        assert!(targets(&writer.take()).iter().all(String::is_empty));
+        assert!(links.is_empty());
+        app.handle_key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE));
+        draw_frame(&mut terminal, &mut app, &mut links).unwrap();
+        assert!(targets(&writer.take()).contains(&"https://example.com/b".to_owned()));
+    }
+
+    /// Even a malformed internal request cannot inject terminal commands through an OSC 8 URL.
+    #[test]
+    fn osc8_rejects_control_characters_and_non_web_schemes() {
+        for url in [
+            "https://example.com/\x1b\\bad",
+            "javascript:alert(1)",
+            "https://example.com/\x07",
+        ] {
+            let link = PaintedLink {
+                url: url.into(),
+                cells: Vec::new(),
+            };
+            let writer = RecordingWriter::default();
+            let mut backend = CrosstermBackend::new(writer.clone());
+            osc8::paint(&mut backend, &[link], Rect::new(0, 0, 80, 24), true).unwrap();
+            assert!(targets(&writer.take()).iter().all(String::is_empty));
+        }
+    }
 }

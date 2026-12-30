@@ -17,6 +17,7 @@ impl App {
     /// Small viewports receive resize guidance instead of overlapping columns.
     /// Detail scroll extents are recomputed and clamped on every frame/resize.
     pub fn draw(&mut self, frame: &mut Frame<'_>) {
+        self.screen_links.clear();
         let area = frame.area();
         frame.render_widget(Block::default().style(self.theme.base()), area);
         let footer_lines = legend_lines(self, usize::from(area.width));
@@ -370,8 +371,7 @@ fn draw_details(
     app.link_cursor_mut().reveal = false;
     app.link_cursor_mut().viewport = Some(viewport);
 
-    let lines = document.lines;
-    let maximum = u16::try_from(lines.len().saturating_sub(height)).unwrap_or(u16::MAX);
+    let maximum = u16::try_from(document.lines.len().saturating_sub(height)).unwrap_or(u16::MAX);
     let scroll = u16::try_from(scroll).unwrap_or(u16::MAX).min(maximum);
 
     if let Some(modal) = &mut app.modal {
@@ -382,13 +382,40 @@ fn draw_details(
         app.detail_scroll = scroll;
     }
 
+    // An overlay must not leave clickable source regions beneath its cells.
+    if app.recent_modal.is_none() {
+        for link in &document.links {
+            let crate::LinkTarget::Url(url) = &link.target else {
+                continue;
+            };
+            for (row, range) in &link.fragments {
+                let offset = usize::from(scroll);
+                if *row < offset || *row >= offset + height {
+                    continue;
+                }
+                let text = document.lines[*row].to_string();
+                let left = UnicodeWidthStr::width(&text[..range.start]);
+                let count =
+                    UnicodeWidthStr::width(&text[range.clone()]).min(width.saturating_sub(left));
+                if count > 0 {
+                    app.screen_links.push(crate::screen_link::ScreenLink {
+                        x: area.x + 1 + left as u16,
+                        y: area.y + 1 + (*row - offset) as u16,
+                        width: count as u16,
+                        url: url.clone(),
+                    });
+                }
+            }
+        }
+    }
+
     let title = format!("{title} · {}/{}", app.scroll_offset(), maximum);
     let block = panel(
         &title,
         app.details_active || app.modal.is_some(),
         &app.theme,
     );
-    let text = Paragraph::new(lines)
+    let text = Paragraph::new(document.lines)
         .block(block)
         .scroll((app.scroll_offset(), 0));
 

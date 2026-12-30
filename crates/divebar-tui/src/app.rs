@@ -76,6 +76,9 @@ pub struct App {
     /// Nonfatal browser failure shown in the header.
     pub(crate) notice: Option<String>,
 
+    /// Last frame's web-link regions, consumed only by the terminal output layer.
+    pub(crate) screen_links: Vec<crate::screen_link::ScreenLink>,
+
     /// Deliberate detail visits, independent of list selection and filters.
     pub(crate) history: crate::navigation_history::NavigationHistory,
 
@@ -133,6 +136,7 @@ impl App {
             preview_cursor: Default::default(),
             pending_url: None,
             notice: None,
+            screen_links: Vec::new(),
             history: Default::default(),
             recent_items: Vec::new(),
             recent_modal: None,

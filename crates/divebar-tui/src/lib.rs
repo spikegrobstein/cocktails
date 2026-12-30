@@ -32,6 +32,15 @@ mod colorscheme_error;
 /// Semantic colorscheme roles.
 mod palette;
 
+/// Visible OSC 8 link regions.
+mod screen_link;
+
+/// Completed styled cells for hyperlink repainting.
+mod painted_link;
+
+/// Backend-level OSC 8 emission.
+mod osc8;
+
 /// Strict hexadecimal RGB values.
 mod rgb_color;
 

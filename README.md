@@ -357,6 +357,7 @@ Detail panels and full-screen recipes emphasize titles and section headings in b
 The interactive browser displays names rather than internal catalog IDs, including in modal titles and similar-drink links.
 Ingredient references, explicit alternatives, category/substitution references, similar drinks, and HTTP(S) sources all use **one shared bold link color**, distinct from section headers in the built-ins. Links are not underlined. Non-URL citations remain ordinary text.
 Web sources display only their website hostname; each link still targets its full original URL, including path, query, and fragment.
+In terminals supporting OSC 8, those hostnames are clickable (often Ctrl/Cmd+click, depending on terminal settings). Enter still opens the full URL on terminals without hyperlink support. OSC 8 is emitted only by the interactive terminal layer, never embedded in layout text or noninteractive plain/JSON/TOML output.
 Link styling and reverse-video selection apply only to the linked name or URL, not bullets, quantities, or surrounding notes. Similar drinks show only names, ordered by similarity; scores stay out of the interactive UI.
 
 Ingredient sorting cycles between name and drink-use count; recipe sorting cycles between name and ingredient count, since recipes have no usage-history data. Counts sort highest first by default; `S` reverses. Availability and subtype settings affect ingredient use counts. More useful future sorts would be missing-supply count and similarity to a selected drink; preparation time would need additional metadata.
