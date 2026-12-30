@@ -1,7 +1,7 @@
 //! Full-screen recipe overlay state.
 
 /// A pinned recipe and its independent detail-scroll viewport.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub(crate) struct RecipeModal {
     /// Index into the immutable catalog's recipe list.
     pub(crate) recipe: usize,

@@ -357,8 +357,8 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             vec![
                 "j/k Scroll",
                 "PgUp/Dn Page",
-                "Home/End Jump",
                 "Esc Close",
+                "^h/l Back/Fwd",
                 "q Quit",
             ]
         } else {
@@ -367,6 +367,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "PgUp/PgDn Page",
                 "Home/End Jump",
                 "Esc Close recipe",
+                "Ctrl+←/→ or Ctrl+h/l Back/Forward",
                 "q Quit",
             ]
         };

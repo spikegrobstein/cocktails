@@ -25,6 +25,12 @@ impl App {
         }
 
         if key.modifiers.contains(KeyModifiers::CONTROL) {
+            match key.code {
+                KeyCode::Left | KeyCode::Char('h') => self.travel_history(false),
+                KeyCode::Right | KeyCode::Char('l') => self.travel_history(true),
+                _ => {}
+            }
+
             return;
         }
 
@@ -35,7 +41,11 @@ impl App {
 
         if self.modal.is_some() {
             match key.code {
-                KeyCode::Esc => self.modal = None,
+                KeyCode::Esc => {
+                    if let Some(view) = self.modal.take() {
+                        self.history.save(&view);
+                    }
+                }
                 KeyCode::Down | KeyCode::Char('j') => self.scroll_by(1),
                 KeyCode::Up | KeyCode::Char('k') => self.scroll_by(-1),
                 KeyCode::PageDown => self.scroll_by(10),
@@ -131,11 +141,28 @@ impl App {
     /// Pin the selected recipe in an independent full-screen scroll viewport.
     fn open_recipe(&mut self) {
         if let Some(recipe) = self.active_recipe_index() {
-            self.modal = Some(RecipeModal {
+            if let Some(view) = &self.modal {
+                self.history.save(view);
+            }
+
+            let view = RecipeModal {
                 recipe,
                 scroll: 0,
                 max_scroll: 0,
-            });
+            };
+            self.history.visit(view.clone());
+            self.modal = Some(view);
+        }
+    }
+
+    /// Reopen the previous/next deliberate visit, preserving the current viewport.
+    fn travel_history(&mut self, forward: bool) {
+        if let Some(view) = &self.modal {
+            self.history.save(view);
+        }
+
+        if let Some(view) = self.history.travel(forward) {
+            self.modal = Some(view);
         }
     }
 

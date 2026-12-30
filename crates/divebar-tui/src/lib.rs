@@ -23,6 +23,9 @@ mod details;
 /// Browser modes and focused-list identity.
 mod mode;
 
+/// In-session back/forward detail navigation.
+mod navigation_history;
+
 /// Full-screen recipe overlay state.
 mod recipe_modal;
 

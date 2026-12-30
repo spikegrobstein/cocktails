@@ -61,6 +61,9 @@ pub struct App {
     /// Full-screen recipe overlay, if open.
     pub(crate) modal: Option<RecipeModal>,
 
+    /// Deliberate detail visits, independent of list selection and filters.
+    pub(crate) history: crate::navigation_history::NavigationHistory,
+
     /// Side-panel detail offset.
     pub(crate) detail_scroll: u16,
 
@@ -92,6 +95,7 @@ impl App {
             include_subtypes: false,
             search: None,
             modal: None,
+            history: Default::default(),
             detail_scroll: 0,
             detail_max_scroll: 0,
             quit: false,
