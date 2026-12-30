@@ -21,6 +21,10 @@ mod recent;
 #[path = "browser/shopping.rs"]
 mod shopping;
 
+/// Mouse hit-testing and list/detail activation.
+#[path = "browser/mouse.rs"]
+mod mouse;
+
 /// History shortcuts preserve viewports and forward branches until a new visit is made.
 #[test]
 fn recipe_navigation_history() {

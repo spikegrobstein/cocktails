@@ -23,6 +23,7 @@ impl App {
     /// Detail scroll extents are recomputed and clamped on every frame/resize.
     pub fn draw(&mut self, frame: &mut Frame<'_>) {
         self.screen_links.clear();
+        self.mouse_regions.clear();
         let area = frame.area();
         frame.render_widget(Block::default().style(self.theme.base()), area);
         let footer_lines = legend_lines(self, usize::from(area.width));
@@ -167,6 +168,7 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
     let Some(recent) = &app.recent_modal else {
         return;
     };
+    app.mouse_regions.clear();
     let available_height = area.height.saturating_sub(footer_height);
     let width = area.width.saturating_sub(4).min(80);
     let desired_height = u16::try_from(recent.items.len().saturating_add(3))
@@ -298,12 +300,29 @@ fn draw_ingredients(frame: &mut Frame<'_>, area: Rect, app: &mut App, focused: b
         .highlight_symbol("› ");
 
     frame.render_stateful_widget(table, area, &mut app.ingredients.state);
+    for (row, &index) in app
+        .ingredient_rows
+        .iter()
+        .skip(app.ingredients.state.offset())
+        .take(usize::from(area.height.saturating_sub(3)))
+        .enumerate()
+    {
+        app.mouse_regions.push(crate::mouse_region::MouseRegion {
+            area: Rect::new(
+                area.x + 1,
+                area.y + 2 + row as u16,
+                area.width.saturating_sub(2),
+                1,
+            ),
+            action: crate::mouse_action::MouseAction::Ingredient(index),
+        });
+    }
 }
 
 /// Render the focused global/drill-down recipe list, including ingredient complexity.
 fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
-    let rows: Vec<_> = app
-        .active_recipe_rows()
+    let indices = app.active_recipe_rows().to_vec();
+    let rows: Vec<_> = indices
         .iter()
         .map(|&index| {
             let recipe = &app.catalog.recipes()[index];
@@ -331,6 +350,23 @@ fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
         .highlight_symbol("› ");
 
     frame.render_stateful_widget(table, area, &mut app.active_browser_mut().state);
+    let offset = app.active_browser().state.offset();
+    for (row, &index) in indices
+        .iter()
+        .skip(offset)
+        .take(usize::from(area.height.saturating_sub(3)))
+        .enumerate()
+    {
+        app.mouse_regions.push(crate::mouse_region::MouseRegion {
+            area: Rect::new(
+                area.x + 1,
+                area.y + 2 + row as u16,
+                area.width.saturating_sub(2),
+                1,
+            ),
+            action: crate::mouse_action::MouseAction::Recipe(index),
+        });
+    }
 }
 
 /// Build current recipe text or actionable guidance for an empty scoped result list.

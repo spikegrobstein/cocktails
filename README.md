@@ -325,6 +325,7 @@ Start with ingredients on the left and ingredient information on the right. Pres
 
 | Key | Action |
 | --- | --- |
+| Left click on an ingredient/recipe list row | Select that item and update its details |
 | `1` / `2` | Browse ingredients / recipes |
 | `↑` / `↓` or `k` / `j`, Home / End | Select an item, or jump to the first / last |
 | `r` / `→` / Enter on an ingredient | Browse its recipes |

@@ -18,6 +18,7 @@ pub(super) fn draw_shopping(frame: &mut Frame<'_>, area: Rect, bottom: u16, app:
     let Some(menu) = &app.shopping else {
         return;
     };
+    app.mouse_regions.clear();
     let available_height = area.height.saturating_sub(bottom);
     let width = area.width.saturating_sub(4).min(80);
     let desired_height = u16::try_from(menu.links.len().saturating_add(2))

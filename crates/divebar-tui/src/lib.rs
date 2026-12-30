@@ -77,6 +77,12 @@ mod recent_modal;
 /// Ingredient retailer/product chooser.
 mod shopping_modal;
 
+/// Typed mouse actions.
+mod mouse_action;
+
+/// One rendered mouse hit region.
+mod mouse_region;
+
 /// Search rollback information.
 mod search_session;
 
@@ -152,10 +158,20 @@ pub fn run_with_theme(
         while !app.should_quit() {
             terminal.draw(&mut app)?;
 
-            match event::read()? {
-                Event::Key(key) => app.handle_key(key),
-                Event::Resize(_, _) => {}
-                _ => {}
+            loop {
+                match event::read()? {
+                    Event::Key(key) => {
+                        app.handle_key(key);
+                        break;
+                    }
+                    Event::Mouse(mouse) => {
+                        if app.handle_mouse(mouse) {
+                            break;
+                        }
+                    }
+                    Event::Resize(_, _) => break,
+                    _ => {}
+                }
             }
 
             app.open_pending_url_with(webbrowser::open);

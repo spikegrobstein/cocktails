@@ -4,6 +4,7 @@ use std::io::{self, Stdout, Write};
 
 use crossterm::{
     cursor::{Hide, Show},
+    event::{DisableMouseCapture, EnableMouseCapture},
     execute,
     terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
 };
@@ -33,7 +34,7 @@ impl TerminalSession {
     pub(crate) fn enter() -> io::Result<Self> {
         enable_raw_mode()?;
 
-        if let Err(error) = execute!(io::stdout(), EnterAlternateScreen, Hide) {
+        if let Err(error) = execute!(io::stdout(), EnterAlternateScreen, Hide, EnableMouseCapture) {
             let _ = restore();
             return Err(error);
         }
@@ -79,7 +80,12 @@ impl Drop for TerminalSession {
 /// Attempt both alternate-screen restoration and raw-mode restoration independently.
 fn restore() -> io::Result<()> {
     let links = io::stdout().write_all(osc8::CLOSE);
-    let screen = execute!(io::stdout(), Show, LeaveAlternateScreen);
+    let screen = execute!(
+        io::stdout(),
+        DisableMouseCapture,
+        Show,
+        LeaveAlternateScreen
+    );
     let raw = disable_raw_mode();
 
     links.and(screen).and(raw)

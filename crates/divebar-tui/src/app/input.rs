@@ -333,7 +333,7 @@ impl App {
     }
 
     /// Reset the side-panel viewport whenever its selected content changes.
-    fn reset_details(&mut self) {
+    pub(crate) fn reset_details(&mut self) {
         self.detail_scroll = 0;
         self.detail_max_scroll = 0;
         self.preview_cursor = Default::default();

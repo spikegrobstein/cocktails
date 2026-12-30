@@ -19,6 +19,9 @@ mod detail_navigation;
 /// Ingredient shopping context and chooser transitions.
 mod shopping;
 
+/// Mouse list selection and detail activation.
+mod mouse;
+
 /// Browser state independent of terminal ownership.
 #[derive(Debug)]
 pub struct App {
@@ -82,6 +85,9 @@ pub struct App {
     /// Last frame's web-link regions, consumed only by the terminal output layer.
     pub(crate) screen_links: Vec<crate::screen_link::ScreenLink>,
 
+    /// Clickable regions from the last rendered frame.
+    pub(crate) mouse_regions: Vec<crate::mouse_region::MouseRegion>,
+
     /// Deliberate detail visits, independent of list selection and filters.
     pub(crate) history: crate::navigation_history::NavigationHistory,
 
@@ -143,6 +149,7 @@ impl App {
             pending_url: None,
             notice: None,
             screen_links: Vec::new(),
+            mouse_regions: Vec::new(),
             history: Default::default(),
             recent_items: Vec::new(),
             recent_modal: None,
