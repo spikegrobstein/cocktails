@@ -3,6 +3,7 @@
 use std::{
     collections::{BTreeSet, HashSet},
     fs,
+    io::{self, Write},
     path::Path,
 };
 
@@ -22,6 +23,36 @@ pub struct Inventory {
 }
 
 impl Inventory {
+    /// Construct an inventory from exact canonical IDs, preserving no implied parent stock.
+    ///
+    /// Duplicates are harmless and serialization sorts IDs. Unlike text input, IDs
+    /// are not trimmed or split; aliases, whitespace, and embedded newlines are invalid.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`CatalogError::InvalidData`] if any supplied ID is unknown.
+    pub fn from_ids<S: AsRef<str>>(
+        ids: impl IntoIterator<Item = S>,
+        catalog: &Catalog,
+    ) -> Result<Self, CatalogError> {
+        let mut text = String::new();
+        for id in ids {
+            let id = id.as_ref();
+            if !catalog
+                .ingredients()
+                .iter()
+                .any(|ingredient| ingredient.id == id)
+            {
+                return Err(CatalogError::InvalidData(format!(
+                    "unknown inventory ingredient ID {id:?}"
+                )));
+            }
+            text.push_str(id);
+            text.push('\n');
+        }
+        Self::from_text(&text, catalog)
+    }
+
     /// Parse one canonical ingredient ID per line, ignoring blanks and `#` comments.
     ///
     /// Repeated IDs are harmless. Aliases are not accepted in inventory files.
@@ -96,6 +127,77 @@ impl Inventory {
     /// Borrow the explicitly supplied canonical IDs in sorted, deduplicated order.
     pub fn ingredient_ids(&self) -> impl Iterator<Item = &str> {
         self.ingredient_ids.iter().map(String::as_str)
+    }
+
+    /// Serialize explicit IDs only, sorted and deduplicated, with one trailing newline per ID.
+    ///
+    /// Empty inventories serialize to an empty file. Derived ancestor categories
+    /// never become explicit records, and no terminal styling or comments are added.
+    pub fn to_text(&self) -> String {
+        self.ingredient_ids().map(|id| format!("{id}\n")).collect()
+    }
+
+    /// Atomically write canonical inventory text through a temporary file in the same directory.
+    ///
+    /// Without `replace`, an existing target is never overwritten, including one
+    /// created concurrently. Replacement requires explicit caller authorization.
+    /// Directories and symlinks are refused; parent directories are not created.
+    /// A failed write leaves the previous file intact. New files use the temporary
+    /// file's private platform permissions (0600 on Unix).
+    ///
+    /// # Errors
+    ///
+    /// Returns [`CatalogError::Write`] for invalid paths, unsafe targets, missing
+    /// parent directories, existing targets without authorization, or I/O failures.
+    pub fn write_file(&self, path: impl AsRef<Path>, replace: bool) -> Result<(), CatalogError> {
+        let path = path.as_ref();
+        let write_error = |source| CatalogError::Write {
+            path: path.to_owned(),
+            source,
+        };
+        if path.file_name().is_none() {
+            return Err(write_error(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "inventory target must name a file",
+            )));
+        }
+        match fs::symlink_metadata(path) {
+            Ok(metadata) if !metadata.is_file() => {
+                return Err(write_error(io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    "inventory target must be a regular file, not a symlink or directory",
+                )));
+            }
+            Ok(_) if !replace => {
+                return Err(write_error(io::Error::new(
+                    io::ErrorKind::AlreadyExists,
+                    "inventory target already exists",
+                )));
+            }
+            Ok(_) => {}
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+            Err(error) => return Err(write_error(error)),
+        }
+
+        let parent = path
+            .parent()
+            .filter(|path| !path.as_os_str().is_empty())
+            .unwrap_or(Path::new("."));
+        let mut temporary = tempfile::NamedTempFile::new_in(parent).map_err(write_error)?;
+        temporary
+            .write_all(self.to_text().as_bytes())
+            .map_err(write_error)?;
+        temporary.as_file().sync_all().map_err(write_error)?;
+        if replace {
+            temporary
+                .persist(path)
+                .map_err(|error| write_error(error.error))?;
+        } else {
+            temporary
+                .persist_noclobber(path)
+                .map_err(|error| write_error(error.error))?;
+        }
+        Ok(())
     }
 
     /// Whether an on-hand item satisfies this exact ID or broader category requirement.

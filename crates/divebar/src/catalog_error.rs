@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-/// A load or validation failure, including its source file where available.
+/// A load, inventory-write, or validation failure with its source file where available.
 #[derive(Debug, thiserror::Error)]
 pub enum CatalogError {
     /// Reading a data directory, directory entry, TOML file, or inventory file failed.
@@ -12,6 +12,17 @@ pub enum CatalogError {
         path: PathBuf,
 
         /// Underlying filesystem error, available through the error source chain.
+        #[source]
+        source: std::io::Error,
+    },
+
+    /// Writing or atomically replacing an inventory file failed.
+    #[error("could not write {path}: {source}")]
+    Write {
+        /// Target inventory file.
+        path: PathBuf,
+
+        /// Underlying filesystem error, retaining kinds such as `AlreadyExists`.
         #[source]
         source: std::io::Error,
     },
