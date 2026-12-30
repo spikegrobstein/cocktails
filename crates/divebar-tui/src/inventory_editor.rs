@@ -36,6 +36,15 @@ pub struct InventoryEditor {
     /// Modal actions from the latest frame, isolated from underlying list hits.
     pub(crate) mouse_keys: Vec<(ratatui::layout::Rect, crossterm::event::KeyCode)>,
 
+    /// Last rendered checkbox panel, excluding no layout assumptions about terminal size.
+    pub(crate) list_area: ratatui::layout::Rect,
+
+    /// Last rendered view-chooser content area.
+    pub(crate) view_area: ratatui::layout::Rect,
+
+    /// First visible option in a short view chooser.
+    pub(crate) view_offset: usize,
+
     /// Current checkbox-list query, selection, and viewport.
     pub(crate) browser: BrowserList,
 
@@ -121,6 +130,9 @@ impl InventoryEditor {
             detail,
             mouse_rows: Vec::new(),
             mouse_keys: Vec::new(),
+            list_area: Default::default(),
+            view_area: Default::default(),
+            view_offset: 0,
             path,
             browser: BrowserList::default(),
             rows: Vec::new(),

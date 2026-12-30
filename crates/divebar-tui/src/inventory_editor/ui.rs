@@ -16,6 +16,8 @@ impl InventoryEditor {
     pub fn draw(&mut self, frame: &mut Frame<'_>) {
         self.mouse_rows.clear();
         self.mouse_keys.clear();
+        self.list_area = Rect::default();
+        self.view_area = Rect::default();
         if self.is_info_open() {
             self.detail.draw(frame);
             return;
@@ -113,6 +115,7 @@ impl InventoryEditor {
             .title(format!("Ingredients · {} shown", self.rows.len()))
             .border_style(theme.border(self.phase == InventoryPhase::Browse));
         let inner = block.inner(sections[1]);
+        self.list_area = sections[1];
         let rows: Vec<_> = self
             .rows
             .iter()
@@ -130,6 +133,14 @@ impl InventoryEditor {
             .block(block)
             .row_highlight_style(theme.selection());
         frame.render_stateful_widget(table, sections[1], &mut self.browser.state);
+        crate::scrolling::draw_bar(
+            frame,
+            sections[1],
+            self.rows.len(),
+            self.browser.state.offset(),
+            usize::from(inner.height),
+            &theme,
+        );
         if self.rows.is_empty() {
             frame.render_widget(
                 Paragraph::new("No ingredients match.").style(theme.muted()),
@@ -240,8 +251,21 @@ impl InventoryEditor {
             Paragraph::new(body).wrap(Wrap { trim: false }),
             Rect::new(inner.x, inner.y, inner.width, body_height),
         );
-        for (index, (text, key)) in actions.into_iter().enumerate() {
-            let y = inner.y + body_height + index as u16;
+        let offset = if self.phase == InventoryPhase::ChooseView {
+            self.view_area = inner;
+            let rows = usize::from(inner.height).max(1);
+            self.view_offset = self.view_offset.min(6usize.saturating_sub(rows));
+            if self.view_cursor < self.view_offset {
+                self.view_offset = self.view_cursor;
+            } else if self.view_cursor >= self.view_offset + rows {
+                self.view_offset = self.view_cursor + 1 - rows;
+            }
+            self.view_offset
+        } else {
+            0
+        };
+        for (index, (text, key)) in actions.into_iter().enumerate().skip(offset) {
+            let y = inner.y + body_height + (index - offset) as u16;
             if y >= inner.bottom() {
                 break;
             }
@@ -257,6 +281,9 @@ impl InventoryEditor {
                 hit,
             );
             self.mouse_keys.push((hit, key));
+        }
+        if self.phase == InventoryPhase::ChooseView {
+            crate::scrolling::draw_bar(frame, rect, 6, offset, usize::from(inner.height), &theme);
         }
     }
 }

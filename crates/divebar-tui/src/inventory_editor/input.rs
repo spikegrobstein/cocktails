@@ -51,6 +51,15 @@ impl InventoryEditor {
         }
         match self.phase {
             InventoryPhase::ChooseView => match key.code {
+                KeyCode::PageDown => {
+                    self.view_cursor =
+                        (self.view_cursor + usize::from(self.view_area.height.max(1))).min(5)
+                }
+                KeyCode::PageUp => {
+                    self.view_cursor = self
+                        .view_cursor
+                        .saturating_sub(usize::from(self.view_area.height.max(1)))
+                }
                 KeyCode::Char(c @ '1'..='6') if key.kind == KeyEventKind::Press => {
                     self.set_view(InventoryView::ALL[(c as u8 - b'1') as usize]);
                     self.phase = InventoryPhase::Browse;
@@ -91,8 +100,12 @@ impl InventoryEditor {
                 KeyCode::Up | KeyCode::Char('k') => self.move_by(-1),
                 KeyCode::Home => self.move_by(isize::MIN),
                 KeyCode::End => self.move_by(isize::MAX),
-                KeyCode::PageDown => self.move_by(10),
-                KeyCode::PageUp => self.move_by(-10),
+                KeyCode::PageDown => self.scroll_list(
+                    isize::try_from(self.list_area.height.saturating_sub(2).max(1)).unwrap_or(1),
+                ),
+                KeyCode::PageUp => self.scroll_list(
+                    -isize::try_from(self.list_area.height.saturating_sub(2).max(1)).unwrap_or(1),
+                ),
                 KeyCode::Char(' ') | KeyCode::Enter if key.kind == KeyEventKind::Press => {
                     self.toggle()
                 }
@@ -148,6 +161,20 @@ impl InventoryEditor {
             return self.detail.handle_mouse(mouse);
         }
         let position = Position::new(mouse.column, mouse.row);
+        if self.phase == InventoryPhase::ChooseView
+            && self.view_area.contains(position)
+            && matches!(
+                mouse.kind,
+                MouseEventKind::ScrollDown | MouseEventKind::ScrollUp
+            )
+        {
+            self.view_cursor = if mouse.kind == MouseEventKind::ScrollDown {
+                (self.view_cursor + 3).min(5)
+            } else {
+                self.view_cursor.saturating_sub(3)
+            };
+            return true;
+        }
         if mouse.kind == MouseEventKind::Down(MouseButton::Left)
             && let Some((_, key)) = self
                 .mouse_keys
@@ -161,8 +188,8 @@ impl InventoryEditor {
             return false;
         }
         match mouse.kind {
-            MouseEventKind::ScrollDown => self.move_by(3),
-            MouseEventKind::ScrollUp => self.move_by(-3),
+            MouseEventKind::ScrollDown if self.list_area.contains(position) => self.scroll_list(3),
+            MouseEventKind::ScrollUp if self.list_area.contains(position) => self.scroll_list(-3),
             MouseEventKind::Down(MouseButton::Left) => {
                 if let Some((_, row)) = self
                     .mouse_rows
@@ -215,6 +242,19 @@ impl InventoryEditor {
     /// Move within visible rows without wrapping or toggling checks.
     fn move_by(&mut self, change: isize) {
         self.browser.move_by(change, self.rows.len());
+    }
+
+    /// Move the cursor and checkbox viewport together without changing inventory states.
+    fn scroll_list(&mut self, change: isize) {
+        let (selected, offset) = crate::scrolling::list_position(
+            self.browser.state.selected(),
+            self.browser.state.offset(),
+            self.rows.len(),
+            usize::from(self.list_area.height.saturating_sub(2)),
+            change,
+        );
+        self.browser.state.select(selected);
+        *self.browser.state.offset_mut() = offset;
     }
 
     /// Enter filename editing with a cancelable copy of the current path.
@@ -275,6 +315,12 @@ impl InventoryEditor {
     /// Edit/cancel a live fuzzy filter without touching checked IDs.
     fn search_key(&mut self, key: KeyEvent) {
         match key.code {
+            KeyCode::PageDown => self.scroll_list(
+                isize::try_from(self.list_area.height.saturating_sub(2).max(1)).unwrap_or(1),
+            ),
+            KeyCode::PageUp => self.scroll_list(
+                -isize::try_from(self.list_area.height.saturating_sub(2).max(1)).unwrap_or(1),
+            ),
             KeyCode::Enter => {
                 self.phase = InventoryPhase::Browse;
                 self.search = None;
@@ -393,5 +439,69 @@ mod tests {
         editor
             .detail
             .open_pending_url_with(|_| panic!("repeat cannot open a URL"));
+    }
+
+    /// Checkbox paging uses real content height, with bounded pointer routing and no stock changes.
+    #[test]
+    fn inventory_pages_wheels_and_scrollbars() {
+        use crossterm::event::{MouseEvent, MouseEventKind};
+        use ratatui::{Terminal, backend::TestBackend};
+
+        let ingredients = (0..60)
+            .map(|n| toml::from_str(&format!("id='item-{n}'\nname='Item {n:02}'")).unwrap())
+            .collect();
+        let catalog = Catalog::new(ingredients, vec![]).unwrap();
+        let mut editor = InventoryEditor::with_theme(
+            catalog,
+            "Inventory.txt",
+            InventoryDraft::default(),
+            Theme::monochrome(),
+        )
+        .unwrap();
+        let mut terminal = Terminal::new(TestBackend::new(100, 20)).unwrap();
+        terminal.draw(|frame| editor.draw(frame)).unwrap();
+        let area = editor.list_area;
+        let rows = usize::from(area.height - 2);
+        assert!(
+            (area.y + 1..area.bottom() - 1)
+                .any(|y| terminal.backend().buffer()[(area.right() - 1, y)].symbol() == "█")
+        );
+        editor.handle_key(KeyEvent::new(KeyCode::PageDown, KeyModifiers::NONE));
+        assert_eq!(editor.browser.state.selected(), Some(rows));
+        assert_eq!(editor.browser.state.offset(), rows);
+        editor.handle_key(KeyEvent::new(KeyCode::PageUp, KeyModifiers::NONE));
+        assert_eq!(editor.browser.state.selected(), Some(0));
+        let mut mouse = MouseEvent {
+            kind: MouseEventKind::ScrollDown,
+            column: area.x + 1,
+            row: area.y + 1,
+            modifiers: KeyModifiers::NONE,
+        };
+        assert!(editor.handle_mouse(mouse));
+        assert_eq!(editor.browser.state.selected(), Some(3));
+        assert_eq!(editor.browser.state.offset(), 3);
+        assert_eq!(editor.selected_count(), 0);
+        mouse.row = 0;
+        assert!(!editor.handle_mouse(mouse));
+        editor.handle_key(KeyEvent::new(KeyCode::Char('/'), KeyModifiers::NONE));
+        let mut small = Terminal::new(TestBackend::new(100, 10)).unwrap();
+        small.draw(|frame| editor.draw(frame)).unwrap();
+        let rows = usize::from(editor.list_area.height.saturating_sub(2).max(1));
+        editor.handle_key(KeyEvent::new(KeyCode::PageDown, KeyModifiers::NONE));
+        assert_eq!(editor.browser.state.selected(), Some(3 + rows));
+        editor.handle_key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE));
+        editor.handle_key(KeyEvent::new(KeyCode::Char('f'), KeyModifiers::NONE));
+        small.draw(|frame| editor.draw(frame)).unwrap();
+        editor.handle_key(KeyEvent::new(KeyCode::End, KeyModifiers::NONE));
+        small.draw(|frame| editor.draw(frame)).unwrap();
+        assert!(editor.view_offset > 0);
+        assert!(
+            editor
+                .mouse_keys
+                .iter()
+                .any(|(_, key)| *key == KeyCode::Char('6'))
+        );
+        assert!(!editor.handle_mouse(mouse));
+        assert_eq!(editor.selected_count(), 0);
     }
 }

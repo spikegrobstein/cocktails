@@ -187,8 +187,10 @@ loading. Renaming changes the save destination without loading a different draft
 | Escape / `q` | Offer to save, discard, change filename, or keep editing |
 | Ctrl+c | Discard the draft and quit without writing |
 
-Mouse clicks toggle ingredient rows and activate modal choices; scrolling moves
-the cursor. Vim navigation aliases remain available but hidden from the legend.
+Mouse clicks toggle ingredient rows and activate modal choices. Page Up/Down moves
+one visible screen of rows; the wheel scrolls three rows only over the list or view
+chooser, without changing any stock states. Overflowing lists and short view
+choosers show right-side scrollbars. Vim navigation aliases remain available but hidden from the legend.
 The editor shares browser themes, mouse capture, links, and terminal restoration.
 It requires terminal stdin/stdout; `--output` does not turn it into structured output.
 
