@@ -25,8 +25,8 @@ pub struct App {
     /// Optional supply list; discovery/configuration belongs to the CLI.
     pub(crate) inventory: Option<Inventory>,
 
-    /// Whether the theme uses foreground/background colors.
-    pub(crate) color: bool,
+    /// Shared semantic colors and terminal capability.
+    pub(crate) theme: crate::Theme,
 
     /// Layout and focused-list mode.
     pub(crate) mode: Mode,
@@ -98,12 +98,25 @@ pub struct App {
 impl App {
     /// Construct an ingredient-mode browser and build initial filtered/sorted rows.
     pub fn new(catalog: Catalog, inventory: Option<Inventory>, color: bool) -> Self {
+        Self::with_theme(
+            catalog,
+            inventory,
+            if color {
+                crate::Theme::default()
+            } else {
+                crate::Theme::monochrome()
+            },
+        )
+    }
+
+    /// Construct a browser using an explicit built-in or plugin theme and color depth.
+    pub fn with_theme(catalog: Catalog, inventory: Option<Inventory>, theme: crate::Theme) -> Self {
         let available_only = inventory.is_some();
 
         let mut app = Self {
             catalog,
             inventory,
-            color,
+            theme,
             available_only,
             mode: Mode::Ingredients,
             ingredients: BrowserList::default(),

@@ -102,13 +102,38 @@ pub use theme::Theme;
 /// rendering, or restoration failures. A drop guard also restores the terminal
 /// when unwinding after a panic.
 pub fn run(catalog: Catalog, inventory: Option<Inventory>, color: bool) -> io::Result<()> {
+    let depth = if color {
+        ColorDepth::detect()
+    } else {
+        ColorDepth::Monochrome
+    };
+    run_with_theme(
+        catalog,
+        inventory,
+        Theme::new(Colorscheme::tokyonight(), depth),
+    )
+}
+
+/// Run the browser with an explicit palette and effective terminal color depth.
+///
+/// Theme files should be loaded before calling this function, so invalid plugins
+/// cannot leave the terminal in raw mode.
+///
+/// # Errors
+///
+/// Returns terminal setup, event, draw, or restoration errors, including redirected I/O.
+pub fn run_with_theme(
+    catalog: Catalog,
+    inventory: Option<Inventory>,
+    theme: Theme,
+) -> io::Result<()> {
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
         return Err(io::Error::other(
             "interactive mode requires terminal stdin and stdout; use a subcommand for noninteractive output",
         ));
     }
 
-    let mut app = App::new(catalog, inventory, color);
+    let mut app = App::with_theme(catalog, inventory, theme);
     let mut terminal = terminal::TerminalSession::enter()?;
 
     let result = (|| {

@@ -210,6 +210,11 @@ fn selected_links_are_revealed_and_inverted() {
 #[test]
 fn focused_ingredient_excludes_bullet_and_amount() {
     for color in [false, true] {
+        let theme = if color {
+            Theme::default()
+        } else {
+            Theme::monochrome()
+        };
         let mut app = App::new(catalog(), None, color);
         key(&mut app, KeyCode::Char('2'));
         search(&mut app, "Negroni");
@@ -233,7 +238,7 @@ fn focused_ingredient_excludes_bullet_and_amount() {
                     .modifier
                     .intersects(Modifier::REVERSED | Modifier::UNDERLINED)
             );
-            assert_eq!(cell.fg, Color::Reset);
+            assert_eq!(cell.fg, theme.base().fg.unwrap_or(Color::Reset));
         }
         for column in x + 7..x + 10 {
             let cell = &buffer[(column, y)];
@@ -241,13 +246,64 @@ fn focused_ingredient_excludes_bullet_and_amount() {
                 cell.modifier
                     .contains(Modifier::REVERSED | Modifier::UNDERLINED)
             );
-            assert_eq!(
-                cell.fg,
-                if color {
-                    Color::LightMagenta
-                } else {
-                    Color::Reset
+            assert_eq!(cell.fg, theme.link().fg.unwrap_or(Color::Reset));
+        }
+    }
+}
+
+/// Both built-ins drive backgrounds, overlays, and every link through one semantic color.
+#[test]
+fn theme_roles_apply_to_all_link_types_and_overlays() {
+    use divebar_tui::{ColorDepth, Colorscheme};
+
+    for scheme in [Colorscheme::tokyonight(), Colorscheme::catppuccin()] {
+        for depth in [
+            ColorDepth::Truecolor,
+            ColorDepth::Ansi256,
+            ColorDepth::Ansi16,
+            ColorDepth::Monochrome,
+        ] {
+            let theme = Theme::new(scheme.clone(), depth);
+            let mut app = App::with_theme(catalog(), None, theme.clone());
+            key(&mut app, KeyCode::Char('2'));
+            search(&mut app, "Negroni");
+            key(&mut app, KeyCode::Enter);
+            let mut seen = [false; 3];
+
+            for _ in 0..10 {
+                key(&mut app, KeyCode::Tab);
+                match app.focused_link().unwrap() {
+                    LinkTarget::Ingredient(_) => seen[0] = true,
+                    LinkTarget::Url(_) => seen[1] = true,
+                    LinkTarget::Recipe(_) => seen[2] = true,
                 }
+                let mut terminal = Terminal::new(TestBackend::new(100, 30)).unwrap();
+                terminal.draw(|frame| app.draw(frame)).unwrap();
+                let buffer = terminal.backend().buffer();
+                assert_eq!(buffer[(98, 1)].bg, theme.base().bg.unwrap_or(Color::Reset));
+                let focused: Vec<_> = buffer
+                    .content
+                    .iter()
+                    .filter(|cell| {
+                        cell.modifier
+                            .contains(Modifier::REVERSED | Modifier::UNDERLINED)
+                    })
+                    .collect();
+                assert!(!focused.is_empty());
+                assert!(
+                    focused
+                        .iter()
+                        .all(|cell| cell.fg == theme.link().fg.unwrap_or(Color::Reset))
+                );
+            }
+            assert_eq!(seen, [true; 3]);
+
+            key(&mut app, KeyCode::Char('H'));
+            let mut terminal = Terminal::new(TestBackend::new(120, 30)).unwrap();
+            terminal.draw(|frame| app.draw(frame)).unwrap();
+            assert_eq!(
+                terminal.backend().buffer()[(21, 12)].bg,
+                theme.base().bg.unwrap_or(Color::Reset)
             );
         }
     }

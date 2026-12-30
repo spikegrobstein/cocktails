@@ -1,12 +1,9 @@
 //! Presentation text for scrollable ingredient and recipe views.
 
 use divebar::{Catalog, Ingredient, Inventory, Recipe};
-use ratatui::{
-    style::{Color, Modifier, Style},
-    text::Line,
-};
+use ratatui::text::Line;
 
-use crate::{LinkTarget, detail_document::DetailDocument, link_target::web_url};
+use crate::{LinkTarget, Theme, detail_document::DetailDocument, link_target::web_url};
 
 /// Render user-facing ingredient information without internal catalog IDs.
 pub(crate) fn ingredient(
@@ -14,7 +11,7 @@ pub(crate) fn ingredient(
     ingredient: &Ingredient,
     count: usize,
     include_subtypes: bool,
-    color: bool,
+    theme: &Theme,
 ) -> DetailDocument {
     let scope = if include_subtypes {
         "including subtypes"
@@ -22,7 +19,7 @@ pub(crate) fn ingredient(
         "exact uses"
     };
     let mut lines = vec![
-        Line::styled(ingredient.name.clone(), heading(color, Color::Yellow)),
+        Line::styled(ingredient.name.clone(), theme.title()),
         Line::from(format!("Drinks: {count} ({scope})")),
     ];
 
@@ -34,10 +31,10 @@ pub(crate) fn ingredient(
         &mut lines,
         "Aliases",
         ingredient.aliases.iter().cloned(),
-        color,
+        theme,
     );
-    section(&mut lines, "Notes", ingredient.notes.iter().cloned(), color);
-    steps(&mut lines, &ingredient.instructions, color);
+    section(&mut lines, "Notes", ingredient.notes.iter().cloned(), theme);
+    steps(&mut lines, &ingredient.instructions, theme);
 
     if count == 0 && !include_subtypes {
         lines.extend(["".into(), "Press c to include category descendants.".into()]);
@@ -45,7 +42,7 @@ pub(crate) fn ingredient(
 
     let mut document = DetailDocument::plain(lines);
     if !ingredient.parents.is_empty() {
-        section_heading(&mut document.lines, "Categories", color);
+        section_heading(&mut document.lines, "Categories", theme);
         for id in &ingredient.parents {
             document.link(
                 "• ",
@@ -60,7 +57,7 @@ pub(crate) fn ingredient(
         section_heading(
             &mut document.lines,
             "Possible substitutions (not equivalents)",
-            color,
+            theme,
         );
         for substitution in &ingredient.substitutions {
             document.link(
@@ -80,21 +77,21 @@ pub(crate) fn recipe(
     catalog: &Catalog,
     recipe: &Recipe,
     inventory: Option<&Inventory>,
-    color: bool,
+    theme: &Theme,
 ) -> DetailDocument {
     let mut lines = vec![
-        Line::styled(recipe.name.clone(), heading(color, Color::Yellow)),
-        Line::styled("Makes one drink", tint(color, Color::Gray)),
+        Line::styled(recipe.name.clone(), theme.title()),
+        Line::styled("Makes one drink", theme.muted()),
     ];
 
     if let Some(inventory) = inventory {
-        let (label, tone) = if inventory.can_make(recipe) {
-            ("Inventory: available", Color::Green)
+        let (label, style) = if inventory.can_make(recipe) {
+            ("Inventory: available", theme.success())
         } else {
-            ("Inventory: missing supplies", Color::Red)
+            ("Inventory: missing supplies", theme.error())
         };
 
-        lines.push(Line::styled(label, heading(color, tone)));
+        lines.push(Line::styled(label, style));
     }
 
     if let Some(description) = &recipe.description {
@@ -102,7 +99,7 @@ pub(crate) fn recipe(
     }
 
     let mut document = DetailDocument::plain(lines);
-    section_heading(&mut document.lines, "Ingredients", color);
+    section_heading(&mut document.lines, "Ingredients", theme);
     for ingredient in &recipe.ingredients {
         let unit = match ingredient.unit.as_str() {
             "fl_oz" => "oz",
@@ -132,16 +129,16 @@ pub(crate) fn recipe(
         }
     }
 
-    steps(&mut document.lines, &recipe.instructions, color);
+    steps(&mut document.lines, &recipe.instructions, theme);
     section(
         &mut document.lines,
         "Notes",
         recipe.notes.iter().cloned(),
-        color,
+        theme,
     );
 
     if !recipe.sources.is_empty() {
-        section_heading(&mut document.lines, "Sources", color);
+        section_heading(&mut document.lines, "Sources", theme);
         for source in &recipe.sources {
             if let Some(url) = web_url(source) {
                 document.link("• ", source.clone(), "", LinkTarget::Url(url));
@@ -159,7 +156,7 @@ pub(crate) fn recipe(
         .collect();
 
     if !similar.is_empty() {
-        section_heading(&mut document.lines, "Similar drinks", color);
+        section_heading(&mut document.lines, "Similar drinks", theme);
         for item in similar {
             document.link(
                 "• ",
@@ -187,12 +184,12 @@ fn section(
     lines: &mut Vec<Line<'static>>,
     title: &str,
     values: impl IntoIterator<Item = String>,
-    color: bool,
+    theme: &Theme,
 ) {
     let values: Vec<_> = values.into_iter().collect();
 
     if !values.is_empty() {
-        section_heading(lines, title, color);
+        section_heading(lines, title, theme);
         lines.extend(
             values
                 .into_iter()
@@ -202,20 +199,14 @@ fn section(
 }
 
 /// Append a section boundary before plain text or explicitly linked rows.
-fn section_heading(lines: &mut Vec<Line<'static>>, title: &str, color: bool) {
-    lines.extend([
-        "".into(),
-        Line::styled(title.to_owned(), heading(color, Color::Cyan)),
-    ]);
+fn section_heading(lines: &mut Vec<Line<'static>>, title: &str, theme: &Theme) {
+    lines.extend(["".into(), Line::styled(title.to_owned(), theme.accent())]);
 }
 
 /// Append ordered preparation steps when the record supplies them.
-fn steps(lines: &mut Vec<Line<'static>>, values: &[String], color: bool) {
+fn steps(lines: &mut Vec<Line<'static>>, values: &[String], theme: &Theme) {
     if !values.is_empty() {
-        lines.extend([
-            "".into(),
-            Line::styled("Instructions", heading(color, Color::Cyan)),
-        ]);
+        lines.extend(["".into(), Line::styled("Instructions", theme.accent())]);
         lines.extend(
             values
                 .iter()
@@ -223,18 +214,4 @@ fn steps(lines: &mut Vec<Line<'static>>, values: &[String], color: bool) {
                 .map(|(index, value)| Line::from(format!("{}. {value}", index + 1))),
         );
     }
-}
-
-/// Apply semantic color only when the caller enables the colored theme.
-fn tint(color: bool, tone: Color) -> Style {
-    if color {
-        Style::default().fg(tone)
-    } else {
-        Style::default()
-    }
-}
-
-/// Keep titles and section/status headings bold even in the monochrome theme.
-fn heading(color: bool, tone: Color) -> Style {
-    tint(color, tone).add_modifier(Modifier::BOLD)
 }

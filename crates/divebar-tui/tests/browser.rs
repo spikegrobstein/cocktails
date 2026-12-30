@@ -2,7 +2,7 @@
 
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use divebar::{Catalog, Ingredient, Inventory, Recipe};
-use divebar_tui::{App, Mode, SortOrder};
+use divebar_tui::{App, Mode, SortOrder, Theme};
 use ratatui::{
     Terminal,
     backend::TestBackend,
@@ -86,6 +86,11 @@ fn assert_detail_style(app: &mut App, label: &str, tone: Color, bold: bool) {
 #[test]
 fn rich_detail_styles_and_monochrome() {
     for color in [false, true] {
+        let theme = if color {
+            Theme::default()
+        } else {
+            Theme::monochrome()
+        };
         let catalog = catalog();
         let inventory = Inventory::from_text("gin", &catalog).unwrap();
         let mut app = App::new(catalog, Some(inventory), color);
@@ -95,13 +100,13 @@ fn rich_detail_styles_and_monochrome() {
         assert_detail_style(
             &mut app,
             "Bourbon",
-            if color { Color::Yellow } else { Color::Reset },
+            theme.title().fg.unwrap_or(Color::Reset),
             true,
         );
         assert_detail_style(
             &mut app,
             "Categories",
-            if color { Color::Cyan } else { Color::Reset },
+            theme.accent().fg.unwrap_or(Color::Reset),
             true,
         );
 
@@ -111,19 +116,19 @@ fn rich_detail_styles_and_monochrome() {
         assert_detail_style(
             &mut app,
             "Makes one drink",
-            if color { Color::Gray } else { Color::Reset },
+            theme.muted().fg.unwrap_or(Color::Reset),
             false,
         );
         assert_detail_style(
             &mut app,
             "Inventory: available",
-            if color { Color::Green } else { Color::Reset },
+            theme.success().fg.unwrap_or(Color::Reset),
             true,
         );
         assert_detail_style(
             &mut app,
             "Instructions",
-            if color { Color::Cyan } else { Color::Reset },
+            theme.accent().fg.unwrap_or(Color::Reset),
             true,
         );
 
@@ -131,7 +136,7 @@ fn rich_detail_styles_and_monochrome() {
         assert_detail_style(
             &mut app,
             "Ingredients",
-            if color { Color::Cyan } else { Color::Reset },
+            theme.accent().fg.unwrap_or(Color::Reset),
             true,
         );
     }
@@ -684,7 +689,7 @@ fn color_theme_and_repeat_navigation() {
             .buffer()
             .content
             .iter()
-            .any(|cell| cell.fg == Color::Cyan)
+            .any(|cell| Some(cell.fg) == Theme::default().accent().fg)
     );
 }
 

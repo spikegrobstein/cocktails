@@ -27,13 +27,13 @@ impl App {
                 &self.catalog.ingredients()[index],
                 self.use_counts[index],
                 self.include_subtypes,
-                self.color,
+                &self.theme,
             ),
             Some(DetailTarget::Recipe(index)) => details::recipe(
                 &self.catalog,
                 &self.catalog.recipes()[index],
                 self.effective_inventory(),
-                self.color,
+                &self.theme,
             ),
             None => DetailDocument::plain(vec!["No items match.".into()]),
         }

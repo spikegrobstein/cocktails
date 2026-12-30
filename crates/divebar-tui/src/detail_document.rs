@@ -1,12 +1,12 @@
 //! Styled detail text paired with explicit navigation destinations.
 
 use ratatui::{
-    style::{Color, Modifier, Style},
+    style::{Modifier, Style},
     text::{Line, Span},
 };
 use std::ops::Range;
 
-use crate::{LinkTarget, detail_link::DetailLink};
+use crate::{LinkTarget, Theme, detail_link::DetailLink};
 
 /// Content and ordered focus stops for a detail view.
 #[derive(Debug)]
@@ -41,7 +41,7 @@ impl DetailDocument {
     }
 
     /// Wrap text while mapping each link to its full physical row range.
-    pub(crate) fn wrap(self, width: usize, color: bool) -> Self {
+    pub(crate) fn wrap(self, width: usize, theme: &Theme) -> Self {
         let mut lines = Vec::new();
         let mut offsets = Vec::with_capacity(self.lines.len() + 1);
         let mut source_ranges = Vec::new();
@@ -100,14 +100,7 @@ impl DetailDocument {
             .collect();
 
         for link in &links {
-            let tone = match link.target {
-                LinkTarget::Url(_) => Color::LightBlue,
-                _ => Color::LightMagenta,
-            };
-            let mut style = Style::default().add_modifier(Modifier::UNDERLINED);
-            if color {
-                style = style.fg(tone);
-            }
+            let style = theme.link();
 
             for (row, range) in &link.fragments {
                 style_range(&mut lines[*row], range.clone(), style);
@@ -189,7 +182,8 @@ mod tests {
             "",
             LinkTarget::Url("https://example.com".into()),
         );
-        let document = document.wrap(10, true);
+        let theme = Theme::default();
+        let document = document.wrap(10, &theme);
 
         assert_eq!(document.links.len(), 2);
         assert_eq!(document.links[0].rows, 1..4);
@@ -201,7 +195,7 @@ mod tests {
             assert!(
                 line.spans
                     .iter()
-                    .all(|span| span.style.fg == Some(Color::LightMagenta))
+                    .all(|span| span.style.fg == theme.link().fg)
             );
             assert!(
                 line.spans
@@ -213,7 +207,7 @@ mod tests {
             document.lines[document.links[1].rows.start].spans[0]
                 .style
                 .fg,
-            Some(Color::LightBlue)
+            theme.link().fg
         );
     }
 
@@ -222,7 +216,7 @@ mod tests {
     fn monochrome_link_emphasis() {
         let mut document = DetailDocument::plain(vec![]);
         document.link("", "Gin".into(), "", LinkTarget::Ingredient("gin".into()));
-        let document = document.wrap(40, false);
+        let document = document.wrap(40, &Theme::monochrome());
         assert_eq!(document.lines[0].spans[0].style.fg, None);
         assert!(
             document.lines[0].spans[0]
@@ -236,6 +230,11 @@ mod tests {
     #[test]
     fn only_label_text_is_styled_and_highlighted() {
         for color in [false, true] {
+            let theme = if color {
+                Theme::default()
+            } else {
+                Theme::monochrome()
+            };
             for width in (1..=30).chain([80]) {
                 for label in [
                     "Crème de menthe",
@@ -251,7 +250,7 @@ mod tests {
                         "; keep this plain · 0.500",
                         LinkTarget::Ingredient("internal-id".into()),
                     );
-                    let mut document = document.wrap(width, color);
+                    let mut document = document.wrap(width, &theme);
                     document.highlight(0);
                     let mut selected = String::new();
 
@@ -285,7 +284,7 @@ mod tests {
             ": a very long caveat that wraps over several rows",
             LinkTarget::Ingredient("gin".into()),
         );
-        let document = document.wrap(10, false);
+        let document = document.wrap(10, &Theme::monochrome());
         assert_eq!(document.links[0].rows, 0..1);
         assert!(document.lines.len() > 3);
     }

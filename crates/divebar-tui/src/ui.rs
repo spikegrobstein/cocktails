@@ -3,13 +3,13 @@
 use ratatui::{
     Frame,
     layout::{Constraint, Layout, Position, Rect},
-    style::{Color, Modifier, Style},
+    style::{Modifier, Style},
     text::{Line, Span},
-    widgets::{Block, BorderType, Clear, Paragraph, Row, Table},
+    widgets::{Block, BorderType, Cell, Clear, Paragraph, Row, Table},
 };
 use unicode_width::UnicodeWidthStr;
 
-use crate::{App, Mode, SortOrder, detail_document::DetailDocument, details};
+use crate::{App, Mode, SortOrder, Theme, detail_document::DetailDocument, details};
 
 impl App {
     /// Render one frame into any Ratatui backend, including the test backend.
@@ -18,6 +18,7 @@ impl App {
     /// Detail scroll extents are recomputed and clamped on every frame/resize.
     pub fn draw(&mut self, frame: &mut Frame<'_>) {
         let area = frame.area();
+        frame.render_widget(Block::default().style(self.theme.base()), area);
         let footer_lines = legend_lines(self, usize::from(area.width));
         let footer_height = footer_lines.len() as u16;
         let notice_height = u16::from(self.notice.is_some());
@@ -35,19 +36,12 @@ impl App {
         frame.render_widget(
             Paragraph::new(footer_lines)
                 .centered()
-                .style(accent(self.color)),
+                .style(self.theme.accent()),
             sections[4],
         );
         if let Some(notice) = &self.notice {
             frame.render_widget(
-                Paragraph::new(notice.as_str()).style(
-                    if self.color {
-                        Style::default().fg(Color::Red)
-                    } else {
-                        Style::default()
-                    }
-                    .add_modifier(Modifier::BOLD),
-                ),
+                Paragraph::new(notice.as_str()).style(self.theme.error()),
                 sections[3],
             );
         }
@@ -88,6 +82,7 @@ impl App {
             );
 
             frame.render_widget(Clear, modal_area);
+            frame.render_widget(Block::default().style(self.theme.base()), modal_area);
             draw_details(frame, modal_area, &title, lines, self);
             draw_recent(frame, area, bottom_height, self);
 
@@ -112,7 +107,7 @@ impl App {
                             ingredient,
                             self.use_counts[index],
                             self.include_subtypes,
-                            self.color,
+                            &self.theme,
                         )
                     })
                     .unwrap_or_else(|| {
@@ -179,13 +174,14 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
         height,
     );
     frame.render_widget(Clear, rect);
+    frame.render_widget(Block::default().style(app.theme.base()), rect);
 
     if recent.items.is_empty() {
         frame.render_widget(
             Paragraph::new("No recently viewed items yet.").block(panel(
                 "Recently viewed · Esc to close",
                 true,
-                app.color,
+                &app.theme,
             )),
             rect,
         );
@@ -204,17 +200,15 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
                     ("Recipe", app.catalog.recipes()[index].name.clone())
                 }
             };
-            let style = if app.color {
-                Style::default().fg(Color::LightMagenta)
-            } else {
-                Style::default()
-            };
-            Row::new(vec![kind.to_owned(), name]).style(style)
+            Row::new(vec![
+                Cell::from(kind).style(app.theme.muted()),
+                Cell::from(name).style(app.theme.link()),
+            ])
         })
         .collect();
     let table = Table::new(rows, [Constraint::Length(12), Constraint::Min(4)])
-        .header(Row::new(["Type", "Item"]).style(accent(app.color)))
-        .block(panel("Recently viewed · newest first", true, app.color))
+        .header(Row::new(["Type", "Item"]).style(app.theme.accent()))
+        .block(panel("Recently viewed · newest first", true, &app.theme))
         .row_highlight_style(Style::default().add_modifier(Modifier::REVERSED))
         .highlight_symbol("› ");
 
@@ -260,7 +254,7 @@ fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &App) {
 
     let header = vec![
         Line::from(vec![
-            Span::styled(" DIVEBAR ", accent(app.color).add_modifier(Modifier::BOLD)),
+            Span::styled(" DIVEBAR ", app.theme.accent()),
             Span::raw(format!(" 1 Ingredients   2 Recipes   · {current}")),
         ]),
         Line::from(app.notice.clone().unwrap_or_else(|| {
@@ -289,9 +283,9 @@ fn draw_ingredients(frame: &mut Frame<'_>, area: Rect, app: &mut App, focused: b
         if focused { " · focused" } else { " · pinned" }
     );
     let table = Table::new(rows, [Constraint::Min(4), Constraint::Length(5)])
-        .header(Row::new(["Ingredient", "Drinks"]).style(accent(app.color)))
-        .block(panel(&title, focused, app.color))
-        .row_highlight_style(selection(app.color))
+        .header(Row::new(["Ingredient", "Drinks"]).style(app.theme.accent()))
+        .block(panel(&title, focused, &app.theme))
+        .row_highlight_style(app.theme.selection())
         .highlight_symbol("› ");
 
     frame.render_stateful_widget(table, area, &mut app.ingredients.state);
@@ -322,9 +316,9 @@ fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
         format!("Recipes ({}) · focused", rows.len())
     };
     let table = Table::new(rows, [Constraint::Min(4), Constraint::Length(5)])
-        .header(Row::new(["Recipe", "Items"]).style(accent(app.color)))
-        .block(panel(&title, true, app.color))
-        .row_highlight_style(selection(app.color))
+        .header(Row::new(["Recipe", "Items"]).style(app.theme.accent()))
+        .block(panel(&title, true, &app.theme))
+        .row_highlight_style(app.theme.selection())
         .highlight_symbol("› ");
 
     frame.render_stateful_widget(table, area, &mut app.active_browser_mut().state);
@@ -332,7 +326,7 @@ fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
 
 /// Build current recipe text or actionable guidance for an empty scoped result list.
 fn recipe_lines(app: &App) -> DetailDocument {
-    app.selected_recipe().map(|recipe| details::recipe(&app.catalog, recipe, app.effective_inventory(), app.color))
+    app.selected_recipe().map(|recipe| details::recipe(&app.catalog, recipe, app.effective_inventory(), &app.theme))
         .unwrap_or_else(|| DetailDocument::plain(vec![
             "No recipes match.".into(),
             "Press / to edit the filter, Esc to clear/go back, or a to toggle loaded inventory.".into(),
@@ -349,7 +343,7 @@ fn draw_details(
 ) {
     let width = usize::from(area.width.saturating_sub(2).max(1));
     let height = usize::from(area.height.saturating_sub(2));
-    let mut document = document.wrap(width, app.color);
+    let mut document = document.wrap(width, &app.theme);
     let viewport = (area.width, area.height);
     let resized = app.link_cursor().viewport != Some(viewport);
     let selected = app
@@ -389,7 +383,11 @@ fn draw_details(
     }
 
     let title = format!("{title} · {}/{}", app.scroll_offset(), maximum);
-    let block = panel(&title, app.details_active || app.modal.is_some(), app.color);
+    let block = panel(
+        &title,
+        app.details_active || app.modal.is_some(),
+        &app.theme,
+    );
     let text = Paragraph::new(lines)
         .block(block)
         .scroll((app.scroll_offset(), 0));
@@ -407,7 +405,7 @@ fn draw_search(frame: &mut Frame<'_>, area: Rect, app: &App) {
         .block(panel(
             "Fuzzy find · names / aliases / substitutions",
             true,
-            app.color,
+            &app.theme,
         ))
         .scroll((0, u16::try_from(offset).unwrap_or(u16::MAX)));
 
@@ -600,36 +598,11 @@ fn split_legend(items: &[&str], width: usize) -> Option<Vec<String>> {
 }
 
 /// Build a rounded panel with a stronger border for the focused list/input.
-fn panel(title: &str, focused: bool, color: bool) -> Block<'_> {
+fn panel<'a>(title: &'a str, focused: bool, theme: &Theme) -> Block<'a> {
     Block::bordered()
         .border_type(BorderType::Rounded)
         .title(title)
-        .border_style(if focused {
-            accent(color).add_modifier(Modifier::BOLD)
-        } else {
-            Style::default()
-        })
-}
-
-/// Theme accent that remains readable without foreground colors.
-fn accent(color: bool) -> Style {
-    if color {
-        Style::default().fg(Color::Cyan)
-    } else {
-        Style::default().add_modifier(Modifier::BOLD)
-    }
-}
-
-/// Distinguish selected rows using either colors or reverse video.
-fn selection(color: bool) -> Style {
-    if color {
-        Style::default()
-            .bg(Color::DarkGray)
-            .fg(Color::Yellow)
-            .add_modifier(Modifier::BOLD)
-    } else {
-        Style::default().add_modifier(Modifier::REVERSED)
-    }
+        .border_style(theme.border(focused))
 }
 
 #[cfg(test)]
@@ -637,6 +610,7 @@ mod tests {
     //! Regression checks for styling across wrapped detail lines.
 
     use super::*;
+    use ratatui::style::Color;
 
     /// Every usable layout fits its full set of hints on at most two unbroken rows.
     #[test]
@@ -724,7 +698,7 @@ mod tests {
             .fg(Color::Yellow)
             .add_modifier(Modifier::BOLD);
         let lines = DetailDocument::plain(vec![Line::styled("Long ingredient title", style)])
-            .wrap(10, true)
+            .wrap(10, &Theme::default())
             .lines;
 
         assert_eq!(lines.len(), 3);
