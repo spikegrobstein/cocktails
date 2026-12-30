@@ -1,4 +1,5 @@
 id = "pimms-no-1"
+store_search = true
 name = "Pimm's No. 1"
 aliases = ["Pimms No 1", "Pimm's No. 1 Cup"]
 parents = ["liqueur"]

@@ -1,4 +1,5 @@
 id = "pisco"
+store_search = true
 name = "Pisco"
 parents = ["brandy"]
 description = "A grape brandy associated with Peru and Chile."

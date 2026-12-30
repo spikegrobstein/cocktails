@@ -1,4 +1,5 @@
 id = "vanilla-vodka"
+store_search = true
 name = "Vanilla vodka"
 parents = ["vodka"]
 description = "Vanilla-flavored vodka."

@@ -1,4 +1,5 @@
 id = "yellow-chartreuse"
+store_search = true
 name = "Yellow Chartreuse"
 parents = ["liqueur"]
 description = "A sweet herbal yellow liqueur, gentler than Green Chartreuse."

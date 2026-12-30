@@ -1,4 +1,5 @@
 id = "bourbon"
+store_search = true
 name = "Bourbon"
 aliases = ["bourbon whiskey", "bourbon whisky"]
 parents = ["whiskey"]

@@ -1,4 +1,5 @@
 id = "cynar"
+store_search = true
 name = "Cynar"
 aliases = ["regular Cynar", "Cynar 33 proof"]
 parents = ["amaro"]

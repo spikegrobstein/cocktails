@@ -1,4 +1,5 @@
 id = "suze"
+store_search = true
 name = "Suze"
 parents = ["liqueur"]
 description = "A bitter gentian aperitif used in a White Negroni."

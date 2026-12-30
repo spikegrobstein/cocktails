@@ -1,4 +1,5 @@
 id = "dark-rum"
+store_search = true
 name = "Dark rum"
 parents = ["rum"]
 description = "A broad commercial style of dark-colored rum."

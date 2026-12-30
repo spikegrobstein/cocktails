@@ -1,4 +1,5 @@
 id = "white-creme-de-cacao"
+store_search = true
 name = "White crème de cacao"
 aliases = ["white creme de cacao", "clear creme de cacao"]
 parents = ["liqueur"]

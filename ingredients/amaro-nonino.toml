@@ -1,4 +1,5 @@
 id = "amaro-nonino"
+store_search = true
 name = "Amaro Nonino"
 aliases = ["Amaro Nonino Quintessentia"]
 parents = ["amaro"]

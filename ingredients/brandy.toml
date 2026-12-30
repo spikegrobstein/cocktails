@@ -1,4 +1,5 @@
 id = "brandy"
+store_search = true
 name = "Brandy"
 description = "A spirit distilled from wine or fermented fruit."
 notes = ["Cocktails calling for Cognac assume a grape brandy, not an arbitrary fruit brandy."]

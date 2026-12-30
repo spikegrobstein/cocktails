@@ -1,4 +1,5 @@
 id = "aperol"
+store_search = true
 name = "Aperol"
 parents = ["liqueur"]
 description = "A bittersweet orange aperitif, lighter and less bitter than Campari."

@@ -1,4 +1,5 @@
 id = "peach-liqueur"
+store_search = true
 name = "Peach liqueur"
 aliases = ["peach schnapps", "peach brandy liqueur"]
 parents = ["liqueur"]

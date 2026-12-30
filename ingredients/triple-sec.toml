@@ -1,4 +1,5 @@
 id = "triple-sec"
+store_search = true
 name = "Triple sec"
 aliases = ["triplesec", "triple sec"]
 parents = ["orange-liqueur"]

@@ -157,3 +157,55 @@ fn store_search_is_not_inherited() {
     let catalog = Catalog::new(vec![parent, child], vec![]).unwrap();
     assert!(catalog.ingredients()[1].shopping_links().is_empty());
 }
+
+/// Repository spirits opt in explicitly while fresh ingredients and preparations stay out.
+#[test]
+fn repository_store_link_choices() {
+    let catalog =
+        Catalog::from_directory(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
+            .unwrap();
+    for id in [
+        "gin",
+        "campari",
+        "rye",
+        "cynar",
+        "cynar-70",
+        "dry-vermouth",
+        "lillet-blanc",
+    ] {
+        assert!(
+            catalog
+                .ingredients()
+                .iter()
+                .find(|ingredient| ingredient.id == id)
+                .unwrap()
+                .store_search
+        );
+    }
+    for id in [
+        "mint",
+        "salt",
+        "basil",
+        "water",
+        "simple-syrup",
+        "lemon-juice",
+    ] {
+        assert!(
+            !catalog
+                .ingredients()
+                .iter()
+                .find(|ingredient| ingredient.id == id)
+                .unwrap()
+                .store_search
+        );
+    }
+    let campari = catalog
+        .ingredients()
+        .iter()
+        .find(|ingredient| ingredient.id == "campari")
+        .unwrap();
+    assert_eq!(
+        campari.store_links[0].url,
+        "https://curiada.com/products/campari-aperitivo"
+    );
+}

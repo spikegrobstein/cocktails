@@ -1,4 +1,5 @@
 id = "whiskey"
+store_search = true
 name = "Whiskey"
 aliases = ["whisky"]
 description = "A broad grain-spirit category including bourbon, rye, and Scotch."

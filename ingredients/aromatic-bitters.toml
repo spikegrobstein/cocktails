@@ -1,4 +1,5 @@
 id = "aromatic-bitters"
+store_search = true
 name = "Aromatic bitters"
 parents = ["bitters"]
 description = "Concentrated aromatic cocktail bitters, used by the dash."

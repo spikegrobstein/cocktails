@@ -1,3 +1,4 @@
 id = "vodka"
+store_search = true
 name = "Vodka"
 description = "A relatively neutral spirit; these recipes assume an unflavored bottling."

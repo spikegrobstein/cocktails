@@ -1,4 +1,5 @@
 id = "maraschino-liqueur"
+store_search = true
 name = "Maraschino liqueur"
 aliases = ["maraschino"]
 parents = ["liqueur"]

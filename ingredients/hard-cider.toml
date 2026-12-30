@@ -1,4 +1,5 @@
 id = "hard-cider"
+store_search = true
 name = "Hard cider"
 aliases = ["alcoholic cider"]
 description = "Fermented alcoholic apple cider."

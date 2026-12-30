@@ -1,4 +1,5 @@
 id = "blue-curacao"
+store_search = true
 name = "Blue curaçao"
 aliases = ["blue curacao"]
 parents = ["orange-liqueur"]

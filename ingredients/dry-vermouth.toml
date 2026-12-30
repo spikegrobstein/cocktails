@@ -1,4 +1,5 @@
 id = "dry-vermouth"
+store_search = true
 name = "Dry vermouth"
 aliases = ["French dry vermouth"]
 parents = ["vermouth"]

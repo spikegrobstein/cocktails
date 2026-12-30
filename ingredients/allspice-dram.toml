@@ -1,4 +1,5 @@
 id = "allspice-dram"
+store_search = true
 name = "Allspice dram"
 aliases = ["pimento dram", "allspice liqueur"]
 parents = ["liqueur"]

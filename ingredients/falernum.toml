@@ -1,4 +1,5 @@
 id = "falernum"
+store_search = true
 name = "Falernum"
 parents = ["liqueur"]
 description = "A spiced Caribbean liqueur with lime, ginger, and clove character."

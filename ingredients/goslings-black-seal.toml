@@ -1,4 +1,5 @@
 id = "goslings-black-seal"
+store_search = true
 name = "Goslings Black Seal Rum"
 aliases = ["Gosling's Black Seal", "Goslings Black Seal"]
 parents = ["dark-rum"]

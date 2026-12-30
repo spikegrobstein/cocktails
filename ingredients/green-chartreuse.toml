@@ -1,4 +1,5 @@
 id = "green-chartreuse"
+store_search = true
 name = "Green Chartreuse"
 parents = ["liqueur"]
 description = "A strong, intensely herbal green liqueur."

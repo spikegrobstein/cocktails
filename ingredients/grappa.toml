@@ -1,4 +1,5 @@
 id = "grappa"
+store_search = true
 name = "Grappa"
 parents = ["brandy"]
 description = "An Italian grape-pomace brandy."

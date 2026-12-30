@@ -1,4 +1,5 @@
 id = "irish-cream"
+store_search = true
 name = "Irish cream liqueur"
 aliases = ["Irish cream"]
 parents = ["liqueur"]

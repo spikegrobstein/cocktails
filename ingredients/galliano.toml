@@ -1,4 +1,5 @@
 id = "galliano"
+store_search = true
 name = "Galliano L'Autentico"
 aliases = ["Galliano", "Galliano LAutentico"]
 parents = ["liqueur"]

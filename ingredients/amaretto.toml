@@ -1,4 +1,5 @@
 id = "amaretto"
+store_search = true
 name = "Amaretto"
 parents = ["liqueur"]
 description = "A sweet liqueur with almond-like flavor."

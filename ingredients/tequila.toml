@@ -1,4 +1,5 @@
 id = "tequila"
+store_search = true
 name = "Tequila"
 description = "An agave spirit from designated regions of Mexico."
 notes = ["Blanco is a useful starting point for citrus drinks; reposado also works in many of these recipes."]

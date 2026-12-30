@@ -1,4 +1,5 @@
 id = "creme-de-violette"
+store_search = true
 name = "Crème de violette"
 aliases = ["creme de violette", "violet liqueur"]
 parents = ["liqueur"]

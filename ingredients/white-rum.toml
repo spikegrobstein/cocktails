@@ -1,4 +1,5 @@
 id = "white-rum"
+store_search = true
 name = "White rum"
 aliases = ["light rum"]
 parents = ["rum"]

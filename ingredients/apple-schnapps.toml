@@ -1,4 +1,5 @@
 id = "apple-schnapps"
+store_search = true
 name = "Apple schnapps"
 parents = ["liqueur"]
 description = "Sweet apple-flavored liqueur for an Appletini."

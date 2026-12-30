@@ -1,4 +1,5 @@
 id = "fernet-branca"
+store_search = true
 name = "Fernet-Branca"
 aliases = ["Fernet Branca"]
 parents = ["amaro"]

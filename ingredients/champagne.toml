@@ -1,4 +1,5 @@
 id = "champagne"
+store_search = true
 name = "Champagne"
 description = "Sparkling wine from Champagne; a dry brut style suits these recipes."
 substitutions = [

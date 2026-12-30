@@ -1,4 +1,5 @@
 id = "drambuie"
+store_search = true
 name = "Drambuie"
 parents = ["liqueur"]
 description = "A Scotch-based honey and herbal liqueur."

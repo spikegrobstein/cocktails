@@ -1,4 +1,5 @@
 id = "cachaca"
+store_search = true
 name = "Cachaça"
 aliases = ["cachaca"]
 description = "A Brazilian spirit distilled from fermented sugarcane juice."

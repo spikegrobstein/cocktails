@@ -1,3 +1,4 @@
 id = "dry-white-wine"
+store_search = true
 name = "Dry white wine"
 description = "A still, dry white wine, not sparkling wine or vermouth."

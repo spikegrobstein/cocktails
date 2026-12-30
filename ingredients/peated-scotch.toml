@@ -1,4 +1,5 @@
 id = "peated-scotch"
+store_search = true
 name = "Peated Scotch whisky"
 aliases = ["peated Scotch", "smoky Scotch"]
 parents = ["scotch"]

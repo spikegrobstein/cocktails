@@ -1,4 +1,5 @@
 id = "jamaican-rum"
+store_search = true
 name = "Jamaican rum"
 parents = ["rum"]
 description = "Rum from Jamaica, often with a distinctive fruity, funky character."

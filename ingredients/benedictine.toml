@@ -1,4 +1,5 @@
 id = "benedictine"
+store_search = true
 name = "Bénédictine"
 aliases = ["Benedictine", "Benedictine DOM"]
 parents = ["liqueur"]

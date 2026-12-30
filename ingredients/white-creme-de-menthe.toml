@@ -1,4 +1,5 @@
 id = "white-creme-de-menthe"
+store_search = true
 name = "White crème de menthe"
 aliases = ["white creme de menthe", "clear creme de menthe"]
 parents = ["liqueur"]

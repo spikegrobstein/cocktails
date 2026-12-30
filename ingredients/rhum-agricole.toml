@@ -1,4 +1,5 @@
 id = "rhum-agricole"
+store_search = true
 name = "Rhum agricole"
 parents = ["rum"]
 description = "A French-Caribbean rum style distilled from fresh sugarcane juice."

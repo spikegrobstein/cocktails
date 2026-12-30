@@ -1,4 +1,5 @@
 id = "cointreau"
+store_search = true
 name = "Cointreau"
 parents = ["triple-sec"]
 description = "A branded triple sec orange liqueur."
