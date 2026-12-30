@@ -284,6 +284,11 @@ fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &App) {
     } else {
         format!(" · /{}", app.query())
     };
+    let used = if app.mode != Mode::Recipes && app.used_only {
+        " · with drinks only"
+    } else {
+        ""
+    };
 
     let header = vec![
         Line::from(vec![
@@ -291,7 +296,7 @@ fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &App) {
             Span::raw(format!(" 1 Ingredients   2 Recipes   · {current}")),
         ]),
         Line::from(app.notice.clone().unwrap_or_else(|| {
-            format!(" Sort: {order} ({direction}) · {inventory} · {scope}{query}")
+            format!(" Sort: {order} ({direction}) · {inventory} · {scope}{used}{query}")
         })),
     ];
 
@@ -597,14 +602,9 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "S Reverse",
             "2 Recipes mode",
         ],
-        (Mode::Ingredients, true) => vec![
-            "↑↓ Move",
-            "r Recipes",
-            "/ Find",
-            "s Sort",
-            "S Rev",
-            "2 Mode",
-        ],
+        (Mode::Ingredients, true) => {
+            vec!["↑↓ Move", "r Open", "/ Find", "s Sort", "S Rev", "2 Mode"]
+        }
         (Mode::IngredientRecipes, false) => vec![
             "↑↓ Select recipe",
             "Enter Open",
@@ -638,6 +638,10 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "1 Mode",
         ],
     };
+
+    if app.mode == Mode::Ingredients {
+        items.push(if compact { "f Used" } else { "f With drinks" });
+    }
 
     items.push(if compact {
         "Tab Link"

@@ -61,6 +61,9 @@ pub struct App {
     /// Whether category descendants count in ingredient drill-downs/use counts.
     pub(crate) include_subtypes: bool,
 
+    /// Hide ingredients whose drink-use count is zero under the current matching settings.
+    pub(crate) used_only: bool,
+
     /// Whether supplied inventory restricts visible records.
     pub(crate) available_only: bool,
 
@@ -142,6 +145,7 @@ impl App {
             drill_rows: Vec::new(),
             use_counts: Vec::new(),
             include_subtypes: false,
+            used_only: false,
             search: None,
             modal: None,
             details_active: false,
@@ -202,6 +206,14 @@ impl App {
     /// Whether ingredient drill-downs and counts include category descendants.
     pub fn includes_subtypes(&self) -> bool {
         self.include_subtypes
+    }
+
+    /// Whether zero-use ingredients are hidden from ingredient browsing.
+    ///
+    /// Uses the displayed counts, including current inventory and category settings.
+    /// This filter combines with fuzzy search and does not filter recipes directly.
+    pub fn used_only(&self) -> bool {
+        self.used_only
     }
 
     /// Borrow visible ingredients in current display order.
@@ -403,6 +415,7 @@ impl App {
                 self.effective_inventory()
                     .is_none_or(|i| i.has_ingredient(&ingredient.id))
             })
+            .filter(|(index, _)| !self.used_only || self.use_counts[*index] > 0)
             .map(|(index, _)| index)
             .collect();
 

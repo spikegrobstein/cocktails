@@ -119,6 +119,7 @@ Start with ingredients on the left and ingredient information on the right. Pres
 | Enter in details | Follow the selected ingredient/drink or open its web source |
 | PgUp / PgDn | Scroll details; full-screen views also support Home / End |
 | `c` in ingredient browsing | Toggle category descendants in recipe matches and use counts |
+| `f` in ingredient browsing | Toggle hiding ingredients with zero matching drinks |
 | `a` with a loaded inventory | Toggle availability filtering |
 | Escape | Close modal, return to ingredients, or clear the current filter |
 | `q` / Ctrl+c | Quit (while typing a search, use Ctrl+c) |
@@ -150,6 +151,12 @@ In terminals supporting OSC 8, those hostnames are clickable (often Ctrl/Cmd+cli
 Link styling and reverse-video selection apply only to the linked name or URL, not bullets, quantities, or surrounding notes. Similar drinks show only names, ordered by similarity; scores stay out of the interactive UI.
 
 Ingredient sorting cycles between name and drink-use count; recipe sorting cycles between name and ingredient count, since recipes have no usage-history data. Counts sort highest first by default; `S` reverses. Availability and subtype settings affect ingredient use counts. More useful future sorts would be missing-supply count and similarity to a selected drink; preparation time would need additional metadata.
+
+The `f` ingredient filter starts off and combines with fuzzy search. When on, it
+hides ingredients with zero displayed drink uses under the current availability
+and category-descendant settings. The header shows “with drinks only”; toggling
+it off restores unused ingredients without clearing search or sorting. Search
+entry treats `f` as text, and the inventory editor keeps its separate `f` view chooser.
 
 ### Inventory editor
 

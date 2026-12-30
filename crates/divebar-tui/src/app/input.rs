@@ -176,6 +176,13 @@ impl App {
                 self.refresh();
                 self.reset_details();
             }
+            KeyCode::Char('f')
+                if self.mode == Mode::Ingredients && key.kind == KeyEventKind::Press =>
+            {
+                self.used_only = !self.used_only;
+                self.refresh();
+                self.reset_details();
+            }
             KeyCode::Char('r' | 'l') | KeyCode::Right if self.mode == Mode::Ingredients => {
                 self.open_drill()
             }

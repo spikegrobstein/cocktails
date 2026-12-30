@@ -25,6 +25,10 @@ mod shopping;
 #[path = "browser/mouse.rs"]
 mod mouse;
 
+/// Ingredient drink-use visibility toggle and its interaction with other filters.
+#[path = "browser/used_filter.rs"]
+mod used_filter;
+
 /// History shortcuts preserve viewports and forward branches until a new visit is made.
 #[test]
 fn recipe_navigation_history() {
