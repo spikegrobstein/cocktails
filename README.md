@@ -100,6 +100,24 @@ Ingredient arguments accept IDs, display names, or aliases. Recipe detail/simila
 Run `divebar` or `divebar interactive` (through Cargo: `cargo run -p divebar-cli -- interactive`).
 The Ratatui browser requires terminal input and output; use the other subcommands for pipes or structured output. `--output` does not change the interactive display. `--color never` disables its colors.
 
+#### Screenshots
+
+Actual app frames in Tokyo Night, with inventory filtering disabled:
+
+![Ingredient browsing, matching drinks, and recipe details with side scrollbars](docs/screenshots/browser.png)
+
+<details>
+<summary>Recipe details and inventory editing</summary>
+
+![Full-screen Negroni recipe with ingredient and source links](docs/screenshots/recipe.png)
+
+![Inventory editor showing checked, unchecked, and partial stock](docs/screenshots/inventory.png)
+
+</details>
+
+The inventory image uses a synthetic example, not a private inventory file.
+[Screenshot regeneration instructions](docs/screenshots/README.md).
+
 Start with ingredients on the left and ingredient information on the right. Press `r` to open a third column: recipes for the selected ingredient in the center, recipe details on the right. Press Enter on a recipe to open its full-screen modal. Escape closes the modal; another Escape returns from recipe selection to ingredients.
 
 | Key | Action |
