@@ -214,6 +214,10 @@ It requires terminal stdin/stdout; `--output` does not turn it into structured o
 
 Views combine with the fuzzy query and never discard hidden selections. Stock
 views show **explicit** states, not availability inferred from parent categories.
+View membership is captured when you choose a view: checking or unchecking an
+item leaves it visible in that view, even if its new state no longer matches.
+Choosing any view again (including the same one) refreshes membership. Canceling
+the chooser or editing the fuzzy query does not refresh that stock snapshot.
 Not in stock excludes partial items. Booze/Extras use curated `inventory_group`
 metadata in ingredient files, independently of stock and store-search opt-in.
 

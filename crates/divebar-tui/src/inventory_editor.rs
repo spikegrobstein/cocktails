@@ -24,6 +24,9 @@ pub struct InventoryEditor {
     /// Current stock/group view, combined with the fuzzy filter.
     pub(crate) view: InventoryView,
 
+    /// Catalog indices admitted when the view was last applied; stock changes do not evict rows.
+    pub(crate) view_members: HashSet<usize>,
+
     /// Highlighted choice in the view modal.
     pub(crate) view_cursor: usize,
 
@@ -121,11 +124,13 @@ impl InventoryEditor {
         }
         Inventory::from_ids(draft.tracked_ids(), &catalog)?;
         let detail = App::with_theme(catalog.clone(), None, theme);
+        let view_members = (0..catalog.ingredients().len()).collect();
 
         let mut editor = Self {
             catalog,
             draft,
             view: InventoryView::All,
+            view_members,
             view_cursor: 0,
             detail,
             mouse_rows: Vec::new(),
@@ -197,9 +202,20 @@ impl InventoryEditor {
         self.view
     }
 
-    /// Change the visibility filter without losing stock, query, or filename.
+    /// Apply a fresh view snapshot without losing stock, query, or filename.
+    ///
+    /// Stock edits leave membership fixed until this method is called again,
+    /// including when the same view is reapplied. Fuzzy search only narrows the snapshot.
     pub fn set_view(&mut self, view: InventoryView) {
         self.view = view;
+        self.view_members = self
+            .catalog
+            .ingredients()
+            .iter()
+            .enumerate()
+            .filter(|(_, ingredient)| view.includes(ingredient, self.draft.state(&ingredient.id)))
+            .map(|(index, _)| index)
+            .collect();
         self.refresh();
     }
 
@@ -255,9 +271,8 @@ impl InventoryEditor {
             .ingredients()
             .iter()
             .enumerate()
-            .filter(|(_, ingredient)| {
-                self.view
-                    .includes(ingredient, self.draft.state(&ingredient.id))
+            .filter(|(index, ingredient)| {
+                self.view_members.contains(index)
                     && matched
                         .as_ref()
                         .is_none_or(|ids| ids.contains(ingredient.id.as_str()))

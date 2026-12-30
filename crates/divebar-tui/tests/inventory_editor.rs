@@ -106,7 +106,7 @@ fn search_keeps_hidden_stock_and_rolls_back() {
     assert_eq!(editor.stock_state("gin"), StockState::Partial);
 }
 
-/// All six views combine with search and immediately follow changed stock.
+/// All six views combine with search, but stock changes keep the applied membership stable.
 #[test]
 fn stock_and_group_views() {
     let directory = tempfile::tempdir().unwrap();
@@ -135,8 +135,10 @@ fn stock_and_group_views() {
     assert_eq!(editor.visible_ingredients().count(), 1);
     editor.set_view(InventoryView::InStock);
     key(&mut editor, KeyCode::Enter);
-    assert_eq!(editor.visible_ingredients().count(), 0);
+    assert_eq!(editor.visible_ingredients().count(), 1);
     assert_eq!(editor.selected_count(), 0);
+    editor.set_view(InventoryView::InStock);
+    assert_eq!(editor.visible_ingredients().count(), 0);
     key(&mut editor, KeyCode::Char('f'));
     key(&mut editor, KeyCode::Home);
     key(&mut editor, KeyCode::Down);
@@ -145,6 +147,41 @@ fn stock_and_group_views() {
     key(&mut editor, KeyCode::Char('f'));
     key(&mut editor, KeyCode::Char('1'));
     assert_eq!(editor.view(), InventoryView::All);
+}
+
+/// Editing stock and fuzzy queries cannot evict items until a view is reapplied.
+#[test]
+fn stock_view_membership_is_a_snapshot() {
+    let directory = tempfile::tempdir().unwrap();
+    let mut editor = editor(&directory.path().join("stock"), "# gin\nmint\n");
+    editor.set_view(InventoryView::NotInStock);
+    assert_eq!(editor.current_ingredient().unwrap().id, "vodka");
+    key(&mut editor, KeyCode::Enter);
+    assert!(editor.is_checked("vodka"));
+    assert_eq!(editor.visible_ingredients().count(), 1);
+    assert!(draw(&mut editor, 100, 30).contains("[x]"));
+    filter(&mut editor, "vodka");
+    assert_eq!(editor.current_ingredient().unwrap().id, "vodka");
+    key(&mut editor, KeyCode::Char('-'));
+    assert_eq!(editor.stock_state("vodka"), StockState::Partial);
+    assert_eq!(editor.visible_ingredients().count(), 1);
+    key(&mut editor, KeyCode::Char('f'));
+    key(&mut editor, KeyCode::Esc);
+    assert_eq!(editor.visible_ingredients().count(), 1);
+    key(&mut editor, KeyCode::Char('f'));
+    key(&mut editor, KeyCode::Enter);
+    assert_eq!(editor.view(), InventoryView::NotInStock);
+    assert_eq!(editor.visible_ingredients().count(), 0);
+    editor.set_view(InventoryView::Partial);
+    key(&mut editor, KeyCode::End);
+    assert_eq!(editor.current_ingredient().unwrap().id, "vodka");
+    key(&mut editor, KeyCode::Char(' '));
+    assert!(editor.is_checked("vodka"));
+    assert!(
+        editor
+            .visible_ingredients()
+            .any(|ingredient| ingredient.id == "vodka")
+    );
 }
 
 /// Renaming is cancelable, validates blank input, and retains the whole draft.
