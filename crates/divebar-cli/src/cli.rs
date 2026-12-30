@@ -76,7 +76,7 @@ pub(crate) struct Cli {
     #[arg(long, global = true, value_enum, default_value_t = ColorMode::Auto)]
     pub(crate) color: ColorMode,
 
-    /// Interactive colorscheme: tokyonight, catppuccin, or a local TOML file.
+    /// Colorscheme for interactive/pretty output: tokyonight, catppuccin, or local TOML.
     #[arg(
         long,
         global = true,
@@ -85,7 +85,7 @@ pub(crate) struct Cli {
     )]
     pub(crate) colorscheme: PathBuf,
 
-    /// Interactive color depth (DIVEBAR_COLOR_DEPTH; default: auto).
+    /// Interactive/pretty color depth (DIVEBAR_COLOR_DEPTH; default: auto).
     #[arg(long, global = true, value_enum)]
     pub(crate) color_depth: Option<TerminalColors>,
 

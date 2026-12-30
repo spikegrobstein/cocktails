@@ -36,9 +36,12 @@ exact and case-sensitive; other values are treated as local file paths.
 `--color-depth auto|truecolor|256|16` (environment: `DIVEBAR_COLOR_DEPTH`) defaults
 to automatic detection. Use an explicit depth when terminal hints are incomplete.
 `--color never` and automatic `NO_COLOR` policy still win over depth settings.
-These two theme options affect only the interactive browser; other commands and
-help/version never load theme files. An invalid selected file fails before raw
-mode, even when colors are disabled. There is no automatic directory scan,
+These theme options affect the interactive browser and standard `pretty` output.
+Plain, JSON, TOML, and help/version never load theme files. An invalid selected
+file fails before raw mode or pretty rendering, even when colors are disabled.
+The `colorschemes` listing ignores custom file paths so it remains available to
+recover from broken configuration (built-in selections still style that list).
+There is no automatic directory scan,
 network fetching, or fallback to another scheme on a plugin error.
 
 ## Version 1 format

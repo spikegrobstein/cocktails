@@ -35,10 +35,10 @@ pub(crate) fn render(
     response: &Response<'_>,
     catalog: &Catalog,
     format: OutputFormat,
-    color: bool,
+    theme: &divebar_tui::Theme,
 ) -> Result<String> {
     Ok(match format {
-        OutputFormat::Pretty => pretty::render(&plain::render(response, catalog, true), color),
+        OutputFormat::Pretty => pretty::render(&plain::render(response, catalog, true), theme),
         OutputFormat::Plain => plain::render(response, catalog, false),
         OutputFormat::Toml => toml::to_string_pretty(response)?,
         OutputFormat::Json => serde_json::to_string_pretty(response)?,

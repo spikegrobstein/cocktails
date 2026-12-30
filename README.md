@@ -392,8 +392,8 @@ Global options work before or after subcommands:
 
 * `--output pretty|plain|toml|json` (`-o`): pretty is the default, with box drawing and terminal color. Plain is simple text; JSON and TOML preserve full records and real ingredient arrays.
 * `--color auto|always|never`: controls help, pretty output, and the interactive theme. Auto colors a terminal but not redirected output; `NO_COLOR` disables automatic color. Plain, JSON, and TOML never add styling.
-* `--colorscheme NAME_OR_PATH` / `DIVEBAR_COLORSCHEME`: interactive palette, default `tokyonight`; also accepts `catppuccin` or a local TOML plugin. See [COLORSCHEME.md](COLORSCHEME.md).
-* `--color-depth auto|truecolor|256|16` / `DIVEBAR_COLOR_DEPTH`: interactive capability override, default `auto`. Disabled-color policy still wins.
+* `--colorscheme NAME_OR_PATH` / `DIVEBAR_COLORSCHEME`: interactive and pretty-output palette, default `tokyonight`; also accepts `catppuccin` or a local TOML plugin. Plain/JSON/TOML stay unstyled. See [COLORSCHEME.md](COLORSCHEME.md).
+* `--color-depth auto|truecolor|256|16` / `DIVEBAR_COLOR_DEPTH`: interactive/pretty capability override, default `auto`. Disabled-color policy still wins.
 * `--ingredients-dir PATH` / `DIVEBAR_INGREDIENTS_DIR`: default `ingredients/`.
 * `--recipes-dir PATH` / `DIVEBAR_RECIPES_DIR`: default `recipes/`.
 * `--inventory-file PATH` / `DIVEBAR_INVENTORY_FILE`: override optional inventory discovery.

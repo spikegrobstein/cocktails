@@ -54,6 +54,7 @@ fn execute(mut cli: cli::Cli) -> Result<ExitCode> {
         command,
         cli::command::Command::Validate | cli::command::Command::Colorschemes
     );
+    let listing_schemes = matches!(&command, cli::command::Command::Colorschemes);
 
     // Validation and theme listing need no ingredient-name lookups or inventory.
     // Browsing commands retain strict, fail-fast catalog loading.
@@ -93,7 +94,28 @@ fn execute(mut cli: cli::Cli) -> Result<ExitCode> {
         cli::command::Command::Overview => cli::overview::run(&catalog, inventory.as_ref()),
     };
 
-    let rendered = output::render(&response, &catalog, cli.output, cli.color.enabled())?;
+    let theme = if matches!(cli.output, output::format::OutputFormat::Pretty) {
+        // Listing built-ins must remain usable to recover from a broken custom
+        // theme path. Built-in selections still style the listing normally.
+        let scheme = if listing_schemes
+            && !divebar_tui::Colorscheme::builtin_names()
+                .iter()
+                .any(|name| cli.colorscheme == std::path::Path::new(name))
+        {
+            divebar_tui::Colorscheme::tokyonight()
+        } else {
+            divebar_tui::Colorscheme::load(&cli.colorscheme)?
+        };
+        divebar_tui::Theme::new(
+            scheme,
+            cli.color_depth
+                .unwrap_or_default()
+                .resolve(cli.color.enabled()),
+        )
+    } else {
+        divebar_tui::Theme::monochrome()
+    };
+    let rendered = output::render(&response, &catalog, cli.output, &theme)?;
 
     writeln!(io::stdout().lock(), "{rendered}")?;
 

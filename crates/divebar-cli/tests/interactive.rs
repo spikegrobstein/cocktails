@@ -134,7 +134,7 @@ fn local_colorscheme_paths_and_environment_defaults() {
 /// Theme files are never consulted by noninteractive output or help/version.
 #[test]
 fn themes_do_not_affect_structured_output_or_help() {
-    for format in ["pretty", "plain", "json", "toml"] {
+    for format in ["plain", "json", "toml"] {
         let output = command()
             .env("DIVEBAR_COLORSCHEME", "missing-theme.toml")
             .args(["--color", "never", "--output", format, "overview"])

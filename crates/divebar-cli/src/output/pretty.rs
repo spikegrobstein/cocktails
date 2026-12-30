@@ -1,30 +1,36 @@
 //! Box-drawn terminal cards, using Anstyle instead of hand-written ANSI sequences.
 
-use anstyle::{AnsiColor, Effects, Style};
+use divebar_tui::Theme;
 use unicode_width::UnicodeWidthStr;
+
+/// Shared palette-to-Anstyle conversion.
+mod style;
+
+use style::paint;
 
 /// Render wrapped human-readable text in a fixed-width card with optional color.
 ///
 /// Wrapping happens before styling so escape sequences do not affect layout.
 /// The uncolored form retains box drawing but never emits ANSI.
-pub(super) fn render(text: &str, color: bool) -> String {
-    let border = AnsiColor::Cyan.on_default();
-    let heading = AnsiColor::Magenta.on_default() | Effects::BOLD;
-    let title = AnsiColor::Green.on_default() | Effects::BOLD;
+pub(super) fn render(text: &str, theme: &Theme) -> String {
+    let base = theme.base();
+    let border = base.patch(theme.border(false));
+    let heading = base.patch(theme.accent());
+    let title = base.patch(theme.title());
 
     let mut lines = vec![paint(
         &format!("╭─ DIVEBAR {}╮", "─".repeat(64)),
         border,
-        color,
+        theme,
     )];
 
     for (index, line) in text.lines().enumerate() {
         if line.is_empty() {
             lines.push(format!(
                 "{}{}{}",
-                paint("│", border, color),
-                " ".repeat(74),
-                paint("│", border, color)
+                paint("│", border, theme),
+                paint(&" ".repeat(74), base, theme),
+                paint("│", border, theme)
             ));
             continue;
         }
@@ -40,27 +46,19 @@ pub(super) fn render(text: &str, color: bool) -> String {
             {
                 heading
             } else {
-                Style::new()
+                base
             };
 
             lines.push(format!(
-                "{} {}{} {}",
-                paint("│", border, color),
-                paint(&segment, style, color),
-                " ".repeat(padding),
-                paint("│", border, color)
+                "{}{}{}{}{}",
+                paint("│", border, theme),
+                paint(" ", base, theme),
+                paint(&segment, style, theme),
+                paint(&format!("{} ", " ".repeat(padding)), base, theme),
+                paint("│", border, theme)
             ));
         }
     }
-    lines.push(paint(&format!("╰{}╯", "─".repeat(74)), border, color));
+    lines.push(paint(&format!("╰{}╯", "─".repeat(74)), border, theme));
     lines.join("\n")
-}
-
-/// Apply an Anstyle style only when the resolved color policy permits it.
-fn paint(text: &str, style: Style, color: bool) -> String {
-    if color {
-        format!("{}{text}{}", style.render(), style.render_reset())
-    } else {
-        text.into()
-    }
 }

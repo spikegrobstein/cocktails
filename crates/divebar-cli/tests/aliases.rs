@@ -9,6 +9,8 @@ fn output(args: &[&str]) -> String {
         .env_remove("DIVEBAR_INGREDIENTS_DIR")
         .env_remove("DIVEBAR_RECIPES_DIR")
         .env_remove("DIVEBAR_INVENTORY_FILE")
+        .env_remove("DIVEBAR_COLORSCHEME")
+        .env_remove("DIVEBAR_COLOR_DEPTH")
         .env("DIVEBAR_NO_INVENTORY", "true")
         .args(["--color", "never", "--output", "json"])
         .args(args)
