@@ -198,10 +198,14 @@ fn selected_links_are_revealed_and_inverted() {
             let mut terminal = Terminal::new(TestBackend::new(width, 20)).unwrap();
             terminal.draw(|frame| app.draw(frame)).unwrap();
             assert!(app.scroll_offset() > 0);
-            assert!(terminal.backend().buffer().content.iter().any(|cell| {
-                cell.modifier
-                    .contains(Modifier::REVERSED | Modifier::UNDERLINED)
-            }));
+            assert!(
+                terminal
+                    .backend()
+                    .buffer()
+                    .content
+                    .iter()
+                    .any(|cell| { cell.modifier.contains(Modifier::REVERSED | Modifier::BOLD) })
+            );
         }
     }
 }
@@ -236,16 +240,13 @@ fn focused_ingredient_excludes_bullet_and_amount() {
             assert!(
                 !cell
                     .modifier
-                    .intersects(Modifier::REVERSED | Modifier::UNDERLINED)
+                    .intersects(Modifier::REVERSED | Modifier::BOLD | Modifier::UNDERLINED)
             );
             assert_eq!(cell.fg, theme.base().fg.unwrap_or(Color::Reset));
         }
         for column in x + 7..x + 10 {
             let cell = &buffer[(column, y)];
-            assert!(
-                cell.modifier
-                    .contains(Modifier::REVERSED | Modifier::UNDERLINED)
-            );
+            assert!(cell.modifier.contains(Modifier::REVERSED | Modifier::BOLD));
             assert_eq!(cell.fg, theme.link().fg.unwrap_or(Color::Reset));
         }
     }
@@ -284,10 +285,7 @@ fn theme_roles_apply_to_all_link_types_and_overlays() {
                 let focused: Vec<_> = buffer
                     .content
                     .iter()
-                    .filter(|cell| {
-                        cell.modifier
-                            .contains(Modifier::REVERSED | Modifier::UNDERLINED)
-                    })
+                    .filter(|cell| cell.modifier.contains(Modifier::REVERSED | Modifier::BOLD))
                     .collect();
                 assert!(!focused.is_empty());
                 assert!(

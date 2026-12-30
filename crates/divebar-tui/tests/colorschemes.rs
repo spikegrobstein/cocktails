@@ -19,7 +19,11 @@ fn semantic_styles_and_color_depths() {
             let theme = Theme::new(scheme.clone(), depth);
             assert_eq!(theme.name(), scheme.name());
             assert_eq!(theme.depth(), depth);
-            assert!(theme.link().add_modifier.contains(Modifier::UNDERLINED));
+            assert!(theme.link().add_modifier.contains(Modifier::BOLD));
+            assert!(!theme.link().add_modifier.contains(Modifier::UNDERLINED));
+            if depth == ColorDepth::Truecolor {
+                assert_ne!(theme.link().fg, theme.accent().fg);
+            }
             assert!(theme.title().add_modifier.contains(Modifier::BOLD));
             let styles = [
                 theme.base(),

@@ -28,7 +28,7 @@ muted = "#737aa2"
 border = "#414868"
 accent = "#7aa2f7"
 title = "#bb9af7"
-link = "#7aa2f7"
+link = "#73daca"
 selection_background = "#292e42"
 selection_foreground = "#c0caf5"
 success = "#9ece6a"
@@ -55,7 +55,8 @@ not supported. Comments are welcome for author credits and attribution.
 | `success` | Positive inventory status |
 | `error` | Missing supplies and nonfatal errors |
 
-Choose readable foreground/background pairs. Links also use underlining, and
+Choose readable foreground/background pairs and a `link` color distinct from
+`accent` (section headers). Both built-ins do this. Links use bold rather than underlining, and
 focused links invert **only their linked text**, not bullets or surrounding
 metadata. A theme cannot alter keyboard bindings, link targets, catalog data, or
 availability behavior.
@@ -80,6 +81,6 @@ mapping uses nearest sRGB distance, with stable tie-breaking.
 
 Indexed conversion uses xterm's fixed cube/grayscale entries (16–255), avoiding
 the user-configurable first sixteen slots. Actual ANSI-16 hues depend on the
-terminal's own palette. Monochrome preserves bold/underline/reverse-video focus
+terminal's own palette. Monochrome preserves bold/reverse-video focus
 without setting foreground/background colors. A colorscheme cannot override the
 user's no-color policy.

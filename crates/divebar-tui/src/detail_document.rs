@@ -200,7 +200,8 @@ mod tests {
             assert!(
                 line.spans
                     .iter()
-                    .all(|span| span.style.add_modifier.contains(Modifier::UNDERLINED))
+                    .all(|span| span.style.add_modifier.contains(Modifier::BOLD)
+                        && !span.style.add_modifier.contains(Modifier::UNDERLINED))
             );
         }
         assert_eq!(
@@ -222,7 +223,7 @@ mod tests {
             document.lines[0].spans[0]
                 .style
                 .add_modifier
-                .contains(Modifier::UNDERLINED)
+                .contains(Modifier::BOLD)
         );
     }
 
@@ -256,12 +257,13 @@ mod tests {
 
                     for span in document.lines.iter().flat_map(|line| &line.spans) {
                         if span.style.add_modifier.contains(Modifier::REVERSED) {
-                            assert!(span.style.add_modifier.contains(Modifier::UNDERLINED));
+                            assert!(span.style.add_modifier.contains(Modifier::BOLD));
                             selected.push_str(&span.content);
                         } else {
-                            assert!(!span.style.add_modifier.contains(Modifier::UNDERLINED));
+                            assert!(!span.style.add_modifier.contains(Modifier::BOLD));
                             assert_eq!(span.style.fg, None);
                         }
+                        assert!(!span.style.add_modifier.contains(Modifier::UNDERLINED));
                     }
                     let compact = |text: &str| {
                         text.chars()

@@ -78,10 +78,10 @@ impl Theme {
         }
     }
 
-    /// One shared style for all navigable names and URLs.
+    /// One shared bold, non-underlined style for all navigable names and URLs.
     pub fn link(&self) -> Style {
         self.foreground(self.scheme.colors().link)
-            .add_modifier(Modifier::UNDERLINED)
+            .add_modifier(Modifier::BOLD)
     }
 
     /// Selected list rows; ANSI-16/monochrome also invert to remain visibly distinct.

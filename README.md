@@ -355,7 +355,7 @@ A context-sensitive key legend stays centered at the bottom on one or two lines.
 
 Detail panels and full-screen recipes emphasize titles and section headings in bold, using a shared semantic palette for the whole screen. Tokyo Night is the default; Catppuccin Mocha and local data-only palettes use the format in [COLORSCHEME.md](COLORSCHEME.md). Truecolor is used when terminal hints advertise it, with 256/16-color fallbacks. `--color never` keeps bold emphasis without setting foreground/background colors.
 The interactive browser displays names rather than internal catalog IDs, including in modal titles and similar-drink links.
-Ingredient references, explicit alternatives, category/substitution references, similar drinks, and HTTP(S) sources all use **one shared underlined link color**. Non-URL citations remain ordinary text.
+Ingredient references, explicit alternatives, category/substitution references, similar drinks, and HTTP(S) sources all use **one shared bold link color**, distinct from section headers in the built-ins. Links are not underlined. Non-URL citations remain ordinary text.
 Link styling and reverse-video selection apply only to the linked name or URL, not bullets, quantities, surrounding notes, or similarity scores.
 
 Ingredient sorting cycles between name and drink-use count; recipe sorting cycles between name and ingredient count, since recipes have no usage-history data. Counts sort highest first by default; `S` reverses. Availability and subtype settings affect ingredient use counts. More useful future sorts would be missing-supply count and similarity to a selected drink; preparation time would need additional metadata.
