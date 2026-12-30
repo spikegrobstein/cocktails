@@ -65,6 +65,9 @@ mod substitution;
 /// Curated ingredient product links.
 mod store_link;
 
+/// Public US retailer search destinations.
+mod retailer;
+
 /// Full-directory validation that collects independent errors.
 mod validation;
 
@@ -80,6 +83,7 @@ pub use ingredient::Ingredient;
 pub use inventory::Inventory;
 pub use recipe::Recipe;
 pub use recipe_ingredient::RecipeIngredient;
+pub use retailer::Retailer;
 pub use similar_recipe::SimilarRecipe;
 pub use store_link::StoreLink;
 pub use substitution::Substitution;

@@ -112,3 +112,48 @@ fn aggregate_store_link_errors() {
             .any(|error| error.message.contains("URL must"))
     );
 }
+
+/// Opt-in controls only generated searches; direct links always retain their curated order.
+#[test]
+fn shopping_links_and_safe_query_encoding() {
+    let mut ingredient = ingredient();
+    assert!(ingredient.shopping_links().is_empty());
+    ingredient.store_links = vec![StoreLink {
+        name: "Direct product".into(),
+        url: "https://example.com/gin".into(),
+    }];
+    assert_eq!(ingredient.shopping_links(), ingredient.store_links);
+
+    ingredient.store_search = true;
+    ingredient.name = "Crème de cacao & lime/50% #special?x=1".into();
+    let links = ingredient.shopping_links();
+    assert_eq!(links[0], ingredient.store_links[0]);
+    assert_eq!(links.len(), divebar::Retailer::all().len() + 1);
+    for (link, retailer) in links[1..].iter().zip(divebar::Retailer::all()) {
+        let url = url::Url::parse(&link.url).unwrap();
+        assert_eq!(url.scheme(), "https");
+        assert!(url.fragment().is_none());
+        assert_eq!(url.query_pairs().count(), 1);
+        assert_eq!(url.query_pairs().next().unwrap().1, ingredient.name);
+        assert_eq!(link.name, format!("Search {}", retailer.name));
+        assert!(link.url.contains('%'));
+    }
+    assert!(links[1].url.starts_with("https://bevmo.com/search?q="));
+    assert!(links[2].url.starts_with("https://curiada.com/search?q="));
+    assert!(
+        links[3]
+            .url
+            .starts_with("https://www.totalwine.com/search/all?text=")
+    );
+}
+
+/// Parent membership never silently opts a product into retailer searching.
+#[test]
+fn store_search_is_not_inherited() {
+    let mut parent = ingredient();
+    parent.store_search = true;
+    let child: Ingredient =
+        toml::from_str("id='example-gin'\nname='Example Gin'\nparents=['gin']").unwrap();
+    let catalog = Catalog::new(vec![parent, child], vec![]).unwrap();
+    assert!(catalog.ingredients()[1].shopping_links().is_empty());
+}

@@ -435,6 +435,9 @@ Store-link names must be nonblank, single-line text; URLs must be absolute HTTP(
 without credentials or control characters. The catalog loader and aggregate
 validator check both. These links do not change availability, substitutions, or
 recipe identity. A link never guarantees stock, delivery eligibility, or price.
+Enabled searches use the ingredient display name at BevMo, Curiada, Total Wine,
+ReserveBar, and The Liquor Barn. Direct product links appear first in file order,
+followed by those searches; URLs are constructed locally with encoded query values.
 
 ## Optional inventory filtering
 

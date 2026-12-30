@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{StoreLink, Substitution};
+use crate::{Retailer, StoreLink, Substitution};
 
 /// An ingredient, branded product, or category from `ingredients/*.toml`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -45,6 +45,25 @@ pub struct Ingredient {
     /// Curated direct product links, offered even when generic store searching is disabled.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub store_links: Vec<StoreLink>,
+}
+
+impl Ingredient {
+    /// Build direct product links followed by optional generic US retailer searches.
+    ///
+    /// Direct links retain author order and are included even when `store_search`
+    /// is false. Searches use this ingredient's display name and are never inherited
+    /// from categories or substitutions. Call on a validated catalog ingredient;
+    /// link construction does not contact stores or modify inventory.
+    pub fn shopping_links(&self) -> Vec<StoreLink> {
+        let mut links = self.store_links.clone();
+        if self.store_search {
+            links.extend(Retailer::all().iter().map(|retailer| StoreLink {
+                name: format!("Search {}", retailer.name),
+                url: retailer.search_url(&self.name),
+            }));
+        }
+        links
+    }
 }
 
 /// Keep absent/default shopping metadata out of serialized legacy records.
