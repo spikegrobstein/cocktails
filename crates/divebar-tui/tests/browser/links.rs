@@ -122,9 +122,6 @@ fn selected_links_are_revealed_and_inverted() {
 
         for width in [100, 60] {
             let mut terminal = Terminal::new(TestBackend::new(width, 20)).unwrap();
-            // Move forward and back to request visibility at the new width.
-            key(&mut app, KeyCode::Down);
-            key(&mut app, KeyCode::Up);
             terminal.draw(|frame| app.draw(frame)).unwrap();
             assert!(app.scroll_offset() > 0);
             assert!(terminal.backend().buffer().content.iter().any(|cell| {

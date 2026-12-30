@@ -20,10 +20,13 @@ impl App {
         let area = frame.area();
         let footer_lines = legend_lines(self, usize::from(area.width));
         let footer_height = footer_lines.len() as u16;
+        let notice_height = u16::from(self.notice.is_some());
+        let bottom_height = footer_height + notice_height;
         let sections = Layout::vertical([
             Constraint::Length(2),
             Constraint::Min(0),
             Constraint::Length(if self.search.is_some() { 3 } else { 0 }),
+            Constraint::Length(notice_height),
             Constraint::Length(footer_height),
         ])
         .split(area);
@@ -33,8 +36,21 @@ impl App {
             Paragraph::new(footer_lines)
                 .centered()
                 .style(accent(self.color)),
-            sections[3],
+            sections[4],
         );
+        if let Some(notice) = &self.notice {
+            frame.render_widget(
+                Paragraph::new(notice.as_str()).style(
+                    if self.color {
+                        Style::default().fg(Color::Red)
+                    } else {
+                        Style::default()
+                    }
+                    .add_modifier(Modifier::BOLD),
+                ),
+                sections[3],
+            );
+        }
 
         let minimum_width = if self.modal.is_some() {
             40
@@ -48,7 +64,7 @@ impl App {
             frame.render_widget(Paragraph::new(format!(
                 "Terminal too small. Resize to at least {minimum_width} × 10. Esc goes back; q quits."
             )), sections[1]);
-            draw_recent(frame, area, footer_height, self);
+            draw_recent(frame, area, bottom_height, self);
 
             return;
         }
@@ -68,12 +84,12 @@ impl App {
                 area.x,
                 area.y,
                 area.width,
-                area.height.saturating_sub(footer_height),
+                area.height.saturating_sub(bottom_height),
             );
 
             frame.render_widget(Clear, modal_area);
             draw_details(frame, modal_area, &title, lines, self);
-            draw_recent(frame, area, footer_height, self);
+            draw_recent(frame, area, bottom_height, self);
 
             return;
         }
@@ -138,7 +154,7 @@ impl App {
             draw_search(frame, sections[2], self);
         }
 
-        draw_recent(frame, area, footer_height, self);
+        draw_recent(frame, area, bottom_height, self);
     }
 }
 
@@ -334,6 +350,8 @@ fn draw_details(
     let width = usize::from(area.width.saturating_sub(2).max(1));
     let height = usize::from(area.height.saturating_sub(2));
     let mut document = document.wrap(width, app.color);
+    let viewport = (area.width, area.height);
+    let resized = app.link_cursor().viewport != Some(viewport);
     let selected = app
         .link_cursor()
         .selected
@@ -345,7 +363,7 @@ fn draw_details(
         for line in &mut document.lines[rows.clone()] {
             line.style = line.style.add_modifier(Modifier::REVERSED);
         }
-        if app.link_cursor().reveal {
+        if app.link_cursor().reveal || resized {
             if rows.start < scroll || rows.len() >= height {
                 scroll = rows.start;
             } else if rows.end > scroll + height {
@@ -354,6 +372,7 @@ fn draw_details(
         }
     }
     app.link_cursor_mut().reveal = false;
+    app.link_cursor_mut().viewport = Some(viewport);
 
     let lines = document.lines;
     let maximum = u16::try_from(lines.len().saturating_sub(height)).unwrap_or(u16::MAX);

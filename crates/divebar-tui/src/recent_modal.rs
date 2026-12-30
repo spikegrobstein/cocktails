@@ -28,7 +28,7 @@ impl RecentModal {
     pub(crate) fn move_by(&mut self, backward: bool) {
         let mut cursor = LinkCursor {
             selected: self.state.selected(),
-            reveal: false,
+            ..Default::default()
         };
         cursor.step(self.items.len(), backward);
         self.state.select(cursor.selected);

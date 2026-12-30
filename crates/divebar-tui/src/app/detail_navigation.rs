@@ -209,8 +209,14 @@ mod tests {
         app.handle_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
         app.open_pending_url_with(|url| {
             assert_eq!(url, "https://example.com/source");
-            Ok(())
+            Err(io::Error::other("no browser installed"))
         });
+        let mut terminal =
+            ratatui::Terminal::new(ratatui::backend::TestBackend::new(100, 20)).unwrap();
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        let buffer = terminal.backend().buffer();
+        let text: String = buffer.content.iter().map(|cell| cell.symbol()).collect();
+        assert!(text.contains("Could not open browser: no browser installed"));
 
         let mut repeat = KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE);
         repeat.kind = KeyEventKind::Repeat;

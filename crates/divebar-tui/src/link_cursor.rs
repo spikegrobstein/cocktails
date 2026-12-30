@@ -8,6 +8,9 @@ pub(crate) struct LinkCursor {
 
     /// Whether the next frame should scroll the selected link into view.
     pub(crate) reveal: bool,
+
+    /// Last rendered viewport dimensions, so resizing can reveal the selected link again.
+    pub(crate) viewport: Option<(u16, u16)>,
 }
 
 impl LinkCursor {
