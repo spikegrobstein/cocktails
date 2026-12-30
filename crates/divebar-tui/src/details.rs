@@ -141,7 +141,9 @@ pub(crate) fn recipe(
         section_heading(&mut document.lines, "Sources", theme);
         for source in &recipe.sources {
             if let Some(url) = web_url(source) {
-                document.link("• ", source.clone(), "", LinkTarget::Url(url));
+                let parsed = url::Url::parse(&url).expect("validated web URL");
+                let hostname = parsed.host_str().expect("validated web URL has a host");
+                document.link("• ", hostname.to_owned(), "", LinkTarget::Url(url));
             } else {
                 document.lines.push(Line::from(format!("• {source}")));
             }
@@ -250,5 +252,46 @@ mod tests {
             .map(ToString::to_string)
             .collect();
         assert_eq!(actual, expected);
+    }
+
+    /// Repeated hosts stay separate links to the exact source URLs; citations stay plain.
+    #[test]
+    fn web_sources_show_only_hostnames() {
+        let catalog =
+            Catalog::from_directory(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
+                .unwrap();
+        let mut drink = catalog.recipes()[0].clone();
+        drink.sources = vec![
+            "https://example.com/a".into(),
+            "https://example.com/b?q=2#section".into(),
+            "Book, page 12".into(),
+        ];
+        let document = recipe(&catalog, &drink, None, &Theme::default());
+        let start = document
+            .lines
+            .iter()
+            .position(|line| line.to_string() == "Sources")
+            .unwrap()
+            + 1;
+        let labels: Vec<_> = document.lines[start..start + 3]
+            .iter()
+            .map(ToString::to_string)
+            .collect();
+        assert_eq!(
+            labels,
+            ["• example.com", "• example.com", "• Book, page 12"]
+        );
+        let urls: Vec<_> = document
+            .links
+            .iter()
+            .filter_map(|link| match &link.target {
+                LinkTarget::Url(url) => Some(url.as_str()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(
+            urls,
+            ["https://example.com/a", "https://example.com/b?q=2#section"]
+        );
     }
 }
