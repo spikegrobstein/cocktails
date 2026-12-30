@@ -1,0 +1,16 @@
+id = "island-of-misfits"
+name = "Island of Misfits"
+description = "A tropical Skrewball drink with rum, fruit juices, and cream of coconut."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/island-of-misfits/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "Uses the source's white-rum option. Optional nutmeg and pineapple-leaf garnishes are omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "white-rum", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "cream-of-coconut", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice.",
+  "Serve over fresh ice.",
+]

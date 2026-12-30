@@ -1,0 +1,5 @@
+id = "eggnog"
+name = "Eggnog"
+aliases = ["egg nog"]
+description = "Prepared nonalcoholic eggnog for mixing into drinks."
+notes = ["Use a pasteurized ready-to-drink product. This ingredient is not a branded alcoholic eggnog liqueur."]

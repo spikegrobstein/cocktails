@@ -1,0 +1,14 @@
+id = "peanut-butter-and-jealous"
+name = "Peanut Butter & Jealous"
+description = "Skrewball, raspberry liqueur, and half-and-half shaken into a creamy cocktail."
+sources = ["https://www.skrewballwhiskey.com/recipes/peanut-butter-jealous"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "The optional fresh-raspberry garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "raspberry-liqueur", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "half-and-half", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients vigorously with ice.",
+  "Double-strain into a coupe.",
+]

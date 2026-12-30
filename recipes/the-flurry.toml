@@ -1,0 +1,15 @@
+id = "the-flurry"
+name = "The Flurry"
+description = "A creamy peanut-butter, mint, and chocolate cocktail."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/the-flurry/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "The optional chocolate-shaving garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "white-creme-de-cacao", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "green-creme-de-menthe", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "half-and-half", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice.",
+  "Strain into a coupe.",
+]

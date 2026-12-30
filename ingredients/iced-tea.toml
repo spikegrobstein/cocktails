@@ -1,0 +1,4 @@
+id = "iced-tea"
+name = "Iced tea"
+description = "Brewed tea chilled to drinking strength; not dry tea leaves or undiluted concentrate."
+notes = ["The Tea Off Palmer source does not specify tea variety or sweetness."]

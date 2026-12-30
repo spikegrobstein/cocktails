@@ -56,3 +56,26 @@ remain half fruits to be juiced rather than guessed juice volumes. Decorative
 garnishes are generally omitted. Juice, puree, syrup, and liqueur stay distinct
 ingredient identities. Sparkling wine is a category, not an alias for Champagne
 or Prosecco.
+
+## Skrewball website expansion
+
+On **2026-12-30**, 16 drinks were added from individual pages in the
+[official Skrewball recipe collection](https://www.skrewballwhiskey.com/en/recipes/).
+Direct page fetching returned HTTP 403, so the individual pages' search-indexed
+ingredient and preparation excerpts were used. Each recipe retains its specific
+source URL; descriptions and methods are written in our own words.
+
+The source usually specifies relative parts rather than a fixed serving volume.
+These recipes state their single-drink normalization: generally 1 part = 1 fl oz,
+with Misfit Manhattan scaled to 0.5 fl oz per part. The source's bar spoon in
+Skrewball Azalea is represented as one level teaspoon. The unmeasured whipped
+cream in Skrewed Up Irish Coffee has an explicitly labeled house quantity.
+Other decorative garnishes are generally omitted.
+
+Individual recipe pages take precedence over older brand articles with different
+measures. Differences for California Bulldog, Skrewball Gold Rush, Skrewball
+Pineapple Margarita, Peanut Butter Espresso Martini, and Skrewged are noted in
+their files; these are not claims that all published versions agree. Named
+Jefferson's products remain distinct from their bourbon/rye categories. Dairy
+mixers, cold brew, and prepared eggnog or hot chocolate also retain separate IDs.
+The existing house Peanut Butter Whiskey Sour is unchanged.

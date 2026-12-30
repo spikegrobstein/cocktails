@@ -1,0 +1,8 @@
+id = "jeffersons-rye"
+name = "Jefferson's Rye Whiskey"
+aliases = ["Jefferson’s Rye Whiskey"]
+parents = ["rye"]
+inventory_group = "booze"
+store_search = true
+description = "The Jefferson's rye whiskey specified in Skrewball's Misfit Manhattan recipe."
+notes = ["The source does not name a particular release; no age or proof is assumed."]

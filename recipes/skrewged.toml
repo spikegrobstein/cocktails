@@ -1,0 +1,13 @@
+id = "skrewged"
+name = "Skrewged"
+description = "A simple Skrewball and eggnog drink."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/skrewged/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "Uses the individual page's 3 parts eggnog, not the 0.75 oz listed in the brand's older holiday article. Use prepared pasteurized nonalcoholic eggnog; the nutmeg garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "eggnog", amount = "3", unit = "fl_oz" },
+]
+instructions = [
+  "Add Skrewball and prepared eggnog to a mug.",
+  "Stir to combine.",
+]

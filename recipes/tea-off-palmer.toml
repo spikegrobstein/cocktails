@@ -1,0 +1,14 @@
+id = "tea-off-palmer"
+name = "Tea Off Palmer"
+description = "Skrewball with lemonade and iced tea."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/tea-off-palmer/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "Uses still lemonade. The source does not specify tea sweetness or variety; its mint-sprig garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemonade", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "iced-tea", amount = "1.5", unit = "fl_oz" },
+]
+instructions = [
+  "Add all ingredients to a glass filled with ice.",
+  "Stir well.",
+]

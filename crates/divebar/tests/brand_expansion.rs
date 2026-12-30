@@ -74,3 +74,100 @@ fn mixers_and_sparkling_wine_keep_directional_availability() {
             .any(|note| note.contains("conflicting ounce"))
     );
 }
+
+/// New Skrewball drinks keep brand attribution, scaling notes, and exact product references.
+#[test]
+fn skrewball_recipes_are_sourced_and_discoverable() {
+    let catalog = catalog();
+    let indexed: Vec<_> = catalog
+        .recipes_by_ingredient("skrewball")
+        .map(|r| r.id.as_str())
+        .collect();
+    for id in [
+        "nutty-russian",
+        "california-bulldog",
+        "island-of-misfits",
+        "skrewball-gold-rush",
+        "misfit-manhattan",
+        "tea-off-palmer",
+        "skrewball-azalea",
+        "skrewball-pineapple-margarita",
+        "peanut-butter-espresso-martini",
+        "the-flurry",
+        "misfit-bonfire",
+        "the-skrew-dolph",
+        "skrewged",
+        "skrewed-up-irish-coffee",
+        "the-king",
+        "peanut-butter-and-jealous",
+    ] {
+        let recipe = catalog.recipe(id).unwrap();
+        assert!(indexed.contains(&id), "{id}");
+        assert_eq!(recipe.sources.len(), 1, "{id}");
+        assert!(
+            recipe.sources[0].starts_with("https://www.skrewballwhiskey.com/"),
+            "{id}"
+        );
+        assert!(
+            recipe.notes.iter().any(|note| note.contains("per part")),
+            "{id}"
+        );
+        assert!(recipe.ingredients.len() <= 6, "{id}");
+    }
+    assert_eq!(indexed.len(), 17);
+    assert!(
+        catalog
+            .fuzzy_recipes("Skrewball", catalog.recipes().len())
+            .iter()
+            .any(|r| r.id == "island-of-misfits")
+    );
+    assert!(
+        catalog
+            .recipe("peanut-butter-whiskey-sour")
+            .unwrap()
+            .sources
+            .is_empty()
+    );
+}
+
+/// Named products do not become equivalent aliases for their broader categories.
+#[test]
+fn brand_products_and_prepared_mixers_remain_distinct() {
+    let catalog = catalog();
+    let gold = catalog.recipe("skrewball-gold-rush").unwrap();
+    assert!(
+        gold.ingredients
+            .iter()
+            .any(|i| i.ingredient == "jeffersons-bourbon")
+    );
+    let generic =
+        Inventory::from_text("skrewball\nbourbon\nlemon-juice\nhoney-syrup\n", &catalog).unwrap();
+    assert!(!generic.can_make(gold));
+    let product = Inventory::from_text(
+        "skrewball\njeffersons-bourbon\nlemon-juice\nhoney-syrup\n",
+        &catalog,
+    )
+    .unwrap();
+    assert!(product.can_make(gold));
+    assert!(product.has_ingredient("bourbon"));
+    let milk = Inventory::from_text("milk\nheavy-cream\nbrewed-coffee\n", &catalog).unwrap();
+    for id in [
+        "half-and-half",
+        "whipped-cream",
+        "chocolate-milk",
+        "cold-brew-coffee",
+    ] {
+        assert!(!milk.has_ingredient(id), "{id}");
+    }
+    let manhattan = catalog.recipe("misfit-manhattan").unwrap();
+    assert_eq!(manhattan.ingredients[0].amount, "1.5");
+    assert_eq!(manhattan.ingredients[2].amount, "0.125");
+    let eggnog = catalog.recipe("skrewged").unwrap();
+    assert_eq!(eggnog.ingredients[1].amount, "3");
+    assert!(
+        eggnog
+            .notes
+            .iter()
+            .any(|note| note.contains("older holiday article"))
+    );
+}

@@ -1,0 +1,5 @@
+id = "half-and-half"
+name = "Half-and-half"
+aliases = ["half and half"]
+description = "A dairy mixture of milk and cream, lighter than heavy cream."
+notes = ["Kept distinct from milk, heavy cream, and whipped cream."]

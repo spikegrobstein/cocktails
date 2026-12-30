@@ -1,0 +1,15 @@
+id = "skrewball-azalea"
+name = "Skrewball Azalea"
+description = "Skrewball shaken with pineapple, lemon, and a small measure of grenadine."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/skrewball-azalea/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "The source's bar spoon of grenadine is represented as a level teaspoon. Lemon-wheel or cherry garnishes are omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "2", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "grenadine", amount = "1", unit = "tsp" },
+]
+instructions = [
+  "Shake all ingredients with ice.",
+  "Strain into a tall glass filled with fresh ice.",
+]

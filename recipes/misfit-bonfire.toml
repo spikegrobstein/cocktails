@@ -1,0 +1,14 @@
+id = "misfit-bonfire"
+name = "Misfit Bonfire"
+description = "Skrewball, cold-brew coffee, and chocolate milk on the rocks."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/misfit-bonfire/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "The optional roasted-marshmallow garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "cold-brew-coffee", amount = "1", unit = "fl_oz" },
+  { ingredient = "chocolate-milk", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice.",
+  "Serve over fresh ice.",
+]

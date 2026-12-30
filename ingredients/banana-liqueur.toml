@@ -1,0 +1,7 @@
+id = "banana-liqueur"
+name = "Banana liqueur"
+aliases = ["creme de banane"]
+parents = ["liqueur"]
+inventory_group = "booze"
+store_search = true
+description = "A sweet banana-flavored liqueur."

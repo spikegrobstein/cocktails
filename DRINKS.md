@@ -1,6 +1,6 @@
 # Drinks and ingredients
 
-Browse the 212 single-drink recipes and 161 ingredient definitions below. The
+Browse the 228 single-drink recipes and 170 ingredient definitions below. The
 human-readable TOML files in [`recipes/`](recipes/) and [`ingredients/`](ingredients/)
 are the source of truth. See [FORMAT.md](FORMAT.md) for editing conventions,
 [SOURCES.md](SOURCES.md) for provenance, and [README.md](README.md) for using Divebar.
@@ -246,6 +246,25 @@ are the source of truth. See [FORMAT.md](FORMAT.md) for editing conventions,
  * [Spanish Margarita 43](recipes/spanish-margarita-43.toml)
  * [Spritz 43](recipes/spritz-43.toml)
 
+### Skrewball website recipes
+
+ * [California Bulldog](recipes/california-bulldog.toml)
+ * [Island of Misfits](recipes/island-of-misfits.toml)
+ * [Misfit Bonfire](recipes/misfit-bonfire.toml)
+ * [Misfit Manhattan](recipes/misfit-manhattan.toml)
+ * [Nutty Russian](recipes/nutty-russian.toml)
+ * [Peanut Butter & Jealous](recipes/peanut-butter-and-jealous.toml)
+ * [Peanut Butter Espresso Martini](recipes/peanut-butter-espresso-martini.toml)
+ * [Skrewball Azalea](recipes/skrewball-azalea.toml)
+ * [Skrewball Gold Rush](recipes/skrewball-gold-rush.toml)
+ * [Skrewball Pineapple Margarita](recipes/skrewball-pineapple-margarita.toml)
+ * [Skrewed Up Irish Coffee](recipes/skrewed-up-irish-coffee.toml)
+ * [Skrewged](recipes/skrewged.toml)
+ * [Tea Off Palmer](recipes/tea-off-palmer.toml)
+ * [The Flurry](recipes/the-flurry.toml)
+ * [The King](recipes/the-king.toml)
+ * [The Skrew-Dolph](recipes/the-skrew-dolph.toml)
+
 ## Ingredients
 
 Definitions include display names, aliases, categories, substitution notes, and
@@ -266,6 +285,7 @@ consult each definition for its exact meaning.
  * [Apple schnapps](ingredients/apple-schnapps.toml)
  * [Apricot liqueur](ingredients/apricot-liqueur.toml)
  * [Aromatic bitters](ingredients/aromatic-bitters.toml)
+ * [Banana liqueur](ingredients/banana-liqueur.toml)
  * [Basil](ingredients/basil.toml)
  * [Bénédictine](ingredients/benedictine.toml)
  * [Blue curaçao](ingredients/blue-curacao.toml)
@@ -281,6 +301,7 @@ consult each definition for its exact meaning.
  * [Chamomile honey syrup](ingredients/chamomile-honey-syrup.toml)
  * [Champagne](ingredients/champagne.toml)
  * [Cherry liqueur](ingredients/cherry-liqueur.toml)
+ * [Chocolate milk](ingredients/chocolate-milk.toml)
  * [Cinnamon stick](ingredients/cinnamon-stick.toml)
  * [Clove](ingredients/clove.toml)
  * [Club soda](ingredients/club-soda.toml)
@@ -309,6 +330,7 @@ consult each definition for its exact meaning.
  * [Dry white wine](ingredients/dry-white-wine.toml)
  * [Egg white](ingredients/egg-white.toml)
  * [Egg yolk](ingredients/egg-yolk.toml)
+ * [Eggnog](ingredients/eggnog.toml)
  * [Elderflower cordial](ingredients/elderflower-cordial.toml)
  * [Elderflower liqueur](ingredients/elderflower-liqueur.toml)
  * [Espresso](ingredients/espresso.toml)
@@ -330,13 +352,18 @@ consult each definition for its exact meaning.
  * [Green crème de menthe](ingredients/green-creme-de-menthe.toml)
  * [Grenadine](ingredients/grenadine.toml)
  * [Hard cider](ingredients/hard-cider.toml)
+ * [Half-and-half](ingredients/half-and-half.toml)
  * [Heavy cream](ingredients/heavy-cream.toml)
  * [Heering Cherry Liqueur](ingredients/heering-cherry-liqueur.toml)
  * [Honey](ingredients/honey.toml)
  * [Honey syrup](ingredients/honey-syrup.toml)
+ * [Hot chocolate](ingredients/hot-chocolate.toml)
+ * [Iced tea](ingredients/iced-tea.toml)
  * [Irish cream liqueur](ingredients/irish-cream.toml)
  * [Irish whiskey](ingredients/irish-whiskey.toml)
  * [Jamaican rum](ingredients/jamaican-rum.toml)
+ * [Jefferson's Bourbon](ingredients/jeffersons-bourbon.toml)
+ * [Jefferson's Rye Whiskey](ingredients/jeffersons-rye.toml)
  * [Kahlúa](ingredients/kahlua.toml)
  * [Lager](ingredients/lager.toml)
  * [Lemon](ingredients/lemon.toml)
@@ -406,6 +433,7 @@ consult each definition for its exact meaning.
  * [Vodka](ingredients/vodka.toml)
  * [Water](ingredients/water.toml)
  * [Whiskey](ingredients/whiskey.toml)
+ * [Whipped cream](ingredients/whipped-cream.toml)
  * [White crème de cacao](ingredients/white-creme-de-cacao.toml)
  * [White crème de menthe](ingredients/white-creme-de-menthe.toml)
  * [White peach purée](ingredients/white-peach-puree.toml)

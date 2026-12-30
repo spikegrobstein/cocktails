@@ -1,0 +1,15 @@
+id = "skrewball-gold-rush"
+name = "Skrewball Gold Rush"
+description = "Skrewball and bourbon shaken with lemon and equal-parts honey syrup."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/skrewball-gold-rush/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "Uses the individual recipe page's 2.25 parts Skrewball and named Jefferson's Bourbon, not the smaller Skrewball pour in older versions.", "Honey water means equal parts honey and water, matching this catalog's honey syrup. The lemon-twist garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "2.25", unit = "fl_oz" },
+  { ingredient = "jeffersons-bourbon", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "honey-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients vigorously with ice.",
+  "Strain into a coupe.",
+]

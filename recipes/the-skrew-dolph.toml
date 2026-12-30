@@ -1,0 +1,13 @@
+id = "the-skrew-dolph"
+name = "The Skrew-Dolph"
+description = "A hot chocolate drink spiked with Skrewball."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/the-skrew-dolph/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "Optional whipped cream, marshmallows, and the peppermint-schnapps variation are omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "hot-chocolate", amount = "4.5", unit = "fl_oz" },
+]
+instructions = [
+  "Add Skrewball and prepared hot chocolate to a heatproof mug.",
+  "Stir to combine.",
+]

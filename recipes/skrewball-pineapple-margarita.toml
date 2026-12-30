@@ -1,0 +1,15 @@
+id = "skrewball-pineapple-margarita"
+name = "Skrewball Pineapple Margarita"
+description = "Skrewball and tequila with sour mix and pineapple juice."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/skrewball-pineapple-margarita/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "Uses the individual recipe page's 2.25 parts Skrewball; the brand's older Cinco de Mayo article lists 1.25 oz instead.", "The glass is intentionally unsalted, as specified by the source. Decorative pineapple and lime garnishes are omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "2.25", unit = "fl_oz" },
+  { ingredient = "tequila", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "sour-mix", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "2", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice.",
+  "Pour into an unsalted margarita glass.",
+]

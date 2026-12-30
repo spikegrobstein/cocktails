@@ -1,0 +1,8 @@
+id = "whipped-cream"
+name = "Whipped cream"
+description = "Cream whipped to a soft, spoonable topping."
+instructions = [
+  "Whisk cold heavy cream until it holds soft peaks.",
+  "Keep refrigerated until needed.",
+]
+notes = ["Prepared whipped cream is distinct from liquid heavy cream; preparation instructions do not imply inventory availability."]

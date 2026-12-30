@@ -1,0 +1,14 @@
+id = "misfit-manhattan"
+name = "Misfit Manhattan"
+description = "A stirred Skrewball, rye, and amaro cocktail without vermouth."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/misfit-manhattan/"]
+notes = ["Source parts are normalized to 0.5 fl oz per part for one drink, retaining the individual page's 3:1:0.25 ratio.", "Jefferson's Rye Whiskey is retained as specified. Cherry and orange-twist garnishes are omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "jeffersons-rye", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "amaro", amount = "0.125", unit = "fl_oz" },
+]
+instructions = [
+  "Stir all ingredients with ice until chilled.",
+  "Strain into a cocktail glass, or pour into a rocks glass over fresh ice.",
+]

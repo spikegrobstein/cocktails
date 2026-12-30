@@ -1,0 +1,14 @@
+id = "peanut-butter-espresso-martini"
+name = "Peanut Butter Espresso Martini"
+description = "Skrewball shaken with coffee liqueur and freshly brewed espresso."
+sources = ["https://www.skrewballwhiskey.com/en/recipes/peanut-butter-espresso-martini/"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "Uses the individual recipe page's 2.5 parts Skrewball, not the 1.5 oz pour in the brand's older fall-cocktail article. The coffee-bean garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "2.5", unit = "fl_oz" },
+  { ingredient = "coffee-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "espresso", amount = "1.5", unit = "fl_oz", preparation = "freshly brewed" },
+]
+instructions = [
+  "Shake all ingredients with ice until cold.",
+  "Strain into a chilled martini glass.",
+]

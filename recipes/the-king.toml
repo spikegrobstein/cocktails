@@ -1,0 +1,14 @@
+id = "the-king"
+name = "The King"
+description = "Skrewball with banana liqueur and Irish cream."
+sources = ["https://www.skrewballwhiskey.com/recipes/the-king"]
+notes = ["Source parts are normalized to 1 fl oz per part for one drink.", "The decorative dried-banana-chip garnish is omitted."]
+ingredients = [
+  { ingredient = "skrewball", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "banana-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "irish-cream", amount = "0.25", unit = "fl_oz" },
+]
+instructions = [
+  "Stir all ingredients with ice in a mixing glass.",
+  "Pour over fresh ice.",
+]

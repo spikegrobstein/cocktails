@@ -1,0 +1,8 @@
+id = "jeffersons-bourbon"
+name = "Jefferson's Bourbon"
+aliases = ["Jefferson’s Bourbon"]
+parents = ["bourbon"]
+inventory_group = "booze"
+store_search = true
+description = "The Jefferson's bourbon specified in Skrewball's Gold Rush recipe."
+notes = ["The source does not name a particular release; no age or proof is assumed."]
