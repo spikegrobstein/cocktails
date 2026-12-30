@@ -3,6 +3,7 @@
 use divebar::{Ingredient, Recipe, ValidationIssue};
 use serde::Serialize;
 
+use super::colorscheme_listing::ColorschemeListing;
 use super::ingredient_listing::IngredientListing;
 use super::similar_drink::SimilarDrink;
 
@@ -10,6 +11,12 @@ use super::similar_drink::SimilarDrink;
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub(crate) enum Response<'a> {
+    /// Built-in theme choices, independent of recipe/ingredient data.
+    Colorschemes {
+        /// Registered scheme names and variant labels in alphabetical order.
+        colorschemes: Vec<ColorschemeListing>,
+    },
+
     /// An ingredient listing or search result, including an empty result set.
     Ingredients {
         /// Matching ingredient records in deterministic order.

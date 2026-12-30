@@ -14,6 +14,22 @@ mod tests;
 /// Render one command response without ANSI; pretty mode permits Unicode histogram bars.
 pub(super) fn render(response: &Response<'_>, catalog: &Catalog, pretty: bool) -> String {
     match response {
+        Response::Colorschemes { colorschemes } => {
+            let mut lines = vec![format!("Colorschemes ({})", colorschemes.len())];
+            lines.extend(colorschemes.iter().map(|scheme| {
+                format!(
+                    "{} — {}{}",
+                    scheme.name,
+                    scheme.display_name,
+                    if scheme.is_default { " (default)" } else { "" }
+                )
+            }));
+            lines.extend([
+                "".into(),
+                "Select a name or local TOML file with --colorscheme.".into(),
+            ]);
+            lines.join("\n")
+        }
         Response::Ingredients {
             ingredients,
             histogram,

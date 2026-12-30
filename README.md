@@ -287,6 +287,7 @@ Public API documentation is required by the crate's `deny(missing_docs)` lint. T
 ```text
 divebar
 ├── interactive                         keyboard browser; default without a subcommand
+├── colorschemes                        aliases: colorscheme, color — list built-in palettes
 ├── ingredients                         alias: ingredient
 │   ├── list                            alias: ls — list known ingredients
 │   ├── search <QUERY>                  search names, aliases, and descriptions

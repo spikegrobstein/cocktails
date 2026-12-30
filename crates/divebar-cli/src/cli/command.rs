@@ -10,6 +10,10 @@ pub(crate) enum Command {
     /// Open the keyboard-driven ingredient and recipe browser (default).
     Interactive,
 
+    /// List known built-in colorschemes without loading a catalog.
+    #[command(visible_aliases = ["colorscheme", "color"])]
+    Colorschemes,
+
     /// List, search, and inspect ingredient definitions.
     #[command(visible_alias = "ingredient")]
     Ingredients(Ingredients),

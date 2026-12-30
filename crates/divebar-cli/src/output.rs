@@ -9,6 +9,9 @@ use response::Response;
 /// User-selectable output formats.
 pub(crate) mod format;
 
+/// Serializable built-in colorscheme summaries.
+pub(crate) mod colorscheme_listing;
+
 /// Ingredient listing records with optional recipe-use counts.
 pub(crate) mod ingredient_listing;
 

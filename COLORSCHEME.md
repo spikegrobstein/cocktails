@@ -16,10 +16,18 @@ They are valid examples of the public plugin format.
 ## Selecting a scheme
 
 ```sh
+divebar colorschemes
+divebar colorscheme --output json
+divebar color --output plain
 divebar --colorscheme tokyonight
 divebar interactive --colorscheme catppuccin
 divebar --colorscheme ./my-theme.toml --color-depth truecolor
 ```
+
+`colorschemes` (aliases `colorscheme` and `color`) lists registered built-ins in
+alphabetical order, marks the default, and supports pretty/plain/JSON/TOML output.
+It does not require catalog or inventory files. Explicit local theme files are
+not automatically discovered or included in this list.
 
 `--colorscheme NAME_OR_PATH` defaults to `tokyonight`; `DIVEBAR_COLORSCHEME`
 provides an environment default. Explicit CLI values win. Built-in names are

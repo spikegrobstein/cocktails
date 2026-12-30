@@ -22,6 +22,13 @@ pub struct Colorscheme {
 }
 
 impl Colorscheme {
+    /// Registered built-in selection names in alphabetical order.
+    ///
+    /// Explicit file plugins are not scanned or installed into a global registry.
+    pub fn builtin_names() -> &'static [&'static str] {
+        &["catppuccin", "tokyonight"]
+    }
+
     /// Tokyo Night's dark Night palette, the default built-in scheme.
     pub fn tokyonight() -> Self {
         Self::from_toml(include_str!("../colorschemes/tokyonight.toml"))

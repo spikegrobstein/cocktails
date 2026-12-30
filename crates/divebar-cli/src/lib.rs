@@ -50,23 +50,27 @@ fn execute(mut cli: cli::Cli) -> Result<ExitCode> {
         .command
         .take()
         .unwrap_or(cli::command::Command::Interactive);
-    let validating = matches!(command, cli::command::Command::Validate);
+    let catalog_free = matches!(
+        command,
+        cli::command::Command::Validate | cli::command::Command::Colorschemes
+    );
 
-    // Validation reports render without ingredient-name lookups, so they need no
-    // partially loaded catalog. Other commands keep strict, fail-fast loading.
-    let catalog = if validating {
+    // Validation and theme listing need no ingredient-name lookups or inventory.
+    // Browsing commands retain strict, fail-fast catalog loading.
+    let catalog = if catalog_free {
         Catalog::new(Vec::new(), Vec::new())?
     } else {
         Catalog::from_directories(&cli.ingredients_dir, &cli.recipes_dir)?
     };
 
-    let inventory = if validating {
+    let inventory = if catalog_free {
         None
     } else {
         cli::inventory::load(&cli, &catalog)?
     };
 
     let response = match command {
+        cli::command::Command::Colorschemes => cli::colorschemes::run(),
         cli::command::Command::Interactive => {
             let scheme = divebar_tui::Colorscheme::load(&cli.colorscheme)?;
             let depth = cli

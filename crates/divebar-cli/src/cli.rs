@@ -15,6 +15,9 @@ pub(crate) mod color_mode;
 /// Top-level subcommand variants.
 pub(crate) mod command;
 
+/// Registered interactive colorscheme listing.
+pub(crate) mod colorschemes;
+
 /// Ingredient listing, text search, details, and recipe lookup.
 mod ingredients;
 
