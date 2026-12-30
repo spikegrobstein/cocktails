@@ -134,3 +134,26 @@ fn selected_links_are_revealed_and_inverted() {
         }
     }
 }
+
+/// Horizontal vim aliases act exactly like arrows without appearing in the footer.
+#[test]
+fn horizontal_vim_navigation_and_search_text() {
+    let mut app = app();
+    ingredient(&mut app, "gin");
+    key(&mut app, KeyCode::Char('l'));
+    assert_eq!(app.mode(), Mode::IngredientRecipes);
+    key(&mut app, KeyCode::Char('h'));
+    assert_eq!(app.mode(), Mode::Ingredients);
+
+    key(&mut app, KeyCode::Tab);
+    key(&mut app, KeyCode::Char('h'));
+    key(&mut app, KeyCode::Char('l'));
+    assert_eq!(app.mode(), Mode::IngredientRecipes);
+
+    key(&mut app, KeyCode::Char('/'));
+    for character in "hl".chars() {
+        key(&mut app, KeyCode::Char(character));
+    }
+    assert_eq!(app.query(), "hl");
+    assert_eq!(app.mode(), Mode::IngredientRecipes);
+}

@@ -77,7 +77,7 @@ impl App {
                 KeyCode::Enter if key.kind == KeyEventKind::Press => self.follow_link(),
                 KeyCode::PageDown => self.scroll_by(10),
                 KeyCode::PageUp => self.scroll_by(-10),
-                KeyCode::Esc | KeyCode::Left => self.details_active = false,
+                KeyCode::Esc | KeyCode::Left | KeyCode::Char('h') => self.details_active = false,
                 _ => {}
             }
             return;
@@ -112,12 +112,14 @@ impl App {
                 self.refresh();
                 self.reset_details();
             }
-            KeyCode::Char('r') | KeyCode::Right if self.mode == Mode::Ingredients => {
+            KeyCode::Char('r' | 'l') | KeyCode::Right if self.mode == Mode::Ingredients => {
                 self.open_drill()
             }
             KeyCode::Enter if self.mode == Mode::Ingredients => self.open_drill(),
             KeyCode::Enter => self.open_recipe(),
-            KeyCode::Esc | KeyCode::Left if self.mode == Mode::IngredientRecipes => {
+            KeyCode::Esc | KeyCode::Left | KeyCode::Char('h')
+                if self.mode == Mode::IngredientRecipes =>
+            {
                 self.switch_mode(Mode::Ingredients);
             }
             KeyCode::Esc => {

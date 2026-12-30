@@ -593,6 +593,21 @@ mod tests {
         );
     }
 
+    /// Vim aliases work silently; legends advertise the primary, discoverable keys.
+    #[test]
+    fn legends_do_not_advertise_vim_aliases() {
+        let mut app = App::new(divebar::Catalog::new(vec![], vec![]).unwrap(), None, false);
+        for mode in [Mode::Ingredients, Mode::IngredientRecipes, Mode::Recipes] {
+            app.mode = mode;
+            for compact in [false, true] {
+                let text = legend_items(&app, compact).join(" · ");
+                for alias in ["j/k", "h/l", "Ctrl+j", "Ctrl+k", "Ctrl+h", "Ctrl+l"] {
+                    assert!(!text.contains(alias), "{text}");
+                }
+            }
+        }
+    }
+
     /// Every continuation keeps emphasis; wrapping does not lose text or line count.
     #[test]
     fn detail_wrapping_preserves_style() {
