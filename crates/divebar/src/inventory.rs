@@ -3,7 +3,6 @@
 use std::{
     collections::{BTreeSet, HashSet},
     fs,
-    io::{self, Write},
     path::Path,
 };
 
@@ -150,54 +149,7 @@ impl Inventory {
     /// Returns [`CatalogError::Write`] for invalid paths, unsafe targets, missing
     /// parent directories, existing targets without authorization, or I/O failures.
     pub fn write_file(&self, path: impl AsRef<Path>, replace: bool) -> Result<(), CatalogError> {
-        let path = path.as_ref();
-        let write_error = |source| CatalogError::Write {
-            path: path.to_owned(),
-            source,
-        };
-        if path.file_name().is_none() {
-            return Err(write_error(io::Error::new(
-                io::ErrorKind::InvalidInput,
-                "inventory target must name a file",
-            )));
-        }
-        match fs::symlink_metadata(path) {
-            Ok(metadata) if !metadata.is_file() => {
-                return Err(write_error(io::Error::new(
-                    io::ErrorKind::InvalidInput,
-                    "inventory target must be a regular file, not a symlink or directory",
-                )));
-            }
-            Ok(_) if !replace => {
-                return Err(write_error(io::Error::new(
-                    io::ErrorKind::AlreadyExists,
-                    "inventory target already exists",
-                )));
-            }
-            Ok(_) => {}
-            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
-            Err(error) => return Err(write_error(error)),
-        }
-
-        let parent = path
-            .parent()
-            .filter(|path| !path.as_os_str().is_empty())
-            .unwrap_or(Path::new("."));
-        let mut temporary = tempfile::NamedTempFile::new_in(parent).map_err(write_error)?;
-        temporary
-            .write_all(self.to_text().as_bytes())
-            .map_err(write_error)?;
-        temporary.as_file().sync_all().map_err(write_error)?;
-        if replace {
-            temporary
-                .persist(path)
-                .map_err(|error| write_error(error.error))?;
-        } else {
-            temporary
-                .persist_noclobber(path)
-                .map_err(|error| write_error(error.error))?;
-        }
-        Ok(())
+        crate::inventory_file::write_text(path.as_ref(), &self.to_text(), replace)
     }
 
     /// Whether an on-hand item satisfies this exact ID or broader category requirement.

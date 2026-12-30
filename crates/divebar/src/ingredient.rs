@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Retailer, StoreLink, Substitution};
+use crate::{InventoryGroup, Retailer, StoreLink, Substitution};
 
 /// An ingredient, branded product, or category from `ingredients/*.toml`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -45,6 +45,10 @@ pub struct Ingredient {
     /// Curated direct product links, offered even when generic store searching is disabled.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub store_links: Vec<StoreLink>,
+
+    /// Curated inventory-browser group; defaults to extras and does not affect availability.
+    #[serde(default, skip_serializing_if = "InventoryGroup::is_extra")]
+    pub inventory_group: InventoryGroup,
 }
 
 impl Ingredient {

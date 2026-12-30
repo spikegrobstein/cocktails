@@ -44,6 +44,18 @@ mod ingredient;
 /// Optional on-hand supplies and directional category-aware availability matching.
 mod inventory;
 
+/// Editable active/partial stock and comment preservation.
+mod inventory_draft;
+
+/// Shared atomic inventory text writing.
+mod inventory_file;
+
+/// Exact ingredient stock states.
+mod stock_state;
+
+/// Human-curated inventory display groups.
+mod inventory_group;
+
 /// Ingredient resolution, text search, and fuzzy recipe-name queries.
 mod query;
 
@@ -81,10 +93,13 @@ pub use catalog::Catalog;
 pub use catalog_error::CatalogError;
 pub use ingredient::Ingredient;
 pub use inventory::Inventory;
+pub use inventory_draft::InventoryDraft;
+pub use inventory_group::InventoryGroup;
 pub use recipe::Recipe;
 pub use recipe_ingredient::RecipeIngredient;
 pub use retailer::Retailer;
 pub use similar_recipe::SimilarRecipe;
+pub use stock_state::StockState;
 pub use store_link::StoreLink;
 pub use substitution::Substitution;
 pub use validation_issue::ValidationIssue;

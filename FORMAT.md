@@ -84,6 +84,7 @@ substitutions = [
 | `notes` | Optional array of strings | Usage advice and cautions |
 | `substitutions` | Optional array of records | Directed, contextual alternatives; each record has `ingredient` and `notes` |
 | `instructions` | Optional array of strings | Ordered steps for preparing the ingredient itself |
+| `inventory_group` | Optional `"booze"` or `"extra"` | Curated inventory-browser grouping; defaults to `"extra"` and is not inferred from store-search flags or stock |
 
 Omit unused optional fields. A prepared ingredient such as simple syrup or honey syrup can include its own instructions, independent of any cocktail recipe. These instructions describe ingredient preparation, not a one-drink serving; use explicit ratios and units in the text.
 
@@ -113,5 +114,11 @@ The `divebar` crate loads both directories with `Catalog::from_directory(root)` 
 `Inventory.txt` is a separate local input, not a TOML entity and not part of the catalog's source of truth. Each nonblank, non-comment line is one exact canonical ingredient ID. Lines starting with `#` after whitespace are comments; duplicates are ignored. Display names and aliases are not accepted as inventory identifiers.
 
 `Inventory` validates references and precomputes the parent categories that on-hand products satisfy. `can_make(recipe)` requires every ingredient or explicit alternative to be available. Parent matching is directional and does not follow substitutions. These files do not imply quantities, stock consumption, or automatic ingredient preparation.
+
+For editing, `InventoryDraft` recognizes an exact known ID alone after `#` as a
+partial selection (for example, `# gin`). All other comment lines are preserved
+as notes. Active entries win over duplicate partial entries. Saving retains
+notes first, then writes sorted active/partial IDs. Partial entries remain
+comments and never satisfy recipe availability.
 
 The CLI discovers `Inventory.txt` in the current working directory, independently of recipe and ingredient paths; its flags/environment can override or disable that file. Catalog validation never depends on inventory.
