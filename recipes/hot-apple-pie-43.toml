@@ -1,0 +1,15 @@
+id = "hot-apple-pie-43"
+name = "Hot Apple Pie 43"
+description = "Warm apple juice infused with cinnamon and finished with Licor 43."
+sources = ["https://licor43.com/cocktails/hot-apple-pie-43/"]
+notes = ["Uses the source's metric 50 ml to 150 ml ratio, scaled to 1.5 fl oz to 4.5 fl oz; its conflicting ounce labels are not followed.", "Optional whipped-cream and ground-cinnamon garnishes are omitted."]
+ingredients = [
+  { ingredient = "licor-43", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "apple-juice", amount = "4.5", unit = "fl_oz" },
+  { ingredient = "cinnamon-stick", amount = "1", unit = "piece" },
+]
+instructions = [
+  "Warm the apple juice with the cinnamon stick.",
+  "Remove from the heat and stir in Licor 43.",
+  "Remove the cinnamon stick and pour into a heatproof glass.",
+]

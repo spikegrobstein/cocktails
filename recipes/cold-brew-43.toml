@@ -1,0 +1,13 @@
+id = "cold-brew-43"
+name = "Cold Brew 43"
+description = "Cold-brew coffee sweetened with Licor 43."
+sources = ["https://licor43.com/cocktails/cold-brew-43/"]
+notes = ["The source's 50 ml to 150 ml ratio is scaled to 1.5 fl oz to 4.5 fl oz for one drink."]
+ingredients = [
+  { ingredient = "licor-43", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "cold-brew-coffee", amount = "4.5", unit = "fl_oz" },
+]
+instructions = [
+  "Pour Licor 43 into an ice-filled glass.",
+  "Add the cold-brew coffee and stir.",
+]

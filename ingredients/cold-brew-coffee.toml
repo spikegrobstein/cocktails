@@ -1,0 +1,5 @@
+id = "cold-brew-coffee"
+name = "Cold-brew coffee"
+aliases = ["cold brew"]
+description = "Cold-extracted coffee diluted to drinking strength, not undiluted concentrate."
+notes = ["Not identical to espresso or hot-brewed coffee chilled afterward."]

@@ -1,0 +1,15 @@
+id = "ibiza-43-spritz"
+name = "Ibiza 43 Spritz"
+description = "Licor 43, fresh lime juice, and grapefruit lemonade over ice."
+sources = ["https://licor43.com/cocktails/ibiza-43/"]
+notes = ["Source measures of 40 ml Licor 43, 20 ml lime juice, and 100 ml grapefruit lemonade are rounded to practical ounce measures.", "The decorative grapefruit slice is omitted; the grapefruit lemonade mixer is retained rather than replaced with juice."]
+ingredients = [
+  { ingredient = "licor-43", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "grapefruit-lemonade", amount = "3.5", unit = "fl_oz" },
+]
+instructions = [
+  "Fill a glass with ice.",
+  "Add Licor 43 and lime juice, then pour in the grapefruit lemonade.",
+  "Stir briefly.",
+]

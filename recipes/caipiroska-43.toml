@@ -1,0 +1,16 @@
+id = "caipiroska-43"
+name = "Caipiroska 43"
+description = "Muddled lime and sugar with vodka and Licor 43."
+sources = ["https://licor43.com/cocktails/caipiroska-43/"]
+notes = ["Source measures of 30 ml Licor 43 and 20 ml vodka are rounded to 1 fl oz and 0.75 fl oz.", "White cane sugar implements the source's cane sugar; the extra lime garnish is omitted."]
+ingredients = [
+  { ingredient = "licor-43", amount = "1", unit = "fl_oz" },
+  { ingredient = "vodka", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lime", amount = "0.5", unit = "piece", preparation = "cut into segments" },
+  { ingredient = "white-sugar", amount = "1", unit = "tsp" },
+]
+instructions = [
+  "Muddle the lime segments and sugar in a glass to release the juice.",
+  "Add crushed ice, Licor 43, and vodka.",
+  "Stir thoroughly and mound more crushed ice on top.",
+]

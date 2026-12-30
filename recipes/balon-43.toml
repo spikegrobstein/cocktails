@@ -1,0 +1,15 @@
+id = "balon-43"
+name = "Balon 43"
+description = "A sparkling-water highball with Licor 43 and lemon."
+sources = ["https://licor43.com/cocktails/balon-43/"]
+notes = ["Source measures of 35 ml Licor 43 and 100 ml sparkling water are rounded to ounce measures; the half lemon is retained.", "Optional lemon and orange garnishes are omitted."]
+ingredients = [
+  { ingredient = "licor-43", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "sparkling-mineral-water", amount = "3.5", unit = "fl_oz" },
+  { ingredient = "lemon", amount = "0.5", unit = "piece", preparation = "juiced" },
+]
+instructions = [
+  "Fill a glass with ice.",
+  "Add sparkling water, the juice from the half lemon, and Licor 43.",
+  "Stir briefly to combine.",
+]

@@ -2,7 +2,7 @@
 
 An everyday recipe box, biased toward the kinds of bottles we tend to keep around—not a record of what's currently on hand.
 
-200 cocktails, each serving one and using no more than six ingredients, excluding ice. House-style drinks and ingredient adaptations are identified in their recipe notes. See [SOURCES.md](SOURCES.md) for provenance and the distinction between references and exact specifications.
+212 cocktails, each serving one and using no more than six ingredients, excluding ice. House-style drinks and ingredient adaptations are identified in their recipe notes. See [SOURCES.md](SOURCES.md) for provenance and the distinction between references and exact specifications.
 
 Recipes live in [`recipes/`](recipes/) as human-readable TOML files. See [FORMAT.md](FORMAT.md) for the data format and editing conventions.
 

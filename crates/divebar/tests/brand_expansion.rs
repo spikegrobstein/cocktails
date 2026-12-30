@@ -1,0 +1,76 @@
+//! Brand-source additions retain provenance, canonical ingredients, and useful search behavior.
+
+use std::path::Path;
+
+use divebar::{Catalog, Inventory};
+
+/// Load the checked-in catalog without any private inventory file.
+fn catalog() -> Catalog {
+    Catalog::from_directory(Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")).unwrap()
+}
+
+/// Each new Licor 43 drink keeps its individual source and adaptation notes.
+#[test]
+fn licor_43_recipes_are_sourced_and_discoverable() {
+    let catalog = catalog();
+    let indexed: Vec<_> = catalog
+        .recipes_by_ingredient("licor-43")
+        .map(|r| r.id.as_str())
+        .collect();
+    for id in [
+        "balon-43",
+        "blanco-43",
+        "caipiroska-43",
+        "cold-brew-43",
+        "espresso-43",
+        "ginger-43",
+        "hot-apple-pie-43",
+        "ibiza-43-spritz",
+        "maracuya-43",
+        "pink-panther-43",
+        "spanish-margarita-43",
+        "spritz-43",
+    ] {
+        let recipe = catalog.recipe(id).unwrap();
+        assert!(indexed.contains(&id), "{id}");
+        assert_eq!(recipe.sources.len(), 1, "{id}");
+        assert!(
+            recipe.sources[0].starts_with("https://licor43.com/cocktails/"),
+            "{id}"
+        );
+        assert!(!recipe.notes.is_empty(), "{id}");
+        assert!(recipe.ingredients.len() <= 6, "{id}");
+    }
+    assert!(
+        catalog
+            .fuzzy_recipes("Licor 43", catalog.recipes().len())
+            .iter()
+            .any(|r| r.id == "cold-brew-43")
+    );
+    assert!(catalog.recipe("licor-43-sour").unwrap().sources.is_empty());
+    assert_eq!(
+        catalog.recipe("licor-43-sour").unwrap().ingredients.len(),
+        3
+    );
+}
+
+/// Related mixers are not interchangeable identities, and products satisfy wine categories.
+#[test]
+fn mixers_and_sparkling_wine_keep_directional_availability() {
+    let catalog = catalog();
+    let juice = Inventory::from_text("licor-43\npassion-fruit-puree\n", &catalog).unwrap();
+    assert!(!juice.can_make(catalog.recipe("maracuya-43").unwrap()));
+    let juice = Inventory::from_text("licor-43\npassion-fruit-juice\n", &catalog).unwrap();
+    assert!(juice.can_make(catalog.recipe("maracuya-43").unwrap()));
+    let products = Inventory::from_text("champagne\nprosecco\n", &catalog).unwrap();
+    assert!(products.has_ingredient("sparkling-wine"));
+    let category = Inventory::from_text("sparkling-wine\n", &catalog).unwrap();
+    assert!(!category.has_ingredient("champagne"));
+    assert!(!category.has_ingredient("prosecco"));
+    let hot = catalog.recipe("hot-apple-pie-43").unwrap();
+    assert!(
+        hot.notes
+            .iter()
+            .any(|note| note.contains("conflicting ounce"))
+    );
+}

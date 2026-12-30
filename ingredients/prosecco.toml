@@ -2,4 +2,5 @@ id = "prosecco"
 store_search = true
 inventory_group = "booze"
 name = "Prosecco"
+parents = ["sparkling-wine"]
 description = "An Italian sparkling wine; a dry style is a useful starting point for spritzes."

@@ -27,8 +27,8 @@ fn valid_collection_has_no_errors() {
     let report = validate(&root);
 
     assert!(report.is_valid(), "{:?}", report.errors);
-    assert_eq!(report.recipes, 200);
-    assert_eq!(report.ingredients, 154);
+    assert_eq!(report.recipes, 212);
+    assert_eq!(report.ingredients, 161);
     assert!(report.clone().errors.is_empty());
 }
 

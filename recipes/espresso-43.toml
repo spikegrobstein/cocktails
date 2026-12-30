@@ -1,0 +1,14 @@
+id = "espresso-43"
+name = "Espresso 43"
+description = "Espresso, Licor 43, and vodka shaken together."
+sources = ["https://licor43.com/cocktails/espresso-43/"]
+notes = ["Source measures of 40 ml espresso and 30 ml each spirit are rounded to practical ounce measures, not exact conversions."]
+ingredients = [
+  { ingredient = "espresso", amount = "1.25", unit = "fl_oz", preparation = "freshly brewed" },
+  { ingredient = "licor-43", amount = "1", unit = "fl_oz" },
+  { ingredient = "vodka", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Add the espresso, Licor 43, and vodka to a shaker with ice.",
+  "Shake until cold and double-strain into a glass.",
+]

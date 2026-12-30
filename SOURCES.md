@@ -39,3 +39,20 @@ This is a practical home recipe collection, not a claim to reproduce every offic
 * Recipes with uncooked egg specify pasteurized egg.
 
 Source websites can change. Tests validate local source metadata and recipe data offline; they do not make network requests on every run. A source URL is an attribution/reference, not a license to redistribute an entire article or its imagery.
+
+## Licor 43 website expansion
+
+On **2026-12-30**, 12 drinks were added from individual recipe pages in the
+[official Licor 43 cocktail collection](https://licor43.com/cocktails/).
+Each new recipe cites its specific page; instructions and descriptions are
+written in our own words. Existing house recipes, including Licor 43 Sour and
+Carajillo, were not overwritten.
+
+Metric volumes are rounded to practical ounce measures or proportionally scaled
+for one drink, as stated in each recipe's notes. Some pages have inconsistent
+metric, ounce, or parts labels: the notes identify the metric basis used,
+particularly for Hot Apple Pie 43 and Spanish Margarita 43. Half-fruit measures
+remain half fruits to be juiced rather than guessed juice volumes. Decorative
+garnishes are generally omitted. Juice, puree, syrup, and liqueur stay distinct
+ingredient identities. Sparkling wine is a category, not an alias for Champagne
+or Prosecco.

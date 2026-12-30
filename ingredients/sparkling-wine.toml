@@ -1,0 +1,5 @@
+id = "sparkling-wine"
+name = "Sparkling wine"
+inventory_group = "booze"
+store_search = true
+description = "The broad category of sparkling wine, including Champagne and Prosecco."

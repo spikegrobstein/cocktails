@@ -1,0 +1,15 @@
+id = "spanish-margarita-43"
+name = "Spanish Margarita 43"
+description = "A tequila-and-lime margarita sweetened with Licor 43."
+sources = ["https://licor43.com/cocktails/spanish-margarita-43/"]
+notes = ["The source's unequal metric measures, 35 ml Licor 43 and 40 ml tequila, are each rounded to 1.25 fl oz; this is an adaptation, not an exact conversion.", "Uses the optional dash of orange bitters. The source's conflicting lemon/lime garnish descriptions are omitted."]
+ingredients = [
+  { ingredient = "licor-43", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "tequila", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "lime", amount = "0.5", unit = "piece", preparation = "juiced" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = [
+  "Shake Licor 43, tequila, the juice from the half lime, and orange bitters with ice.",
+  "Strain into a glass.",
+]
