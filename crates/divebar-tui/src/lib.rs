@@ -44,6 +44,9 @@ mod detail_target;
 /// Wrapping detail-link focus.
 mod link_cursor;
 
+/// Centered recent-visit chooser.
+mod recent_modal;
+
 /// Search rollback information.
 mod search_session;
 

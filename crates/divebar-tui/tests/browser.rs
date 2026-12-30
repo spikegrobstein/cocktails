@@ -13,6 +13,10 @@ use ratatui::{
 #[path = "browser/links.rs"]
 mod links;
 
+/// Centered recent-item chooser and its independent navigation semantics.
+#[path = "browser/recent.rs"]
+mod recent;
+
 /// History shortcuts preserve viewports and forward branches until a new visit is made.
 #[test]
 fn recipe_navigation_history() {

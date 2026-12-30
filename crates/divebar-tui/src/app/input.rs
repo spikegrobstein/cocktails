@@ -39,6 +39,47 @@ impl App {
             return;
         }
 
+        if key.code == KeyCode::Char('H')
+            || (key.code == KeyCode::Char('h') && key.modifiers.contains(KeyModifiers::SHIFT))
+        {
+            if key.kind == KeyEventKind::Press {
+                self.recent_modal = if self.recent_modal.is_some() {
+                    None
+                } else {
+                    Some(crate::recent_modal::RecentModal::new(
+                        self.recent_items.clone(),
+                    ))
+                };
+            }
+            return;
+        }
+
+        if let Some(recent) = &mut self.recent_modal {
+            match key.code {
+                KeyCode::Down | KeyCode::Char('j') => recent.move_by(false),
+                KeyCode::Up | KeyCode::Char('k') | KeyCode::BackTab => recent.move_by(true),
+                KeyCode::Tab => recent.move_by(key.modifiers.contains(KeyModifiers::SHIFT)),
+                KeyCode::Home => recent.state.select((!recent.items.is_empty()).then_some(0)),
+                KeyCode::End => recent.state.select(recent.items.len().checked_sub(1)),
+                KeyCode::Esc | KeyCode::Left | KeyCode::Char('h') => self.recent_modal = None,
+                KeyCode::Enter | KeyCode::Right | KeyCode::Char('l')
+                    if key.kind == KeyEventKind::Press =>
+                {
+                    if let Some(target) = recent
+                        .state
+                        .selected()
+                        .and_then(|index| recent.items.get(index))
+                        .copied()
+                    {
+                        self.recent_modal = None;
+                        self.visit(target);
+                    }
+                }
+                _ => {}
+            }
+            return;
+        }
+
         if self.modal.is_some() {
             match key.code {
                 KeyCode::Esc => {
@@ -171,11 +212,13 @@ impl App {
 
     /// Reopen the previous/next deliberate visit, preserving the current viewport.
     fn travel_history(&mut self, forward: bool) {
+        self.recent_modal = None;
         if let Some(view) = &self.modal {
             self.history.save(view);
         }
 
         if let Some(view) = self.history.travel(forward) {
+            self.remember(view.target);
             self.modal = Some(view);
         }
     }

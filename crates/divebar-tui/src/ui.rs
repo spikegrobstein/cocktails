@@ -48,6 +48,7 @@ impl App {
             frame.render_widget(Paragraph::new(format!(
                 "Terminal too small. Resize to at least {minimum_width} × 10. Esc goes back; q quits."
             )), sections[1]);
+            draw_recent(frame, area, footer_height, self);
 
             return;
         }
@@ -72,6 +73,7 @@ impl App {
 
             frame.render_widget(Clear, modal_area);
             draw_details(frame, modal_area, &title, lines, self);
+            draw_recent(frame, area, footer_height, self);
 
             return;
         }
@@ -135,7 +137,76 @@ impl App {
         if self.search.is_some() {
             draw_search(frame, sections[2], self);
         }
+
+        draw_recent(frame, area, footer_height, self);
     }
+}
+
+/// Overlay a centered, bounded chooser without disturbing the underlying detail viewport.
+fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut App) {
+    let Some(recent) = &app.recent_modal else {
+        return;
+    };
+    let available_height = area.height.saturating_sub(footer_height);
+    let width = area.width.saturating_sub(4).min(80);
+    let desired_height = u16::try_from(recent.items.len().saturating_add(3))
+        .unwrap_or(u16::MAX)
+        .max(5);
+    let height = available_height
+        .saturating_sub(4)
+        .min(desired_height)
+        .min(20);
+    let rect = Rect::new(
+        area.x + (area.width - width) / 2,
+        area.y + (available_height - height) / 2,
+        width,
+        height,
+    );
+    frame.render_widget(Clear, rect);
+
+    if recent.items.is_empty() {
+        frame.render_widget(
+            Paragraph::new("No recently viewed items yet.").block(panel(
+                "Recently viewed · Esc to close",
+                true,
+                app.color,
+            )),
+            rect,
+        );
+        return;
+    }
+
+    let rows: Vec<_> = recent
+        .items
+        .iter()
+        .map(|target| {
+            let (kind, name) = match *target {
+                crate::detail_target::DetailTarget::Ingredient(index) => {
+                    ("Ingredient", app.catalog.ingredients()[index].name.clone())
+                }
+                crate::detail_target::DetailTarget::Recipe(index) => {
+                    ("Recipe", app.catalog.recipes()[index].name.clone())
+                }
+            };
+            let style = if app.color {
+                Style::default().fg(Color::LightMagenta)
+            } else {
+                Style::default()
+            };
+            Row::new(vec![kind.to_owned(), name]).style(style)
+        })
+        .collect();
+    let table = Table::new(rows, [Constraint::Length(12), Constraint::Min(4)])
+        .header(Row::new(["Type", "Item"]).style(accent(app.color)))
+        .block(panel("Recently viewed · newest first", true, app.color))
+        .row_highlight_style(Style::default().add_modifier(Modifier::REVERSED))
+        .highlight_symbol("› ");
+
+    frame.render_stateful_widget(
+        table,
+        rect,
+        &mut app.recent_modal.as_mut().expect("chooser is open").state,
+    );
 }
 
 /// Render mode shortcuts and the active filter/order/inventory status.
@@ -333,6 +404,16 @@ fn draw_search(frame: &mut Frame<'_>, area: Rect, app: &App) {
 ///
 /// Compact hints omit redundant alternate bindings; no action is omitted.
 fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
+    if app.recent_modal.is_some() {
+        return vec![
+            "↑↓/Tab Select",
+            "Enter Open",
+            "Esc Close",
+            "H Close",
+            "q Quit",
+        ];
+    }
+
     if app.search.is_some() {
         return if compact {
             vec![
@@ -363,6 +444,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "Pg Scroll",
                 "Esc Back",
                 "Ctrl+←/→ Nav",
+                "H Recent",
                 "q Quit",
             ]
         } else {
@@ -374,6 +456,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "Home/End Jump",
                 "Esc Close recipe",
                 "Ctrl+←/→ Back/Forward",
+                "H Recently viewed",
                 "q Quit",
             ]
         };
@@ -393,7 +476,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "r Recipes",
             "/ Find",
             "s Sort",
-            "S Reverse",
+            "S Rev",
             "2 Mode",
         ],
         (Mode::IngredientRecipes, false) => vec![
@@ -410,7 +493,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "Esc Back",
             "/ Find",
             "s Sort",
-            "S Reverse",
+            "S Rev",
         ],
         (Mode::Recipes, false) => vec![
             "↑↓ Select",
@@ -425,7 +508,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "Enter Open",
             "/ Find",
             "s Sort",
-            "S Reverse",
+            "S Rev",
             "1 Mode",
         ],
     };
@@ -443,6 +526,11 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
         items.push(if compact { "a Stock" } else { "a Inventory" });
     }
 
+    items.push(if compact {
+        "H Recent"
+    } else {
+        "H Recently viewed"
+    });
     items.push("q Quit");
 
     items

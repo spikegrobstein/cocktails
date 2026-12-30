@@ -96,6 +96,7 @@ impl App {
             };
             self.history.visit(view.clone());
             self.modal = Some(view);
+            self.remember(target);
         }
 
         match link {
@@ -132,7 +133,14 @@ impl App {
         };
         self.history.visit(view.clone());
         self.modal = Some(view);
+        self.remember(target);
         self.notice = None;
+    }
+
+    /// Move a destination to the front without duplicating it or altering history.
+    pub(crate) fn remember(&mut self, target: DetailTarget) {
+        self.recent_items.retain(|item| *item != target);
+        self.recent_items.insert(0, target);
     }
 
     /// Consume one browser request through an injected cross-platform opener.

@@ -79,6 +79,12 @@ pub struct App {
     /// Deliberate detail visits, independent of list selection and filters.
     pub(crate) history: crate::navigation_history::NavigationHistory,
 
+    /// Unique deliberate visits, newest first; unaffected by history branch truncation.
+    pub(crate) recent_items: Vec<crate::detail_target::DetailTarget>,
+
+    /// Optional chooser over a frozen snapshot of recent visits.
+    pub(crate) recent_modal: Option<crate::recent_modal::RecentModal>,
+
     /// Side-panel detail offset.
     pub(crate) detail_scroll: u16,
 
@@ -115,6 +121,8 @@ impl App {
             pending_url: None,
             notice: None,
             history: Default::default(),
+            recent_items: Vec::new(),
+            recent_modal: None,
             detail_scroll: 0,
             detail_max_scroll: 0,
             quit: false,
@@ -212,6 +220,25 @@ impl App {
             }
             _ => None,
         }
+    }
+
+    /// Whether the centered recent-items chooser overlays the current screen.
+    pub fn is_recent_open(&self) -> bool {
+        self.recent_modal.is_some()
+    }
+
+    /// Unique deliberately visited catalog items, newest first, for this session.
+    ///
+    /// List selection and web-source activation do not add recent entries.
+    pub fn recent_items(&self) -> impl Iterator<Item = crate::LinkTarget> + '_ {
+        self.recent_items.iter().map(|target| match *target {
+            crate::detail_target::DetailTarget::Ingredient(index) => {
+                crate::LinkTarget::Ingredient(self.catalog.ingredients()[index].id.clone())
+            }
+            crate::detail_target::DetailTarget::Recipe(index) => {
+                crate::LinkTarget::Recipe(self.catalog.recipes()[index].id.clone())
+            }
+        })
     }
 
     /// Current detail/modal scroll offset.
