@@ -20,6 +20,15 @@ mod browser_list;
 /// Human-readable ingredient and recipe text.
 mod details;
 
+/// Semantic detail content and wrapping.
+mod detail_document;
+
+/// Wrapped locations of navigable links.
+mod detail_link;
+
+/// Internal and external link destinations.
+mod link_target;
+
 /// Browser modes and focused-list identity.
 mod mode;
 
@@ -42,6 +51,7 @@ mod terminal;
 mod ui;
 
 pub use app::App;
+pub use link_target::LinkTarget;
 pub use mode::Mode;
 pub use sort_order::SortOrder;
 

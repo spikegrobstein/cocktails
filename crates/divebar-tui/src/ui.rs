@@ -9,7 +9,7 @@ use ratatui::{
 };
 use unicode_width::UnicodeWidthStr;
 
-use crate::{App, Mode, SortOrder, details};
+use crate::{App, Mode, SortOrder, detail_document::DetailDocument, details};
 
 impl App {
     /// Render one frame into any Ratatui backend, including the test backend.
@@ -95,10 +95,10 @@ impl App {
                         )
                     })
                     .unwrap_or_else(|| {
-                        vec![
+                        DetailDocument::plain(vec![
                             "No ingredients match. Press / to edit or Esc to clear the filter."
                                 .into(),
-                        ]
+                        ])
                     });
 
                 draw_details(frame, columns[1], "Ingredient details", lines, self);
@@ -241,12 +241,12 @@ fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
 }
 
 /// Build current recipe text or actionable guidance for an empty scoped result list.
-fn recipe_lines(app: &App) -> Vec<Line<'static>> {
+fn recipe_lines(app: &App) -> DetailDocument {
     app.selected_recipe().map(|recipe| details::recipe(&app.catalog, recipe, app.effective_inventory(), app.color))
-        .unwrap_or_else(|| vec![
+        .unwrap_or_else(|| DetailDocument::plain(vec![
             "No recipes match.".into(),
             "Press / to edit the filter, Esc to clear/go back, or a to toggle loaded inventory.".into(),
-        ])
+        ]))
 }
 
 /// Wrap complete details into known-length lines and clamp the current viewport.
@@ -254,12 +254,12 @@ fn draw_details(
     frame: &mut Frame<'_>,
     area: Rect,
     title: &str,
-    lines: Vec<Line<'static>>,
+    document: DetailDocument,
     app: &mut App,
 ) {
     let width = usize::from(area.width.saturating_sub(2).max(1));
     let height = usize::from(area.height.saturating_sub(2));
-    let lines = wrapped_details(lines, width);
+    let lines = document.wrap(width, app.color).lines;
     let maximum = u16::try_from(lines.len().saturating_sub(height)).unwrap_or(u16::MAX);
 
     if let Some(modal) = &mut app.modal {
@@ -277,29 +277,6 @@ fn draw_details(
         .scroll((app.scroll_offset(), 0));
 
     frame.render_widget(text, area);
-}
-
-/// Wrap semantic detail lines while retaining their styles and exact scroll extents.
-///
-/// Detail lines use line-level styles; text wrapping never interprets catalog text
-/// as markup or guesses whether a user-supplied string is a heading.
-fn wrapped_details(lines: Vec<Line<'static>>, width: usize) -> Vec<Line<'static>> {
-    lines
-        .into_iter()
-        .flat_map(|line| {
-            let text = line.to_string();
-            let style = line.style;
-
-            if text.is_empty() {
-                vec![Line::default()]
-            } else {
-                textwrap::wrap(&text, width.max(1))
-                    .into_iter()
-                    .map(|part| Line::styled(part.into_owned(), style))
-                    .collect()
-            }
-        })
-        .collect()
 }
 
 /// Render the editable search field and keep its cursor visible for long Unicode queries.
@@ -588,7 +565,9 @@ mod tests {
         let style = Style::default()
             .fg(Color::Yellow)
             .add_modifier(Modifier::BOLD);
-        let lines = wrapped_details(vec![Line::styled("Long ingredient title", style)], 10);
+        let lines = DetailDocument::plain(vec![Line::styled("Long ingredient title", style)])
+            .wrap(10, true)
+            .lines;
 
         assert_eq!(lines.len(), 3);
         assert!(lines.iter().all(|line| line.style == style));
