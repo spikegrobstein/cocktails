@@ -11,6 +11,11 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::{App, Mode, SortOrder, Theme, detail_document::DetailDocument, details};
 
+/// Centered ingredient store-link chooser.
+mod shopping;
+
+use shopping::draw_shopping;
+
 impl App {
     /// Render one frame into any Ratatui backend, including the test backend.
     ///
@@ -60,6 +65,7 @@ impl App {
                 "Terminal too small. Resize to at least {minimum_width} × 10. Esc goes back; q quits."
             )), sections[1]);
             draw_recent(frame, area, bottom_height, self);
+            draw_shopping(frame, area, bottom_height, self);
 
             return;
         }
@@ -86,6 +92,7 @@ impl App {
             frame.render_widget(Block::default().style(self.theme.base()), modal_area);
             draw_details(frame, modal_area, &title, lines, self);
             draw_recent(frame, area, bottom_height, self);
+            draw_shopping(frame, area, bottom_height, self);
 
             return;
         }
@@ -151,6 +158,7 @@ impl App {
         }
 
         draw_recent(frame, area, bottom_height, self);
+        draw_shopping(frame, area, bottom_height, self);
     }
 }
 
@@ -383,7 +391,7 @@ fn draw_details(
     }
 
     // An overlay must not leave clickable source regions beneath its cells.
-    if app.recent_modal.is_none() {
+    if app.recent_modal.is_none() && app.shopping.is_none() {
         for link in &document.links {
             let crate::LinkTarget::Url(url) = &link.target else {
                 continue;
@@ -450,6 +458,10 @@ fn draw_search(frame: &mut Frame<'_>, area: Rect, app: &App) {
 ///
 /// Compact hints omit redundant alternate bindings; no action is omitted.
 fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
+    if app.shopping.is_some() {
+        return vec!["↑↓/Tab Select", "Enter Open", "Esc Close", "q Quit"];
+    }
+
     if app.recent_modal.is_some() {
         return vec![
             "↑↓/Tab Select",
@@ -483,15 +495,9 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
     }
 
     if app.modal.is_some() || app.details_active {
-        return if compact {
+        let mut items = if compact {
             vec![
-                "Tab Next",
-                "↵ Open",
-                "Pg Scroll",
-                "Esc Back",
-                "Shift+[/] Nav",
-                "H Recent",
-                "q Quit",
+                "Tab Link", "↵ Open", "Pg Page", "Esc Back", "{} Nav", "H Recent", "q Quit",
             ]
         } else {
             vec![
@@ -506,6 +512,10 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "q Quit",
             ]
         };
+        if app.shopping_context().is_some() {
+            items.push("^ Stores");
+        }
+        return items;
     }
 
     let mut items = match (app.mode, compact) {
@@ -560,7 +570,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
     };
 
     items.push(if compact {
-        "Tab Links"
+        "Tab Link"
     } else {
         "Tab Detail links"
     });
@@ -569,9 +579,12 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
         items.push("c Subtypes");
     }
     if app.inventory.is_some() {
-        items.push(if compact { "a Stock" } else { "a Inventory" });
+        items.push(if compact { "a Inv" } else { "a Inventory" });
     }
 
+    if app.shopping_context().is_some() {
+        items.push("^ Stores");
+    }
     items.push(if compact {
         "H Recent"
     } else {
@@ -701,6 +714,36 @@ mod tests {
             split_legend(&["界界", "q Quit"], 6),
             Some(vec!["界界".into(), "q Quit".into()])
         );
+    }
+
+    /// Contextual store hints still fit whole on two lines, including narrow ingredient modals.
+    #[test]
+    fn store_hints_fit_real_ingredient_contexts() {
+        let ingredient = toml::from_str("id='gin'\nname='Gin'\nstore_search=true").unwrap();
+        let catalog = divebar::Catalog::new(vec![ingredient], vec![]).unwrap();
+        let inventory = divebar::Inventory::from_text("gin", &catalog).unwrap();
+        let mut app = App::new(catalog, Some(inventory), false);
+        for width in 60..=160 {
+            let lines = legend_lines(&app, width);
+            assert!(
+                lines
+                    .iter()
+                    .any(|line| line.to_string().contains("^ Stores")),
+                "width {width}"
+            );
+            assert!(lines.len() <= 2);
+        }
+        app.visit(crate::detail_target::DetailTarget::Ingredient(0));
+        for width in 40..=160 {
+            let lines = legend_lines(&app, width);
+            assert!(
+                lines
+                    .iter()
+                    .any(|line| line.to_string().contains("^ Stores")),
+                "width {width}"
+            );
+            assert!(lines.len() <= 2);
+        }
     }
 
     /// Vim aliases work silently; legends advertise the primary, discoverable keys.

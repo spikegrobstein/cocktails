@@ -53,6 +53,7 @@ impl App {
             || (key.code == KeyCode::Char('h') && key.modifiers.contains(KeyModifiers::SHIFT))
         {
             if key.kind == KeyEventKind::Press {
+                self.shopping = None;
                 self.recent_modal = if self.recent_modal.is_some() {
                     None
                 } else {
@@ -61,6 +62,11 @@ impl App {
                     ))
                 };
             }
+            return;
+        }
+
+        if self.shopping.is_some() {
+            self.handle_shopping(key);
             return;
         }
 
@@ -86,6 +92,13 @@ impl App {
                     }
                 }
                 _ => {}
+            }
+            return;
+        }
+
+        if key.code == KeyCode::Char('^') && !key.modifiers.contains(KeyModifiers::ALT) {
+            if key.kind == KeyEventKind::Press {
+                self.open_shopping();
             }
             return;
         }
@@ -223,6 +236,7 @@ impl App {
     /// Reopen the previous/next deliberate visit, preserving the current viewport.
     fn travel_history(&mut self, forward: bool) {
         self.recent_modal = None;
+        self.shopping = None;
         if let Some(view) = &self.modal {
             self.history.save(view);
         }

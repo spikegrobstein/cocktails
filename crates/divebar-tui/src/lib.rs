@@ -74,6 +74,9 @@ mod link_cursor;
 /// Centered recent-visit chooser.
 mod recent_modal;
 
+/// Ingredient retailer/product chooser.
+mod shopping_modal;
+
 /// Search rollback information.
 mod search_session;
 

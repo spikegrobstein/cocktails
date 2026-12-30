@@ -10,12 +10,9 @@ use crate::{
 impl App {
     /// Currently focused link, or none before the first link movement in this view.
     pub fn focused_link(&self) -> Option<LinkTarget> {
+        let selected = self.link_cursor().selected?;
         let document = self.current_document();
-        let cursor = self.link_cursor();
-        document
-            .links
-            .get(cursor.selected?)
-            .map(|link| link.target.clone())
+        document.links.get(selected).map(|link| link.target.clone())
     }
 
     /// Build semantic content for the modal or current side-panel selection.
@@ -122,6 +119,7 @@ impl App {
 
     /// Open an internal page, saving the previous modal's focus and scroll position.
     pub(crate) fn visit(&mut self, target: DetailTarget) {
+        self.shopping = None;
         if let Some(view) = &self.modal {
             self.history.save(view);
         }

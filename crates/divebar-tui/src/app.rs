@@ -16,6 +16,9 @@ mod input;
 /// Detail links, navigation, and browser effects.
 mod detail_navigation;
 
+/// Ingredient shopping context and chooser transitions.
+mod shopping;
+
 /// Browser state independent of terminal ownership.
 #[derive(Debug)]
 pub struct App {
@@ -88,6 +91,9 @@ pub struct App {
     /// Optional chooser over a frozen snapshot of recent visits.
     pub(crate) recent_modal: Option<crate::recent_modal::RecentModal>,
 
+    /// Optional retailer/product link chooser, independent of navigation history.
+    pub(crate) shopping: Option<crate::shopping_modal::ShoppingModal>,
+
     /// Side-panel detail offset.
     pub(crate) detail_scroll: u16,
 
@@ -140,6 +146,7 @@ impl App {
             history: Default::default(),
             recent_items: Vec::new(),
             recent_modal: None,
+            shopping: None,
             detail_scroll: 0,
             detail_max_scroll: 0,
             quit: false,

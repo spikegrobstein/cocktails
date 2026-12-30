@@ -17,6 +17,10 @@ mod links;
 #[path = "browser/recent.rs"]
 mod recent;
 
+/// Context-sensitive ingredient retailer/product chooser behavior.
+#[path = "browser/shopping.rs"]
+mod shopping;
+
 /// History shortcuts preserve viewports and forward branches until a new visit is made.
 #[test]
 fn recipe_navigation_history() {

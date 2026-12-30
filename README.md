@@ -343,6 +343,7 @@ Start with ingredients on the left and ingredient information on the right. Pres
 | `q` / Ctrl+c | Quit (while typing a search, use Ctrl+c) |
 | Shift+[ / Shift+] (`{` / `}` on a US keyboard) | Back / forward through explicitly opened ingredients and recipes |
 | Shift+H | Open / close the centered recently viewed chooser |
+| `^` on an ingredient view or focused recipe ingredient | Open its product/store-search links |
 
 Navigation history lasts for the current session, saves ingredient/recipe scroll positions and link focus, and does not record passive list selection or URL opening. Opening a different item after going back discards the forward branch. Search editing keeps priority over history shortcuts.
 
@@ -438,6 +439,12 @@ recipe identity. A link never guarantees stock, delivery eligibility, or price.
 Enabled searches use the ingredient display name at BevMo, Curiada, Total Wine,
 ReserveBar, and The Liquor Barn. Direct product links appear first in file order,
 followed by those searches; URLs are constructed locally with encoded query values.
+In the TUI, press `^` while viewing an ingredient or focusing its name in a recipe.
+Use arrows or Tab/Shift+Tab to select, Enter to open the system browser, and Escape
+to dismiss. Direct links work even with `store_search = false`; an ingredient with
+neither searches nor direct links shows an explanatory empty menu. Opening menus
+or external pages does not alter navigation history or inventory. Retailer delivery
+and age restrictions are enforced by the stores, not by this local catalog.
 
 ## Optional inventory filtering
 

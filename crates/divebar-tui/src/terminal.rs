@@ -10,6 +10,7 @@ use crossterm::{
 use ratatui::{Terminal, backend::CrosstermBackend};
 
 use crate::{App, osc8, painted_link::PaintedLink};
+use unicode_width::UnicodeWidthStr;
 
 /// Shared test output recorder.
 #[cfg(test)]
@@ -101,9 +102,23 @@ fn draw_frame<W: Write>(
         .iter()
         .map(|link| PaintedLink {
             url: link.url.clone(),
-            cells: (link.x..link.x + link.width)
-                .map(|x| (x, link.y, completed.buffer[(x, link.y)].clone()))
-                .collect(),
+            cells: {
+                let mut cells = Vec::new();
+                let mut x = link.x;
+                while x < link.x + link.width {
+                    let cell = completed.buffer[(x, link.y)].clone();
+                    let advance = UnicodeWidthStr::width(cell.symbol()).max(1) as u16;
+                    cells.push((x, link.y, cell));
+                    x = x.saturating_add(advance);
+                }
+                while cells
+                    .last()
+                    .is_some_and(|(_, _, cell)| cell.symbol().trim().is_empty())
+                {
+                    cells.pop();
+                }
+                cells
+            },
         })
         .collect();
     osc8::paint(terminal.backend_mut(), links, area, true)
@@ -122,7 +137,7 @@ mod tests {
 
     /// Two recipes deliberately share a hostname but link to different source pages.
     fn app() -> App {
-        let ingredient = toml::from_str("id='gin'\nname='Gin'").unwrap();
+        let ingredient = toml::from_str("id='gin'\nname='Gin'\nstore_search=true\nstore_links=[{name='界 Product',url='https://example.com/product'}]").unwrap();
         let recipes = [("a", "https://example.com/a?q=1#section"),
             ("b", "https://example.com/b")].into_iter().map(|(id, source)| {
             toml::from_str(&format!("id={id:?}\nname={id:?}\ningredients=[{{ingredient='gin',amount='1',unit='fl_oz'}}]\ninstructions=['Stir.']\nsources=[{source:?}]")).unwrap()
@@ -249,5 +264,31 @@ mod tests {
             osc8::paint(&mut backend, &[link], Rect::new(0, 0, 80, 24), true).unwrap();
             assert!(targets(&writer.take()).iter().all(String::is_empty));
         }
+    }
+
+    /// Store links use real OSC 8 targets, including wide labels without repainting padding cells.
+    #[test]
+    fn shopping_links_emit_osc8_and_hide_underlying_sources() {
+        let mut app = app();
+        app.move_link(false);
+        app.handle_key(KeyEvent::new(KeyCode::Char('^'), KeyModifiers::NONE));
+        let (mut terminal, writer) = terminal();
+        let mut links = Vec::new();
+        draw_frame(&mut terminal, &mut app, &mut links).unwrap();
+        let payloads = targets(&writer.take());
+        assert!(payloads.contains(&"https://example.com/product".to_owned()));
+        assert!(payloads.contains(&"https://bevmo.com/search?q=Gin".to_owned()));
+        assert!(!payloads.contains(&"https://example.com/a?q=1#section".to_owned()));
+        let product = links
+            .iter()
+            .find(|link| link.url == "https://example.com/product")
+            .unwrap();
+        let label: String = product
+            .cells
+            .iter()
+            .map(|(_, _, cell)| cell.symbol())
+            .collect();
+        assert_eq!(label, "界 Product");
+        assert_eq!(product.cells[1].0 - product.cells[0].0, 2);
     }
 }
