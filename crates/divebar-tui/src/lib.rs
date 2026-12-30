@@ -35,8 +35,14 @@ mod mode;
 /// In-session back/forward detail navigation.
 mod navigation_history;
 
-/// Full-screen recipe overlay state.
-mod recipe_modal;
+/// Full-screen catalog detail overlay state.
+mod detail_view;
+
+/// Catalog identities for full-screen navigation.
+mod detail_target;
+
+/// Wrapping detail-link focus.
+mod link_cursor;
 
 /// Search rollback information.
 mod search_session;
@@ -84,6 +90,8 @@ pub fn run(catalog: Catalog, inventory: Option<Inventory>, color: bool) -> io::R
                 Event::Resize(_, _) => {}
                 _ => {}
             }
+
+            app.open_pending_url_with(webbrowser::open);
         }
 
         Ok(())

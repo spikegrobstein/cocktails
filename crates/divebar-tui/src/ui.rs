@@ -52,14 +52,17 @@ impl App {
             return;
         }
 
-        if let Some(recipe) = self.modal_recipe() {
-            let title = format!("{} [{}] · Esc to close", recipe.name, recipe.id);
-            let lines = details::recipe(
-                &self.catalog,
-                recipe,
-                self.effective_inventory(),
-                self.color,
-            );
+        if self.modal.is_some() {
+            let (name, id) = if let Some(recipe) = self.modal_recipe() {
+                (&recipe.name, &recipe.id)
+            } else {
+                let ingredient = self
+                    .modal_ingredient()
+                    .expect("modal has a catalog destination");
+                (&ingredient.name, &ingredient.id)
+            };
+            let title = format!("{name} [{id}] · Esc to close");
+            let lines = self.current_document();
             let modal_area = Rect::new(
                 area.x,
                 area.y,
@@ -79,7 +82,7 @@ impl App {
                     Layout::horizontal([Constraint::Percentage(38), Constraint::Percentage(62)])
                         .split(sections[1]);
 
-                draw_ingredients(frame, columns[0], self, true);
+                draw_ingredients(frame, columns[0], self, !self.details_active);
 
                 let lines = self
                     .selected_ingredient()
@@ -173,9 +176,9 @@ fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &App) {
             Span::styled(" DIVEBAR ", accent(app.color).add_modifier(Modifier::BOLD)),
             Span::raw(format!(" 1 Ingredients   2 Recipes   · {current}")),
         ]),
-        Line::from(format!(
-            " Sort: {order} ({direction}) · {inventory} · {scope}{query}"
-        )),
+        Line::from(app.notice.clone().unwrap_or_else(|| {
+            format!(" Sort: {order} ({direction}) · {inventory} · {scope}{query}")
+        })),
     ];
 
     frame.render_widget(Paragraph::new(header), area);
@@ -259,19 +262,42 @@ fn draw_details(
 ) {
     let width = usize::from(area.width.saturating_sub(2).max(1));
     let height = usize::from(area.height.saturating_sub(2));
-    let lines = document.wrap(width, app.color).lines;
+    let mut document = document.wrap(width, app.color);
+    let selected = app
+        .link_cursor()
+        .selected
+        .and_then(|index| document.links.get(index))
+        .map(|link| link.rows.clone());
+    let mut scroll = usize::from(app.scroll_offset());
+
+    if let Some(rows) = &selected {
+        for line in &mut document.lines[rows.clone()] {
+            line.style = line.style.add_modifier(Modifier::REVERSED);
+        }
+        if app.link_cursor().reveal {
+            if rows.start < scroll || rows.len() >= height {
+                scroll = rows.start;
+            } else if rows.end > scroll + height {
+                scroll = rows.end.saturating_sub(height);
+            }
+        }
+    }
+    app.link_cursor_mut().reveal = false;
+
+    let lines = document.lines;
     let maximum = u16::try_from(lines.len().saturating_sub(height)).unwrap_or(u16::MAX);
+    let scroll = u16::try_from(scroll).unwrap_or(u16::MAX).min(maximum);
 
     if let Some(modal) = &mut app.modal {
         modal.max_scroll = maximum;
-        modal.scroll = modal.scroll.min(maximum);
+        modal.scroll = scroll;
     } else {
         app.detail_max_scroll = maximum;
-        app.detail_scroll = app.detail_scroll.min(maximum);
+        app.detail_scroll = scroll;
     }
 
     let title = format!("{title} · {}/{}", app.scroll_offset(), maximum);
-    let block = panel(&title, false, app.color);
+    let block = panel(&title, app.details_active || app.modal.is_some(), app.color);
     let text = Paragraph::new(lines)
         .block(block)
         .scroll((app.scroll_offset(), 0));
@@ -311,7 +337,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
         return if compact {
             vec![
                 "Type Find",
-                "Ctrl+j/k Move",
+                "↑↓ Move",
                 "Enter Apply",
                 "Esc Cancel",
                 "Ctrl+u Clear",
@@ -320,7 +346,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
         } else {
             vec![
                 "Type Fuzzy find",
-                "↑↓/Ctrl+j/k Select",
+                "↑↓ Select",
                 "Enter Apply",
                 "Esc Cancel",
                 "Ctrl+u Clear",
@@ -329,22 +355,25 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
         };
     }
 
-    if app.modal.is_some() {
+    if app.modal.is_some() || app.details_active {
         return if compact {
             vec![
-                "j/k Scroll",
-                "PgUp/Dn Page",
-                "Esc Close",
-                "^h/l Back/Fwd",
+                "Tab Next",
+                "↵ Open",
+                "Pg Scroll",
+                "Esc Back",
+                "Ctrl+←/→ Nav",
                 "q Quit",
             ]
         } else {
             vec![
-                "↑↓/j/k Scroll",
+                "↑↓/Tab Links",
+                "Shift+Tab Previous",
+                "Enter Open",
                 "PgUp/PgDn Page",
                 "Home/End Jump",
                 "Esc Close recipe",
-                "Ctrl+←/→ or Ctrl+h/l Back/Forward",
+                "Ctrl+←/→ Back/Forward",
                 "q Quit",
             ]
         };
@@ -352,7 +381,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
 
     let mut items = match (app.mode, compact) {
         (Mode::Ingredients, false) => vec![
-            "↑↓/j/k Select",
+            "↑↓ Select",
             "r/→/Enter Recipes",
             "/ Search",
             "s Sort",
@@ -360,7 +389,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "2 Recipes mode",
         ],
         (Mode::Ingredients, true) => vec![
-            "j/k Move",
+            "↑↓ Move",
             "r Recipes",
             "/ Find",
             "s Sort",
@@ -368,7 +397,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "2 Mode",
         ],
         (Mode::IngredientRecipes, false) => vec![
-            "↑↓/j/k Select recipe",
+            "↑↓ Select recipe",
             "Enter Open",
             "Esc/← Ingredients",
             "/ Search",
@@ -376,7 +405,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "S Reverse",
         ],
         (Mode::IngredientRecipes, true) => vec![
-            "j/k Move",
+            "↑↓ Move",
             "Enter Open",
             "Esc Back",
             "/ Find",
@@ -384,7 +413,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "S Reverse",
         ],
         (Mode::Recipes, false) => vec![
-            "↑↓/j/k Select",
+            "↑↓ Select",
             "Enter Open",
             "/ Search",
             "s Sort",
@@ -392,7 +421,7 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
             "1 Ingredients mode",
         ],
         (Mode::Recipes, true) => vec![
-            "j/k Move",
+            "↑↓ Move",
             "Enter Open",
             "/ Find",
             "s Sort",
@@ -401,7 +430,11 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
         ],
     };
 
-    items.push("PgUp/Dn Details");
+    items.push(if compact {
+        "Tab Links"
+    } else {
+        "Tab Detail links"
+    });
 
     if app.mode != Mode::Recipes {
         items.push("c Subtypes");
@@ -532,10 +565,11 @@ mod tests {
         }
 
         app.search = None;
-        app.modal = Some(crate::recipe_modal::RecipeModal {
-            recipe: 0,
+        app.modal = Some(crate::detail_view::DetailView {
+            target: crate::detail_target::DetailTarget::Recipe(0),
             scroll: 0,
             max_scroll: 0,
+            cursor: Default::default(),
         });
         for width in 40..=120 {
             assert!(split_legend(&legend_items(&app, true), width).is_some());

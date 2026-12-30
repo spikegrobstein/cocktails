@@ -332,14 +332,19 @@ Start with ingredients on the left and ingredient information on the right. Pres
 | Enter / Escape during search | Apply / cancel; Ctrl+u clears the query |
 | Ctrl+j / Ctrl+k during search | Select next / previous without changing the query |
 | `s` / `S` | Cycle sorting / reverse the order |
-| PgUp / PgDn | Scroll details; modal also supports arrows, `j` / `k`, and Home / End |
+| Tab / Shift+Tab | Focus detail links and move to the next / previous link |
+| `↑` / `↓` or `k` / `j` in details | Cycle links, wrapping at either end |
+| Enter in details | Follow the selected ingredient/drink or open its web source |
+| PgUp / PgDn | Scroll details; full-screen views also support Home / End |
 | `c` in ingredient browsing | Toggle category descendants in recipe matches and use counts |
 | `a` with a loaded inventory | Toggle availability filtering |
 | Escape | Close modal, return to ingredients, or clear the current filter |
 | `q` / Ctrl+c | Quit (while typing a search, use Ctrl+c) |
 | Ctrl+← / Ctrl+→ or Ctrl+h / Ctrl+l | Back / forward through explicitly opened recipes |
 
-Navigation history lasts for the current session, saves recipe scroll positions, and does not record passive list selection. Opening a different recipe after going back discards the forward branch. Search editing keeps priority over history shortcuts.
+Navigation history lasts for the current session, saves ingredient/recipe scroll positions and link focus, and does not record passive list selection or URL opening. Opening a different item after going back discards the forward branch. Search editing keeps priority over history shortcuts.
+
+New full-screen detail views have no link selected. Down/Tab selects the first link; Up/Shift+Tab selects the last. Further movement wraps without deselecting. In list browsing, Tab enters detail-link focus; Escape returns to the list. Focused links use reverse video and automatically scroll into view. Ingredient links open their own detail view without changing list filters or treating substitutions as equivalents. HTTP(S) source links open the system browser through the cross-platform `webbrowser` crate; failures are shown in the TUI.
 
 A context-sensitive key legend stays centered at the bottom on one or two lines. Whole key/action hints stay together; narrow terminals use shorter labels rather than splitting hints. Searches include fuzzy names, ingredient aliases, category relationships, and directional substitution suggestions; these are discovery aids, **not** ingredient equivalence or proof of availability. Recipe searches also match their ingredients and explicit alternatives. Results retain the selected name/count ordering. Each list keeps its own search and sorting state.
 

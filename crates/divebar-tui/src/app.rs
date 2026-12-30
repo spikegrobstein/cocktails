@@ -6,12 +6,15 @@ use divebar::{Catalog, Ingredient, Inventory, Recipe};
 use unicode_normalization::{UnicodeNormalization, char::is_combining_mark};
 
 use crate::{
-    Mode, SortOrder, browser_list::BrowserList, recipe_modal::RecipeModal,
+    Mode, SortOrder, browser_list::BrowserList, detail_view::DetailView,
     search_session::SearchSession,
 };
 
 /// Keyboard transition implementation.
 mod input;
+
+/// Detail links, navigation, and browser effects.
+mod detail_navigation;
 
 /// Browser state independent of terminal ownership.
 #[derive(Debug)]
@@ -59,7 +62,19 @@ pub struct App {
     pub(crate) search: Option<SearchSession>,
 
     /// Full-screen recipe overlay, if open.
-    pub(crate) modal: Option<RecipeModal>,
+    pub(crate) modal: Option<DetailView>,
+
+    /// Whether navigation keys target the side detail panel instead of the list.
+    pub(crate) details_active: bool,
+
+    /// Link cursor for the currently previewed list item.
+    pub(crate) preview_cursor: crate::link_cursor::LinkCursor,
+
+    /// Validated URL waiting for the event loop to invoke the platform browser.
+    pub(crate) pending_url: Option<String>,
+
+    /// Nonfatal browser failure shown in the header.
+    pub(crate) notice: Option<String>,
 
     /// Deliberate detail visits, independent of list selection and filters.
     pub(crate) history: crate::navigation_history::NavigationHistory,
@@ -95,6 +110,10 @@ impl App {
             include_subtypes: false,
             search: None,
             modal: None,
+            details_active: false,
+            preview_cursor: Default::default(),
+            pending_url: None,
+            notice: None,
             history: Default::default(),
             detail_scroll: 0,
             detail_max_scroll: 0,
@@ -177,9 +196,22 @@ impl App {
 
     /// Recipe pinned by the full-screen modal, if open.
     pub fn modal_recipe(&self) -> Option<&Recipe> {
-        self.modal
-            .as_ref()
-            .map(|modal| &self.catalog.recipes()[modal.recipe])
+        match self.modal.as_ref()?.target {
+            crate::detail_target::DetailTarget::Recipe(index) => {
+                Some(&self.catalog.recipes()[index])
+            }
+            _ => None,
+        }
+    }
+
+    /// Ingredient opened by an internal detail link, independent of list filtering.
+    pub fn modal_ingredient(&self) -> Option<&Ingredient> {
+        match self.modal.as_ref()?.target {
+            crate::detail_target::DetailTarget::Ingredient(index) => {
+                Some(&self.catalog.ingredients()[index])
+            }
+            _ => None,
+        }
     }
 
     /// Current detail/modal scroll offset.

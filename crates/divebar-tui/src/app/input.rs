@@ -2,7 +2,7 @@
 
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 
-use crate::{App, Mode, recipe_modal::RecipeModal, search_session::SearchSession};
+use crate::{App, Mode, detail_target::DetailTarget, search_session::SearchSession};
 
 impl App {
     /// Apply one key event without requiring a live terminal.
@@ -46,8 +46,10 @@ impl App {
                         self.history.save(&view);
                     }
                 }
-                KeyCode::Down | KeyCode::Char('j') => self.scroll_by(1),
-                KeyCode::Up | KeyCode::Char('k') => self.scroll_by(-1),
+                KeyCode::Down | KeyCode::Char('j') => self.move_link(false),
+                KeyCode::Up | KeyCode::Char('k') | KeyCode::BackTab => self.move_link(true),
+                KeyCode::Tab => self.move_link(key.modifiers.contains(KeyModifiers::SHIFT)),
+                KeyCode::Enter if key.kind == KeyEventKind::Press => self.follow_link(),
                 KeyCode::PageDown => self.scroll_by(10),
                 KeyCode::PageUp => self.scroll_by(-10),
                 KeyCode::Home => self.modal.as_mut().expect("modal is open").scroll = 0,
@@ -58,6 +60,26 @@ impl App {
                 _ => {}
             }
 
+            return;
+        }
+
+        if matches!(key.code, KeyCode::Tab | KeyCode::BackTab) {
+            self.move_link(
+                key.code == KeyCode::BackTab || key.modifiers.contains(KeyModifiers::SHIFT),
+            );
+            return;
+        }
+
+        if self.details_active {
+            match key.code {
+                KeyCode::Down | KeyCode::Char('j') => self.move_link(false),
+                KeyCode::Up | KeyCode::Char('k') => self.move_link(true),
+                KeyCode::Enter if key.kind == KeyEventKind::Press => self.follow_link(),
+                KeyCode::PageDown => self.scroll_by(10),
+                KeyCode::PageUp => self.scroll_by(-10),
+                KeyCode::Esc | KeyCode::Left => self.details_active = false,
+                _ => {}
+            }
             return;
         }
 
@@ -141,17 +163,7 @@ impl App {
     /// Pin the selected recipe in an independent full-screen scroll viewport.
     fn open_recipe(&mut self) {
         if let Some(recipe) = self.active_recipe_index() {
-            if let Some(view) = &self.modal {
-                self.history.save(view);
-            }
-
-            let view = RecipeModal {
-                recipe,
-                scroll: 0,
-                max_scroll: 0,
-            };
-            self.history.visit(view.clone());
-            self.modal = Some(view);
+            self.visit(DetailTarget::Recipe(recipe));
         }
     }
 
@@ -255,5 +267,7 @@ impl App {
     fn reset_details(&mut self) {
         self.detail_scroll = 0;
         self.detail_max_scroll = 0;
+        self.preview_cursor = Default::default();
+        self.details_active = false;
     }
 }

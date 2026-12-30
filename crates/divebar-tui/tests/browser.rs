@@ -9,6 +9,10 @@ use ratatui::{
     style::{Color, Modifier},
 };
 
+/// Link focus, internal navigation, and wrapped selection rendering.
+#[path = "browser/links.rs"]
+mod links;
+
 /// History shortcuts preserve viewports and forward branches until a new visit is made.
 #[test]
 fn recipe_navigation_history() {
@@ -580,7 +584,7 @@ fn scrolling_and_resizing_modals() {
     key(&mut app, KeyCode::End);
     assert_eq!(app.scroll_offset(), app.max_scroll_offset());
 
-    key(&mut app, KeyCode::Up);
+    key(&mut app, KeyCode::PageUp);
     assert!(app.scroll_offset() < app.max_scroll_offset());
 
     let narrow = screen(&mut app, 60, 15);
@@ -810,7 +814,7 @@ fn vim_search_navigation() {
     }
 }
 
-/// Modal vim keys scroll the recipe rather than selecting a different underlying row.
+/// Modal vim keys cycle links without selecting a different underlying recipe row.
 #[test]
 fn vim_modal_scrolling() {
     let mut app = app();
@@ -820,10 +824,11 @@ fn vim_modal_scrolling() {
     let id = app.modal_recipe().unwrap().id.clone();
 
     key(&mut app, KeyCode::Char('j'));
-    assert_eq!(app.scroll_offset(), 1);
+    assert!(app.focused_link().is_some());
     key(&mut app, KeyCode::Char('k'));
-    assert_eq!(app.scroll_offset(), 0);
+    let last = app.focused_link();
+    assert!(matches!(last, Some(divebar_tui::LinkTarget::Recipe(_))));
     key(&mut app, KeyCode::Char('k'));
-    assert_eq!(app.scroll_offset(), 0);
+    assert_ne!(app.focused_link(), last);
     assert_eq!(app.modal_recipe().unwrap().id, id);
 }

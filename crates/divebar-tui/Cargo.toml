@@ -13,6 +13,7 @@ textwrap.workspace = true
 unicode-normalization.workspace = true
 unicode-width.workspace = true
 url = "2"
+webbrowser = "1"
 
 [dev-dependencies]
 toml.workspace = true
