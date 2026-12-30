@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::Substitution;
+use crate::{StoreLink, Substitution};
 
 /// An ingredient, branded product, or category from `ingredients/*.toml`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -37,4 +37,17 @@ pub struct Ingredient {
     /// Ordered preparation instructions for ingredients such as syrups.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub instructions: Vec<String>,
+
+    /// Opt in to generic US liquor-store searches; defaults to false and is not inherited.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub store_search: bool,
+
+    /// Curated direct product links, offered even when generic store searching is disabled.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub store_links: Vec<StoreLink>,
+}
+
+/// Keep absent/default shopping metadata out of serialized legacy records.
+fn is_false(value: &bool) -> bool {
+    !*value
 }

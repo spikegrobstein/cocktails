@@ -417,6 +417,25 @@ cargo run -p divebar-cli -- recipes show negroni --similar-show-details
 
 Help/version requests do not require data files. Success exits 0, catalog/lookup/I/O errors exit 1, and invalid command syntax exits 2. Operational diagnostics go to stderr. Validation writes its full report to stdout, including errors, and exits 1 for an invalid catalog; JSON/TOML remain valid structured documents even on validation failure.
 
+## Ingredient store-link metadata
+
+Ingredient files may opt in to liquor-store searches with `store_search = true`.
+The default is false, and the flag is not inherited from parent categories.
+Direct product links are independent of that flag:
+
+```toml
+store_search = true
+
+[[store_links]]
+name = "Product at a retailer"
+url = "https://example.com/products/example"
+```
+
+Store-link names must be nonblank, single-line text; URLs must be absolute HTTP(S)
+without credentials or control characters. The catalog loader and aggregate
+validator check both. These links do not change availability, substitutions, or
+recipe identity. A link never guarantees stock, delivery eligibility, or price.
+
 ## Optional inventory filtering
 
 Create an **untracked** `Inventory.txt` in the directory where you run `divebar`, containing canonical ingredient IDs, one per line:

@@ -159,6 +159,12 @@ fn check_ingredients(ingredients: &[(PathBuf, Ingredient)], errors: &mut Vec<Val
     for (path, ingredient) in ingredients {
         check_identity(path, &ingredient.id, &ingredient.name, &mut seen, errors);
 
+        for (index, link) in ingredient.store_links.iter().enumerate() {
+            for error in link.validation_errors() {
+                issue(errors, path, format!("store link {}: {error}", index + 1));
+            }
+        }
+
         for name in std::iter::once(&ingredient.id)
             .chain(std::iter::once(&ingredient.name))
             .chain(&ingredient.aliases)

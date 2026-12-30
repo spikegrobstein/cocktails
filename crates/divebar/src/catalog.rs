@@ -46,6 +46,15 @@ impl Catalog {
 
         for ingredient in &ingredients {
             validate_identity(&ingredient.id, &ingredient.name)?;
+            for (index, link) in ingredient.store_links.iter().enumerate() {
+                if let Some(error) = link.validation_errors().first() {
+                    return invalid(format!(
+                        "ingredient {} store link {}: {error}",
+                        ingredient.id,
+                        index + 1
+                    ));
+                }
+            }
             if !ingredient_ids.insert(ingredient.id.as_str()) {
                 return invalid(format!("duplicate ingredient ID: {}", ingredient.id));
             }

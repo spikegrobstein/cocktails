@@ -19,5 +19,6 @@ strsim = "0.11"
 textwrap = { version = "0.16", default-features = false, features = ["unicode-width"] }
 unicode-normalization = "0.1"
 unicode-width = "0.2"
+url = "2"
 ratatui = { version = "0.30", default-features = false, features = ["crossterm", "layout-cache"] }
 crossterm = "0.29"

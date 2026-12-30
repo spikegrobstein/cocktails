@@ -62,6 +62,9 @@ mod similarity;
 /// Contextual, directed ingredient substitution advice.
 mod substitution;
 
+/// Curated ingredient product links.
+mod store_link;
+
 /// Full-directory validation that collects independent errors.
 mod validation;
 
@@ -78,6 +81,7 @@ pub use inventory::Inventory;
 pub use recipe::Recipe;
 pub use recipe_ingredient::RecipeIngredient;
 pub use similar_recipe::SimilarRecipe;
+pub use store_link::StoreLink;
 pub use substitution::Substitution;
 pub use validation_issue::ValidationIssue;
 pub use validation_report::ValidationReport;
