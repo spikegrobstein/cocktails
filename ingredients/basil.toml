@@ -1,0 +1,5 @@
+id = "basil"
+name = "Basil"
+aliases = ["fresh basil", "basil leaves"]
+description = "Fresh basil leaves for muddled or shaken drinks."
+notes = ["Press gently rather than grinding the leaves."]

@@ -1,0 +1,14 @@
+id = "tequila-sour"
+name = "Tequila Sour"
+sources = ["https://www.acouplecooks.com/tequila-sour/"]
+description = "A simple lemon sour, made without egg white."
+notes = ["Egg-free house specification; the reference includes egg white and aromatic bitters."]
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a rocks glass over fresh ice.",
+]

@@ -1,0 +1,11 @@
+id = "gin-basil-smash"
+name = "Gin Basil Smash"
+sources = ["https://iba-world.com/iba-cocktail/gin-basil-smash/"]
+description = "A bright lemon-and-basil gin sour."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "basil", amount = "8", unit = "leaf" },
+]
+instructions = ["Gently muddle basil with syrup in a shaker.", "Add gin, lemon juice, and ice; shake.", "Fine-strain into a rocks glass over fresh ice."]

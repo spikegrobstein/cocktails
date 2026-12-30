@@ -1,0 +1,5 @@
+id = "lillet-blanc"
+store_search = true
+name = "Lillet Blanc"
+description = "A French aromatized wine aperitif."
+notes = ["Not dry vermouth; refrigerate after opening."]

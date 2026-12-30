@@ -1,0 +1,6 @@
+id = "sloe-gin"
+store_search = true
+name = "Sloe gin"
+parents = ["liqueur"]
+description = "A sweet sloe-berry liqueur made with gin."
+notes = ["Not plain gin or an automatic replacement for it."]

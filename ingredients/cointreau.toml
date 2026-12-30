@@ -1,0 +1,8 @@
+id = "cointreau"
+store_search = true
+name = "Cointreau"
+parents = ["triple-sec"]
+description = "A branded triple sec orange liqueur."
+substitutions = [
+  { ingredient = "triple-sec", notes = "Another triple sec can work in Margaritas and sours; check sweetness and alcohol strength before using the same measure." },
+]

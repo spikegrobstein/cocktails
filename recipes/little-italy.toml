@@ -1,0 +1,11 @@
+id = "little-italy"
+name = "Little Italy"
+sources = ["https://punchdrink.com/recipes/little-italy/"]
+description = "A rye Manhattan variation with Cynar."
+notes = ["Uses standard 16.5% ABV Cynar, not Cynar 70."]
+ingredients = [
+  { ingredient = "rye", amount = "2", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "cynar", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a chilled cocktail glass."]

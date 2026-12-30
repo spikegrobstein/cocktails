@@ -1,0 +1,12 @@
+id = "perfect-martini"
+name = "Perfect Martini"
+sources = ["https://en.wikipedia.org/wiki/Martini_(cocktail)"]
+description = "Gin with equal measures of sweet and dry vermouth."
+notes = ["House ratio for the reference's perfect-martini variation, which combines sweet and dry vermouth."]
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a chilled cocktail glass."]

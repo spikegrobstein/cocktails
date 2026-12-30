@@ -1,0 +1,6 @@
+id = "advocaat"
+store_search = true
+name = "Advocaat"
+parents = ["liqueur"]
+description = "A thick, sweet egg-based liqueur."
+notes = ["Contains egg; check the product for other allergens and storage requirements."]

@@ -1,0 +1,9 @@
+id = "raspberry-syrup"
+name = "Raspberry syrup"
+description = "A sweet raspberry syrup for drinks such as the Clover Club."
+instructions = [
+  "Combine 100 grams raspberries, 100 grams white sugar, and 100 milliliters water in a small pan.",
+  "Warm gently while stirring and crushing the berries until the sugar dissolves.",
+  "Let steep for 15 minutes, strain out the seeds, and cool.",
+  "Refrigerate in a clean, covered container.",
+]

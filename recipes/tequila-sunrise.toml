@@ -1,0 +1,10 @@
+id = "tequila-sunrise"
+name = "Tequila Sunrise"
+sources = ["https://iba-world.com/iba-cocktail/tequila-sunrise/"]
+notes = ["Ounce measures adapted from the reference; garnish omitted."]
+ingredients = [
+  { ingredient = "tequila", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "3", unit = "fl_oz" },
+  { ingredient = "grenadine", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Combine tequila and orange juice over ice in a tall glass.", "Slowly add grenadine and leave the color gradient undisturbed."]

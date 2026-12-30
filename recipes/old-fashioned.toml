@@ -1,0 +1,13 @@
+id = "old-fashioned"
+name = "Old Fashioned"
+sources = ["https://iba-world.com/iba-cocktail/old-fashioned/"]
+description = "A lightly sweetened, bitters-seasoned whiskey sipper."
+ingredients = [
+  { ingredient = "bourbon", alternatives = ["rye"], amount = "2", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = [
+  "Stir everything with ice until chilled.",
+  "Strain into a rocks glass over a large ice cube.",
+]

@@ -1,0 +1,11 @@
+id = "tipperary"
+name = "Tipperary"
+sources = ["https://iba-world.com/iba-cocktail/tipperary/"]
+notes = ["Rounded ounce measures based on the reference."]
+ingredients = [
+  { ingredient = "irish-whiskey", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.875", unit = "fl_oz" },
+  { ingredient = "green-chartreuse", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = ["Stir with ice until thoroughly chilled.", "Strain into a chilled cocktail glass."]

@@ -1,0 +1,15 @@
+id = "margarita"
+name = "Margarita"
+sources = ["https://iba-world.com/iba-cocktail/margarita/"]
+description = "Bright, tart, and orange-accented."
+notes = ["For a drier drink, leave out the syrup."]
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "cointreau", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a rocks glass over fresh ice.",
+]

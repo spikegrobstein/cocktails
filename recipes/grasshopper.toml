@@ -1,0 +1,10 @@
+id = "grasshopper"
+name = "Grasshopper"
+sources = ["https://iba-world.com/iba-cocktail/grasshopper/"]
+notes = ["Equal-part specification scaled to bar-ounce measures."]
+ingredients = [
+  { ingredient = "white-creme-de-cacao", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "green-creme-de-menthe", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "heavy-cream", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake vigorously with ice.", "Strain into a chilled cocktail glass."]

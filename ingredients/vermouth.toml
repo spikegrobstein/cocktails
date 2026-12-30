@@ -1,0 +1,5 @@
+id = "vermouth"
+store_search = true
+name = "Vermouth"
+description = "A category of aromatized fortified wines, including sweet and dry styles."
+notes = ["Use the specific style called for by the recipe; keep opened bottles refrigerated."]

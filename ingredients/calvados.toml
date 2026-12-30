@@ -1,0 +1,5 @@
+id = "calvados"
+store_search = true
+name = "Calvados"
+parents = ["brandy"]
+description = "An apple-based brandy from Normandy, sometimes incorporating pears."

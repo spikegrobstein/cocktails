@@ -1,0 +1,6 @@
+id = "creme-de-mure"
+store_search = true
+name = "Crème de mûre"
+aliases = ["creme de mure", "blackberry liqueur"]
+parents = ["liqueur"]
+description = "A sweet blackberry liqueur used in the Bramble."

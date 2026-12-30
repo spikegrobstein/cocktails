@@ -1,0 +1,13 @@
+id = "pisco-punch"
+name = "Pisco Punch"
+sources = ["https://iba-world.com/iba-cocktail/pisco-punch/"]
+notes = ["Ounce adaptation of the reference's six-ingredient white-wine specification."]
+ingredients = [
+  { ingredient = "pisco", amount = "2", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "dry-white-wine", amount = "1", unit = "fl_oz" },
+  { ingredient = "clove", amount = "3", unit = "piece" },
+]
+instructions = ["Combine ingredients with ice in a shaker and shake briefly.", "Fine-strain into a chilled glass, removing the whole cloves."]

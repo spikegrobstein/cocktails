@@ -1,0 +1,13 @@
+id = "missionarys-downfall"
+name = "Missionary's Downfall"
+sources = ["https://iba-world.com/iba-cocktail/missionarys-downfall/"]
+notes = ["Ounce adaptation using 1:1 honey syrup for the reference's honey mix; pineapple chunks vary in size."]
+ingredients = [
+  { ingredient = "white-rum", amount = "1", unit = "fl_oz" },
+  { ingredient = "peach-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "honey-syrup", amount = "1", unit = "fl_oz" },
+  { ingredient = "mint", amount = "10", unit = "leaf" },
+  { ingredient = "pineapple", amount = "4", unit = "piece", preparation = "small chunks" },
+]
+instructions = ["Blend ingredients briefly with a small scoop of crushed ice.", "Pour into a chilled glass."]

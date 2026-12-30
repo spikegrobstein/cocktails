@@ -1,0 +1,12 @@
+id = "spicy-fifty"
+name = "Spicy Fifty"
+sources = ["https://iba-world.com/iba-cocktail/spicy-fifty/"]
+notes = ["Rounded ounce measures; uses the collection's honey syrup. Chili heat varies greatly."]
+ingredients = [
+  { ingredient = "vanilla-vodka", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "elderflower-cordial", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "honey-syrup", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "red-chili", amount = "2", unit = "piece", preparation = "very thin slices" },
+]
+instructions = ["Shake ingredients with ice without grinding the chili.", "Fine-strain into a chilled coupe."]

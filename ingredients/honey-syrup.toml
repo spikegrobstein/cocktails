@@ -1,0 +1,13 @@
+id = "honey-syrup"
+name = "Honey syrup"
+aliases = ["1:1 honey syrup"]
+description = "Equal parts honey and water by volume, matching the recipes in this collection."
+instructions = [
+  "Combine 1 part honey with 1 part warm water by volume.",
+  "Stir until fully combined.",
+  "Cool before using, then refrigerate in a clean, covered container.",
+]
+notes = ["This is not rich honey syrup; a more concentrated syrup will change a drink's balance."]
+substitutions = [
+  { ingredient = "simple-syrup", notes = "Can sweeten a sour, but removes the honey flavor and will not recreate a Bee's Knees or Gold Rush exactly. Adjust to taste." },
+]

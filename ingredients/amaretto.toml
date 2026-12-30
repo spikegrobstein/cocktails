@@ -1,0 +1,6 @@
+id = "amaretto"
+store_search = true
+name = "Amaretto"
+parents = ["liqueur"]
+description = "A sweet liqueur with almond-like flavor."
+notes = ["Recipes and allergen content vary; some products use apricot kernels."]

@@ -1,0 +1,4 @@
+id = "lemon"
+name = "Lemon"
+description = "Fresh lemon fruit, measured by whole fruit or a specified piece."
+notes = ["Distinct from a measured volume of lemon juice."]

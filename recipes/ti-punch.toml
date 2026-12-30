@@ -1,0 +1,10 @@
+id = "ti-punch"
+name = "Ti' Punch"
+sources = ["https://en.wikipedia.org/wiki/Ti%27_punch"]
+notes = ["House measures for the reference's rhum agricole, lime, and cane syrup combination. Rhum agricole is important to the style."]
+ingredients = [
+  { ingredient = "rhum-agricole", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime", amount = "0.125", unit = "piece", preparation = "small wedge with peel" },
+  { ingredient = "cane-syrup", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Press the lime wedge into cane syrup in a small glass.", "Add rhum agricole and stir; serve without ice or chill briefly over ice."]

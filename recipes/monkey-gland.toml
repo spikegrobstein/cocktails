@@ -1,0 +1,11 @@
+id = "monkey-gland"
+name = "Monkey Gland"
+sources = ["https://iba-world.com/iba-cocktail/monkey-gland/"]
+notes = ["House balance uses dashes of absinthe and grenadine rather than the reference page's tablespoon measures."]
+ingredients = [
+  { ingredient = "gin", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "absinthe", amount = "1", unit = "dash" },
+  { ingredient = "grenadine", amount = "2", unit = "dash" },
+]
+instructions = ["Shake with ice until cold.", "Strain into a chilled cocktail glass."]

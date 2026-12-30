@@ -1,0 +1,7 @@
+id = "picon"
+store_search = true
+name = "Picon"
+aliases = ["Amer Picon"]
+parents = ["liqueur"]
+description = "A bitter orange aperitif used in the Brooklyn."
+notes = ["Bottlings differ in strength; other amari are not automatic equivalents."]

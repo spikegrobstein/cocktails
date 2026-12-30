@@ -1,0 +1,12 @@
+id = "mojito"
+name = "Mojito"
+sources = ["https://iba-world.com/iba-cocktail/mojito/"]
+notes = ["White-rum counterpart to the Jamaican variation. Uses eight leaves instead of whole mint sprigs and a measured soda top-up."]
+ingredients = [
+  { ingredient = "white-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "mint", amount = "8", unit = "leaf" },
+  { ingredient = "white-sugar", amount = "2", unit = "tsp" },
+  { ingredient = "club-soda", amount = "2", unit = "fl_oz" },
+]
+instructions = ["Dissolve sugar in lime juice and gently press in the mint.", "Add rum and ice, top with soda, and stir carefully."]

@@ -1,0 +1,10 @@
+id = "paradise"
+name = "Paradise"
+sources = ["https://iba-world.com/iba-cocktail/paradise/"]
+notes = ["Rounded ounce measures based on the reference."]
+ingredients = [
+  { ingredient = "gin", amount = "1", unit = "fl_oz" },
+  { ingredient = "apricot-liqueur", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake all ingredients with ice.", "Strain into a chilled cocktail glass."]

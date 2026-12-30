@@ -1,0 +1,6 @@
+id = "mint"
+store_search = false
+name = "Mint"
+aliases = ["fresh mint", "mint leaves"]
+description = "Fresh mint leaves for muddling or shaking."
+notes = ["Press gently to release aroma without grinding the leaves."]

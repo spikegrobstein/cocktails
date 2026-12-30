@@ -1,0 +1,11 @@
+id = "brooklyn"
+name = "Brooklyn"
+sources = ["https://en.wikipedia.org/wiki/Brooklyn_(cocktail)"]
+notes = ["Uses the reference's Picon version; generic amaro is not automatically equivalent."]
+ingredients = [
+  { ingredient = "rye", amount = "2", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "1", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "picon", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Stir all ingredients with ice.", "Strain into a chilled cocktail glass."]

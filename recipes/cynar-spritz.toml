@@ -1,0 +1,15 @@
+id = "cynar-spritz"
+name = "Cynar Spritz"
+sources = ["https://www.acouplecooks.com/cynar-spritz/"]
+description = "Earthy, bittersweet, and bubbly: a house adaptation for Cynar 70."
+notes = ["The smaller Cynar 70 pour and extra soda keep the alcohol level close to the original regular-Cynar recipe, but the flavor will be different."]
+ingredients = [
+  { ingredient = "prosecco", amount = "3", unit = "fl_oz" },
+  { ingredient = "cynar-70", amount = "1", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "2", unit = "fl_oz" },
+]
+instructions = [
+  "Fill a wine glass with ice.",
+  "Add prosecco, Cynar 70, and club soda.",
+  "Stir gently.",
+]

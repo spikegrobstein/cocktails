@@ -1,0 +1,5 @@
+id = "elderflower-liqueur"
+store_search = true
+name = "Elderflower liqueur"
+parents = ["liqueur"]
+description = "A sweet, floral elderflower liqueur."

@@ -1,0 +1,11 @@
+id = "dark-n-stormy"
+name = "Dark 'n' Stormy"
+sources = ["https://iba-world.com/iba-cocktail/dark-n-stormy/"]
+description = "Dark rum and spicy ginger beer with lime."
+notes = ["The named drink specifies Goslings Black Seal rum; other dark rums make a rum-and-ginger variation."]
+ingredients = [
+  { ingredient = "goslings-black-seal", amount = "2", unit = "fl_oz" },
+  { ingredient = "ginger-beer", amount = "4", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Add lime juice and ginger beer to a tall glass filled with ice.", "Pour rum over the top and stir gently before drinking."]

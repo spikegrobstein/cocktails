@@ -1,0 +1,10 @@
+id = "blue-lagoon"
+name = "Blue Lagoon"
+sources = ["https://en.wikipedia.org/wiki/Blue_Lagoon_(cocktail)"]
+notes = ["Rounded house measures, using still lemonade rather than a carbonated lemon mixer."]
+ingredients = [
+  { ingredient = "vodka", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "blue-curacao", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lemonade", amount = "3.5", unit = "fl_oz" },
+]
+instructions = ["Shake vodka and blue curaçao with ice.", "Strain into an ice-filled highball and add lemonade."]

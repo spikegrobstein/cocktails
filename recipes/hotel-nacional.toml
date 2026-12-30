@@ -1,0 +1,12 @@
+id = "hotel-nacional"
+name = "Hotel Nacional"
+sources = ["https://www.liquor.com/recipes/hotel-nacional/"]
+description = "Rum, pineapple, apricot, and lime."
+ingredients = [
+  { ingredient = "aged-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "apricot-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

@@ -1,0 +1,14 @@
+id = "bees-knees"
+name = "Bee's Knees"
+sources = ["https://iba-world.com/iba-cocktail/bees-knees/"]
+description = "Floral, lemony, and lightly honeyed."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "honey-syrup", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Make honey syrup by mixing equal parts honey and warm water; cool before using.",
+  "Shake all ingredients with ice.",
+  "Strain into a chilled cocktail glass.",
+]

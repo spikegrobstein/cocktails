@@ -1,0 +1,7 @@
+id = "peated-scotch"
+store_search = true
+name = "Peated Scotch whisky"
+aliases = ["peated Scotch", "smoky Scotch"]
+parents = ["scotch"]
+description = "Scotch whisky with a smoky peat character."
+notes = ["Used in small amounts when a recipe calls for a smoky float."]

@@ -1,0 +1,9 @@
+id = "rusty-nail"
+name = "Rusty Nail"
+sources = ["https://iba-world.com/iba-cocktail/rusty-nail/"]
+description = "Scotch softened with honeyed, herbal Drambuie."
+ingredients = [
+  { ingredient = "scotch", amount = "2", unit = "fl_oz" },
+  { ingredient = "drambuie", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Stir both ingredients with ice.", "Strain into a rocks glass over a large ice cube."]

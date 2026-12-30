@@ -1,0 +1,9 @@
+id = "sour-mix"
+name = "Sour mix"
+aliases = ["sweet and sour mix"]
+description = "A house fresh-citrus mix for the Blue Hawaii specification."
+instructions = [
+  "Mix 2 parts 1:1 simple syrup, 1 part fresh lemon juice, and 1 part fresh lime juice by volume.",
+  "Stir and chill; use freshly prepared mix rather than storing it for long periods.",
+]
+notes = ["Commercial sour mixes vary; this preparation defines the collection's house version."]

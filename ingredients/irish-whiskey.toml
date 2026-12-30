@@ -1,0 +1,6 @@
+id = "irish-whiskey"
+store_search = true
+name = "Irish whiskey"
+aliases = ["Irish whisky"]
+parents = ["whiskey"]
+description = "Whiskey made in Ireland."

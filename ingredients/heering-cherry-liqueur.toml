@@ -1,0 +1,6 @@
+id = "heering-cherry-liqueur"
+store_search = true
+name = "Heering Cherry Liqueur"
+aliases = ["Cherry Heering"]
+parents = ["cherry-liqueur"]
+description = "A branded sweet cherry liqueur used in Blood and Sand."

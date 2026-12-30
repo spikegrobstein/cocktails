@@ -1,0 +1,15 @@
+id = "paper-plane"
+name = "Paper Plane"
+sources = ["https://iba-world.com/iba-cocktail/paper-plane/"]
+description = "Equal parts whiskey, citrus, and bittersweet liqueurs."
+notes = ["Campari and Cynar are not exact substitutes for Aperol and Amaro Nonino."]
+ingredients = [
+  { ingredient = "bourbon", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "aperol", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "amaro-nonino", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a chilled cocktail glass.",
+]

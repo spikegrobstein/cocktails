@@ -1,0 +1,13 @@
+id = "penicillin"
+name = "Penicillin"
+sources = ["https://iba-world.com/iba-cocktail/penicillin/"]
+description = "A honey-ginger Scotch sour finished with a smoky float."
+notes = ["This split-syrup specification uses equal amounts of honey syrup and ginger syrup instead of a combined honey-ginger syrup."]
+ingredients = [
+  { ingredient = "scotch", amount = "2", unit = "fl_oz", preparation = "unpeated blended Scotch" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "honey-syrup", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "ginger-syrup", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "peated-scotch", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Shake blended Scotch, lemon juice, and both syrups with ice.", "Strain into a rocks glass over fresh ice.", "Gently pour peated Scotch over the back of a spoon onto the surface."]

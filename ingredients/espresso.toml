@@ -1,0 +1,5 @@
+id = "espresso"
+name = "Espresso"
+aliases = ["espresso coffee", "freshly brewed espresso"]
+description = "Concentrated brewed coffee for coffee cocktails."
+notes = ["Strong brewed coffee can work in the Carajillo and Espresso Martini, with a lighter texture and usually less foam."]

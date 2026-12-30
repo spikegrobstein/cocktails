@@ -1,0 +1,11 @@
+id = "last-word"
+name = "Last Word"
+sources = ["https://iba-world.com/iba-cocktail/last-word/"]
+description = "Equal parts gin, herbal liqueur, maraschino, and lime."
+ingredients = [
+  { ingredient = "gin", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "green-chartreuse", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

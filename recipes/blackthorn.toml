@@ -1,0 +1,11 @@
+id = "blackthorn"
+name = "Blackthorn"
+sources = ["https://en.wikipedia.org/wiki/Blackthorn_(cocktail)"]
+notes = ["Uses the reference's sloe-gin/dry-vermouth version, not its Irish-whiskey version."]
+ingredients = [
+  { ingredient = "sloe-gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "1", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "1", unit = "dash" },
+  { ingredient = "absinthe", amount = "1", unit = "dash" },
+]
+instructions = ["Stir the ingredients over ice.", "Strain into a chilled cocktail glass."]

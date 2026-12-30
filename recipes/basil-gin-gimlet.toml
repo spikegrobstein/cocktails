@@ -1,0 +1,16 @@
+id = "basil-gin-gimlet"
+name = "Basil Gin Gimlet"
+sources = ["https://cooking.nytimes.com/recipes/1013650-live-basil-gimlet"]
+ingredients = [
+  { ingredient = "basil", amount = "5", unit = "leaf", preparation = "large" },
+  { ingredient = "gin", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = [
+  "Muddle basil and simple syrup",
+  "add gin, lime juice",
+  "add ice",
+  "shake",
+  "strain into glass",
+]

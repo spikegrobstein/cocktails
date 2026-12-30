@@ -1,0 +1,12 @@
+id = "black-russian"
+name = "Black Russian"
+sources = ["https://iba-world.com/iba-cocktail/black-russian/"]
+description = "A short, sweet coffee sipper."
+ingredients = [
+  { ingredient = "vodka", amount = "2", unit = "fl_oz" },
+  { ingredient = "coffee-liqueur", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Add everything to a rocks glass filled with ice.",
+  "Stir until chilled.",
+]

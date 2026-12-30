@@ -1,0 +1,7 @@
+id = "triple-sec"
+store_search = true
+name = "Triple sec"
+aliases = ["triplesec", "triple sec"]
+parents = ["orange-liqueur"]
+description = "A style of orange liqueur; Cointreau is one branded example."
+notes = ["Products vary considerably in sweetness and alcohol strength."]

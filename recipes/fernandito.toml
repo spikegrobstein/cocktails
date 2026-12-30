@@ -1,0 +1,9 @@
+id = "fernandito"
+name = "Fernandito"
+sources = ["https://iba-world.com/iba-cocktail/fernandito/"]
+notes = ["The reference tops with cola; 4 ounces is a house starting measure."]
+ingredients = [
+  { ingredient = "fernet-branca", amount = "1.75", unit = "fl_oz" },
+  { ingredient = "cola", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Add Fernet to a tall glass filled with ice.", "Pour in cold cola and gently combine."]

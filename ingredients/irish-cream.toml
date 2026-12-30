@@ -1,0 +1,7 @@
+id = "irish-cream"
+store_search = true
+name = "Irish cream liqueur"
+aliases = ["Irish cream"]
+parents = ["liqueur"]
+description = "A sweet dairy-cream and Irish-whiskey liqueur."
+notes = ["Contains dairy; follow the manufacturer's storage guidance."]

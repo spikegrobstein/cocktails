@@ -1,0 +1,10 @@
+id = "bourbon"
+store_search = true
+name = "Bourbon"
+aliases = ["bourbon whiskey", "bourbon whisky"]
+parents = ["whiskey"]
+description = "An American whiskey with a corn-led mash bill."
+substitutions = [
+  { ingredient = "rye", notes = "Often suitable in whiskey sours, Old Fashioneds, and Boulevardiers; generally gives a spicier, drier impression." },
+  { ingredient = "scotch", notes = "An experimental whiskey variation, not a flavor-equivalent swap. Peated Scotch can dominate; start with an unpeated style." },
+]

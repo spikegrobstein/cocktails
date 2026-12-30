@@ -1,0 +1,10 @@
+id = "bobby-burns"
+name = "Bobby Burns"
+sources = ["https://www.liquor.com/recipes/bobby-burns/"]
+description = "Scotch and sweet vermouth with herbal Bénédictine."
+ingredients = [
+  { ingredient = "scotch", amount = "2", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "benedictine", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a chilled cocktail glass."]

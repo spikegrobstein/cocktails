@@ -1,0 +1,11 @@
+id = "between-the-sheets"
+name = "Between the Sheets"
+sources = ["https://iba-world.com/iba-cocktail/between-the-sheets/"]
+notes = ["Rounded ounce measures; optional garnish omitted."]
+ingredients = [
+  { ingredient = "white-rum", amount = "1", unit = "fl_oz" },
+  { ingredient = "cognac", amount = "1", unit = "fl_oz" },
+  { ingredient = "triple-sec", amount = "1", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake with plenty of ice.", "Strain into a chilled coupe."]

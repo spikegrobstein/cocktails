@@ -1,0 +1,6 @@
+id = "dark-creme-de-cacao"
+store_search = true
+name = "Dark crème de cacao"
+aliases = ["dark creme de cacao", "brown creme de cacao"]
+parents = ["liqueur"]
+description = "A sweet, dark chocolate-flavored liqueur."

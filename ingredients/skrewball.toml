@@ -1,0 +1,7 @@
+id = "skrewball"
+store_search = true
+name = "Skrewball Peanut Butter Whiskey"
+aliases = ["Skrewball", "Screwball", "Skrewball peanut butter whiskey"]
+parents = ["whiskey"]
+description = "A sweet, peanut-butter-flavored whiskey product."
+notes = ["Not an exact replacement for plain bourbon or rye; sweetness and flavor require rebalancing."]

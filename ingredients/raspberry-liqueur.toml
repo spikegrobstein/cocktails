@@ -1,0 +1,5 @@
+id = "raspberry-liqueur"
+store_search = true
+name = "Raspberry liqueur"
+parents = ["liqueur"]
+description = "A sweet raspberry-flavored liqueur."

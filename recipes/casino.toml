@@ -1,0 +1,11 @@
+id = "casino"
+name = "Casino"
+sources = ["https://iba-world.com/iba-cocktail/casino/"]
+notes = ["House ounce measures based on the reference; optional garnishes omitted."]
+ingredients = [
+  { ingredient = "old-tom-gin", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "orange-bitters", amount = "2", unit = "dash" },
+]
+instructions = ["Shake the ingredients with ice.", "Strain into a chilled cocktail glass."]

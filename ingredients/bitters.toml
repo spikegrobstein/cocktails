@@ -1,0 +1,6 @@
+id = "bitters"
+store_search = true
+name = "Cocktail bitters"
+aliases = ["cocktail bitters"]
+description = "Concentrated cocktail seasonings generally measured in dashes."
+notes = ["Distinct from potable bitter aperitifs such as Campari."]

@@ -1,0 +1,11 @@
+id = "toronto"
+name = "Toronto"
+sources = ["https://www.liquor.com/recipes/toronto/"]
+description = "A rye-forward sipper with a measured dose of Fernet."
+ingredients = [
+  { ingredient = "rye", amount = "2", unit = "fl_oz" },
+  { ingredient = "fernet-branca", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a rocks glass over a large ice cube."]

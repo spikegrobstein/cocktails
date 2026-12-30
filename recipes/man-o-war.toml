@@ -1,0 +1,11 @@
+id = "man-o-war"
+name = "Man o' War"
+sources = ["https://www.liquor.com/recipes/man-o-war/"]
+notes = ["The reference allows curaçao or triple sec; optional garnishes omitted."]
+ingredients = [
+  { ingredient = "bourbon", amount = "2", unit = "fl_oz" },
+  { ingredient = "dry-curacao", alternatives = ["triple-sec"], amount = "1", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake the ingredients with ice.", "Strain into a chilled cocktail glass."]

@@ -1,0 +1,11 @@
+id = "golden-dream"
+name = "Golden Dream"
+sources = ["https://www.liquor.com/recipes/golden-dream/"]
+description = "A creamy orange-and-vanilla dessert cocktail."
+ingredients = [
+  { ingredient = "galliano", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "cointreau", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "orange-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "heavy-cream", amount = "0.375", unit = "fl_oz" },
+]
+instructions = ["Shake everything hard with ice.", "Strain into a chilled cocktail glass."]

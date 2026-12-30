@@ -1,0 +1,10 @@
+id = "snowball"
+name = "Snowball"
+sources = ["https://en.wikipedia.org/wiki/Snowball_(cocktail)"]
+notes = ["Equal-part advocaat and carbonated-lemonade specification with a measured lime squeeze."]
+ingredients = [
+  { ingredient = "advocaat", amount = "2", unit = "fl_oz" },
+  { ingredient = "sparkling-lemonade", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Shake advocaat and lime with ice.", "Strain over fresh ice in a tall glass and add sparkling lemonade."]

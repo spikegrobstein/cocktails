@@ -1,0 +1,11 @@
+id = "hemingway-daiquiri"
+name = "Hemingway Daiquiri"
+sources = ["https://iba-world.com/iba-cocktail/hemingway-special/"]
+description = "A dry rum sour with grapefruit and maraschino."
+ingredients = [
+  { ingredient = "white-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "grapefruit-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

@@ -1,0 +1,7 @@
+id = "peychauds-bitters"
+store_search = true
+name = "Peychaud's Bitters"
+aliases = ["Peychauds bitters"]
+parents = ["bitters"]
+description = "A branded New Orleans cocktail bitters with anise-like character."
+notes = ["Not an alias for Angostura-style aromatic bitters."]

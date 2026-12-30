@@ -1,0 +1,6 @@
+id = "fernet-branca"
+store_search = true
+name = "Fernet-Branca"
+aliases = ["Fernet Branca"]
+parents = ["amaro"]
+description = "An intensely bitter herbal amaro with a pronounced menthol character."

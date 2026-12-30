@@ -1,0 +1,9 @@
+id = "kir-royale"
+name = "Kir Royale"
+sources = ["https://en.wikipedia.org/wiki/Kir_royal"]
+notes = ["The reference's 9:1 ratio scaled to a single flute."]
+ingredients = [
+  { ingredient = "champagne", amount = "4.5", unit = "fl_oz" },
+  { ingredient = "creme-de-cassis", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Add cassis to a flute.", "Slowly pour in chilled Champagne."]

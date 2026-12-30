@@ -1,0 +1,12 @@
+id = "blue-hawaiian"
+name = "Blue Hawaiian"
+sources = ["https://en.wikipedia.org/wiki/Blue_Hawaiian"]
+notes = ["House measures for the reference's rum, coconut, pineapple, blue curaçao, and lemon combination; not the same drink as Blue Hawaii."]
+ingredients = [
+  { ingredient = "white-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "blue-curacao", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "pineapple-juice", amount = "2", unit = "fl_oz" },
+  { ingredient = "cream-of-coconut", amount = "1", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Blend the ingredients with a small scoop of crushed ice.", "Pour into a chilled tall glass."]

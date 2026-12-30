@@ -1,0 +1,12 @@
+id = "mai-tai"
+name = "Mai Tai"
+sources = ["https://iba-world.com/iba-cocktail/mai-tai/"]
+description = "A rum-forward lime sour with orange liqueur and almond syrup."
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz", preparation = "aged, standard strength" },
+  { ingredient = "dry-curacao", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "orgeat", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Pour into a rocks glass and top with crushed ice."]

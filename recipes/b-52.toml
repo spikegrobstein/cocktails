@@ -1,0 +1,10 @@
+id = "b-52"
+name = "B-52"
+sources = ["https://www.liquor.com/recipes/b-52/"]
+description = "A small layered coffee, cream, and orange-liqueur drink."
+ingredients = [
+  { ingredient = "coffee-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "irish-cream", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "grand-marnier", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Pour coffee liqueur into a small glass.", "Slowly pour Irish cream over the back of a spoon to form a layer.", "Layer Grand Marnier on top in the same way. Serve without lighting it."]

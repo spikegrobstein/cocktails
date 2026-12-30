@@ -1,0 +1,11 @@
+id = "batanga"
+name = "Batanga"
+sources = ["https://en.wikipedia.org/wiki/Batanga_(cocktail)"]
+notes = ["House measures based on the reference's tequila, cola, lime, and salt combination; excess rim salt is discarded."]
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "cola", amount = "4", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "salt", amount = "0.25", unit = "tsp" },
+]
+instructions = ["Wet the rim with a little measured lime juice and press into salt.", "Add ice, tequila, remaining lime, and cola, then stir gently."]

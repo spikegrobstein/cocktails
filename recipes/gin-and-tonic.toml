@@ -1,0 +1,13 @@
+id = "gin-and-tonic"
+name = "Gin and Tonic"
+sources = ["https://www.liquor.com/recipes/gin-and-tonic/"]
+description = "Crisp, bitter, and refreshing."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "tonic-water", amount = "4", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.25", unit = "fl_oz" },
+]
+instructions = [
+  "Add gin and lime juice to a tall glass filled with ice.",
+  "Top with cold tonic and stir gently.",
+]

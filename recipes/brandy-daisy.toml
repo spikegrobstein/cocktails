@@ -1,0 +1,11 @@
+id = "brandy-daisy"
+name = "Brandy Daisy"
+sources = ["https://en.wikipedia.org/wiki/Brandy_Daisy"]
+notes = ["Uses the reference's modern yellow-Chartreuse specification; soda splash fixed at 1 ounce."]
+ingredients = [
+  { ingredient = "brandy", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "yellow-chartreuse", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Shake brandy, Chartreuse, and lemon with ice.", "Strain into a chilled coupe and gently add soda."]

@@ -1,0 +1,11 @@
+id = "floradora"
+name = "Floradora"
+sources = ["https://www.liquor.com/recipes/floradora/"]
+notes = ["A 3-ounce ginger-mixer measure specifies the reference's top-up; either ginger ale or ginger beer is allowed."]
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "raspberry-syrup", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "ginger-ale", alternatives = ["ginger-beer"], amount = "3", unit = "fl_oz" },
+]
+instructions = ["Shake gin, lime, and raspberry syrup with ice.", "Strain into an ice-filled highball and gently add the ginger mixer."]

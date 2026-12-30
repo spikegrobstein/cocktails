@@ -1,0 +1,6 @@
+id = "grand-marnier"
+store_search = true
+name = "Grand Marnier Cordon Rouge"
+aliases = ["Grand Marnier"]
+parents = ["orange-liqueur"]
+description = "A Cognac-based orange liqueur, distinct from triple sec."

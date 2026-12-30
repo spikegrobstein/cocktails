@@ -1,0 +1,5 @@
+id = "brewed-coffee"
+name = "Brewed coffee"
+aliases = ["filter coffee"]
+description = "Brewed coffee, distinct from concentrated espresso."
+notes = ["Recipes specify whether it should be hot or cooled."]

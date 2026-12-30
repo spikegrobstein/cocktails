@@ -1,0 +1,4 @@
+id = "whole-egg"
+name = "Whole egg"
+description = "One egg, white and yolk together, with the shell removed."
+notes = ["Use a pasteurized egg for uncooked drinks. Alcohol does not reliably make raw egg safe."]

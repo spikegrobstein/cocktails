@@ -1,0 +1,14 @@
+id = "whiskey-sour"
+name = "Whiskey Sour"
+sources = ["https://www.bonappetit.com/recipe/whiskey-sour"]
+ingredients = [
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "whiskey", alternatives = ["bourbon"], amount = "2", unit = "fl_oz" },
+]
+instructions = [
+  "Add all ingredients to shaker",
+  "Add ice",
+  "shake",
+  "strain into glass",
+]

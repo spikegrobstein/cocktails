@@ -1,0 +1,14 @@
+id = "paloma"
+name = "Paloma"
+sources = ["https://iba-world.com/iba-cocktail/paloma/"]
+description = "A bright grapefruit-and-tequila highball."
+notes = ["Use grapefruit soda such as Squirt or Jarritos."]
+ingredients = [
+  { ingredient = "tequila", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "grapefruit-soda", amount = "4", unit = "fl_oz" },
+]
+instructions = [
+  "Add tequila and lime juice to a tall glass filled with ice.",
+  "Top with grapefruit soda and stir gently.",
+]

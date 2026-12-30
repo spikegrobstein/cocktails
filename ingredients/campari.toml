@@ -1,0 +1,10 @@
+id = "campari"
+store_search = true
+name = "Campari"
+parents = ["liqueur"]
+description = "An intensely bitter, citrusy red aperitif used in Negronis and Boulevardiers."
+notes = ["Aperol and Cynar can create variations but are not exact replacements."]
+
+[[store_links]]
+name = "Campari at Curiada"
+url = "https://curiada.com/products/campari-aperitivo"

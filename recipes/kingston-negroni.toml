@@ -1,0 +1,13 @@
+id = "kingston-negroni"
+name = "Kingston Negroni"
+sources = ["https://punchdrink.com/recipes/kingston-negroni/"]
+description = "A funky rum twist on a Negroni."
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "1", unit = "fl_oz" },
+  { ingredient = "campari", amount = "1", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Stir everything with ice until well chilled.",
+  "Strain into a rocks glass over fresh ice.",
+]

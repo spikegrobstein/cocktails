@@ -1,0 +1,13 @@
+id = "campari-and-tonic"
+name = "Campari and Tonic"
+description = "Bitter, fizzy, and easy to build."
+notes = ["House measured specification; no independently verified published source for these exact ratios has been attached."]
+ingredients = [
+  { ingredient = "campari", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "tonic-water", amount = "4", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.25", unit = "fl_oz" },
+]
+instructions = [
+  "Add Campari and lime juice to a tall glass filled with ice.",
+  "Top with tonic and stir gently.",
+]

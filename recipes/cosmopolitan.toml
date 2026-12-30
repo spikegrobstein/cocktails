@@ -1,0 +1,15 @@
+id = "cosmopolitan"
+name = "Cosmopolitan"
+sources = ["https://iba-world.com/iba-cocktail/cosmopolitan/"]
+description = "Citrusy, lightly fruity, and tart. Regular vodka works well here."
+notes = ["Use sweetened cranberry juice cocktail, not unsweetened pure cranberry juice."]
+ingredients = [
+  { ingredient = "vodka", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "cointreau", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "cranberry-juice-cocktail", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a chilled cocktail glass.",
+]

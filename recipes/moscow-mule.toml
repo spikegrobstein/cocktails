@@ -1,0 +1,10 @@
+id = "moscow-mule"
+name = "Moscow Mule"
+sources = ["https://iba-world.com/iba-cocktail/moscow-mule/"]
+description = "Vodka, lime, and spicy ginger beer."
+ingredients = [
+  { ingredient = "vodka", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "ginger-beer", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Add vodka and lime juice to a mug or tall glass filled with ice.", "Top with ginger beer and stir gently."]

@@ -1,0 +1,11 @@
+id = "champagne-cocktail"
+name = "Champagne Cocktail"
+sources = ["https://iba-world.com/iba-cocktail/champagne-cocktail/"]
+notes = ["Rounded ounce measures; optional Grand Marnier and garnishes omitted."]
+ingredients = [
+  { ingredient = "champagne", amount = "3", unit = "fl_oz" },
+  { ingredient = "cognac", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+  { ingredient = "sugar-cube", amount = "1", unit = "piece" },
+]
+instructions = ["Place the sugar cube in a flute and wet it with bitters.", "Add Cognac and slowly top with chilled Champagne."]

@@ -1,0 +1,5 @@
+id = "mezcal"
+store_search = true
+name = "Mezcal"
+description = "A Mexican agave spirit; an espadín style is a useful starting point for these drinks."
+notes = ["Smokiness and alcohol strength vary substantially."]

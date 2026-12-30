@@ -1,0 +1,5 @@
+id = "club-soda"
+name = "Club soda"
+aliases = ["soda water"]
+description = "Unsweetened carbonated water, often with added minerals."
+notes = ["Plain unsweetened sparkling water works in most highballs. Tonic and ginger ale are not equivalent."]

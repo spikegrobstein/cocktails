@@ -1,0 +1,6 @@
+id = "ginger-beer"
+name = "Ginger beer"
+description = "A spicy ginger soft drink; use a nonalcoholic bottling for these recipes."
+substitutions = [
+  { ingredient = "ginger-ale", notes = "Makes a milder variation of a ginger-beer highball, including El Diablo; not the same ginger intensity." },
+]

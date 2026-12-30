@@ -1,0 +1,9 @@
+id = "jamaican-rum"
+store_search = true
+name = "Jamaican rum"
+parents = ["rum"]
+description = "Rum from Jamaica, often with a distinctive fruity, funky character."
+notes = ["The current recipes assume roughly 40–46% ABV, not an overproof bottling."]
+substitutions = [
+  { ingredient = "rum", notes = "Other rum styles can work in sours and highballs but may lack the intended Jamaican character. Use comparable alcohol strength." },
+]

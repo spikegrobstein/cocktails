@@ -1,0 +1,10 @@
+id = "aperol-spritz"
+name = "Aperol Spritz"
+sources = ["https://iba-world.com/iba-cocktail/spritz/"]
+notes = ["Ounce adaptation with a measured 1-ounce soda splash."]
+ingredients = [
+  { ingredient = "prosecco", amount = "3", unit = "fl_oz" },
+  { ingredient = "aperol", amount = "2", unit = "fl_oz" },
+  { ingredient = "club-soda", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Fill a wine glass with ice.", "Add prosecco, Aperol, and soda, then stir gently."]

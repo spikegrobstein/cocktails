@@ -1,0 +1,11 @@
+id = "horsefeather"
+name = "Horsefeather"
+sources = ["https://en.wikipedia.org/wiki/Horsefeather_(cocktail)"]
+notes = ["A 0.25-ounce lemon measure specifies the reference's squirt; garnish omitted."]
+ingredients = [
+  { ingredient = "rye", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "ginger-beer", amount = "4", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "3", unit = "dash" },
+  { ingredient = "lemon-juice", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Add rye, bitters, and lemon juice to an ice-filled highball.", "Top with ginger beer and stir gently."]

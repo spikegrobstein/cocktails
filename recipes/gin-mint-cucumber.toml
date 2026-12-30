@@ -1,0 +1,17 @@
+id = "gin-mint-cucumber"
+name = "Gin Cucumber Mint"
+sources = ["https://cookieandkate.com/cucumber-mint-gimlet-recipe/"]
+ingredients = [
+  { ingredient = "cucumber", amount = "2", unit = "inch", preparation = "halved and quartered" },
+  { ingredient = "mint", amount = "10", unit = "leaf" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "gin", amount = "1.5", unit = "fl_oz" },
+]
+instructions = [
+  "muddle cucumber, mint and simple syrup in shaker",
+  "add rest of ingredients",
+  "add ice",
+  "shake",
+  "strain into glass",
+]

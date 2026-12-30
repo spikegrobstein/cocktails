@@ -1,0 +1,11 @@
+id = "bijou"
+name = "Bijou"
+sources = ["https://www.liquor.com/recipes/bijou/"]
+description = "An herbal, gin-forward specification of the gin, vermouth, and Chartreuse classic."
+ingredients = [
+  { ingredient = "gin", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "green-chartreuse", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = ["Stir everything with ice until well chilled.", "Strain into a chilled cocktail glass."]

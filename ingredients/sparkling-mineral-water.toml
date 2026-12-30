@@ -1,0 +1,6 @@
+id = "sparkling-mineral-water"
+name = "Sparkling mineral water"
+description = "Unsweetened carbonated mineral water."
+substitutions = [
+  { ingredient = "club-soda", notes = "Works in Ranch Water and other highballs, with a different mineral profile and carbonation." },
+]

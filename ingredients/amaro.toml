@@ -1,0 +1,7 @@
+id = "amaro"
+store_search = true
+name = "Amaro"
+aliases = ["amari"]
+parents = ["liqueur"]
+description = "A category of bittersweet herbal liqueurs with widely varying flavors and strengths."
+notes = ["Category membership does not mean two amari are interchangeable."]

@@ -1,0 +1,5 @@
+id = "agave-syrup"
+name = "Agave syrup"
+aliases = ["agave nectar"]
+description = "Undiluted agave nectar used as a cocktail sweetener."
+notes = ["These measures use the syrup as sold, not a diluted agave-and-water mix."]

@@ -1,0 +1,10 @@
+id = "planters-punch"
+name = "Planter's Punch"
+sources = ["https://iba-world.com/iba-cocktail/planters-punch/"]
+notes = ["The reference uses sugar cane juice, not sugar syrup; this is its simple three-ingredient specification."]
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "sugar-cane-juice", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Stir together in a tumbler.", "Add ice and stir again to chill."]

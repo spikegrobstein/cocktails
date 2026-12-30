@@ -1,0 +1,10 @@
+id = "alaska"
+name = "Alaska"
+sources = ["https://www.liquor.com/recipes/alaska/"]
+notes = ["Optional lemon twist omitted."]
+ingredients = [
+  { ingredient = "gin", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "yellow-chartreuse", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = ["Stir with ice until cold.", "Strain into a chilled coupe."]

@@ -1,0 +1,11 @@
+id = "preakness"
+name = "Preakness"
+sources = ["https://www.liquor.com/recipes/preakness/"]
+notes = ["Optional lemon garnish omitted."]
+ingredients = [
+  { ingredient = "rye", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "benedictine", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "1", unit = "dash" },
+]
+instructions = ["Stir over ice until cold.", "Strain into a chilled cocktail glass."]

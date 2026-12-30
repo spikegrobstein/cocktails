@@ -1,0 +1,6 @@
+id = "creme-de-violette"
+store_search = true
+name = "Crème de violette"
+aliases = ["creme de violette", "violet liqueur"]
+parents = ["liqueur"]
+description = "A floral violet liqueur; small measures can have a strong effect."

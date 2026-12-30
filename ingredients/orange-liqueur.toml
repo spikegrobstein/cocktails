@@ -1,0 +1,7 @@
+id = "orange-liqueur"
+store_search = true
+name = "Orange liqueur"
+aliases = ["orange liquor", "orange liqeur"]
+parents = ["liqueur"]
+description = "A category of orange-flavored liqueurs, including triple sec."
+notes = ["Orange liqueurs differ in base spirit, sweetness, and strength; membership is not an exact substitution guarantee."]

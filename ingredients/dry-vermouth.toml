@@ -1,0 +1,7 @@
+id = "dry-vermouth"
+store_search = true
+name = "Dry vermouth"
+aliases = ["French dry vermouth"]
+parents = ["vermouth"]
+description = "A dry style of aromatized fortified wine."
+notes = ["Keep refrigerated after opening. Not interchangeable with sweet vermouth."]

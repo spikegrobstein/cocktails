@@ -1,0 +1,9 @@
+id = "aromatic-bitters"
+store_search = true
+name = "Aromatic bitters"
+parents = ["bitters"]
+description = "Concentrated aromatic cocktail bitters, used by the dash."
+notes = ["The display name describes a style; Angostura is a common product in that style."]
+substitutions = [
+  { ingredient = "orange-bitters", notes = "A different citrus-led seasoning for stirred drinks; not the same flavor." },
+]

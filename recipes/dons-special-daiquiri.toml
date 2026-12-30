@@ -1,0 +1,12 @@
+id = "dons-special-daiquiri"
+name = "Don's Special Daiquiri"
+sources = ["https://iba-world.com/iba-cocktail/dons-special-daiquiri/"]
+notes = ["House ounce adaptation using aged Jamaican rum and light Cuban-style rum."]
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "1", unit = "fl_oz", preparation = "aged" },
+  { ingredient = "white-rum", amount = "0.5", unit = "fl_oz", preparation = "light Cuban style" },
+  { ingredient = "passion-fruit-syrup", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "honey-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake with ice until thoroughly chilled.", "Strain into a chilled cocktail glass."]

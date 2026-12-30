@@ -1,0 +1,10 @@
+id = "sea-breeze"
+name = "Sea Breeze"
+sources = ["https://iba-world.com/iba-cocktail/sea-breeze/"]
+description = "Vodka with cranberry and grapefruit."
+ingredients = [
+  { ingredient = "vodka", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "cranberry-juice-cocktail", amount = "3", unit = "fl_oz" },
+  { ingredient = "grapefruit-juice", amount = "1", unit = "fl_oz" },
+]
+instructions = ["Add everything to a tall glass filled with ice.", "Stir to combine."]

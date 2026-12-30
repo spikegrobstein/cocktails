@@ -1,0 +1,10 @@
+id = "dirty-martini"
+name = "Dirty Martini"
+sources = ["https://www.liquor.com/recipes/dirty-martini/"]
+notes = ["Gin and vodka are explicit alternatives in the reference. Optional olive garnish omitted."]
+ingredients = [
+  { ingredient = "gin", alternatives = ["vodka"], amount = "2.5", unit = "fl_oz" },
+  { ingredient = "dry-vermouth", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "olive-brine", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake ingredients with ice until very cold.", "Strain into a chilled cocktail glass."]

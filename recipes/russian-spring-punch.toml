@@ -1,0 +1,12 @@
+id = "russian-spring-punch"
+name = "Russian Spring Punch"
+sources = ["https://iba-world.com/iba-cocktail/russian-spring-punch/"]
+notes = ["House ounce measures; 2 ounces of sparkling wine specify the reference's top-up."]
+ingredients = [
+  { ingredient = "vodka", amount = "1", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "creme-de-cassis", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.375", unit = "fl_oz" },
+  { ingredient = "prosecco", amount = "2", unit = "fl_oz" },
+]
+instructions = ["Shake everything except prosecco with ice.", "Strain over fresh ice in a tall glass and add the prosecco gently."]

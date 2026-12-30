@@ -1,0 +1,10 @@
+id = "horses-neck"
+name = "Horse's Neck"
+sources = ["https://iba-world.com/iba-cocktail/horses-neck/"]
+notes = ["Rounded ounce measures; includes the reference's optional bitters, but omits its lemon-peel garnish."]
+ingredients = [
+  { ingredient = "cognac", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "ginger-ale", amount = "4", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "1", unit = "dash" },
+]
+instructions = ["Add Cognac and bitters to a tall glass with ice.", "Top with ginger ale and stir gently."]

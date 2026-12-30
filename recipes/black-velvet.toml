@@ -1,0 +1,9 @@
+id = "black-velvet"
+name = "Black Velvet"
+sources = ["https://en.wikipedia.org/wiki/Black_velvet_(cocktail)"]
+notes = ["Equal-parts house serving based on the referenced beer-and-Champagne combination."]
+ingredients = [
+  { ingredient = "stout", amount = "3", unit = "fl_oz" },
+  { ingredient = "champagne", amount = "3", unit = "fl_oz" },
+]
+instructions = ["Pour chilled stout into a tall glass.", "Slowly add chilled Champagne; do not shake."]

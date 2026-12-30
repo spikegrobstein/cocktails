@@ -1,0 +1,12 @@
+id = "division-bell"
+name = "Division Bell"
+sources = ["https://punchdrink.com/recipes/division-bell/"]
+description = "Mezcal, Aperol, maraschino, and lime."
+notes = ["House specification uses 0.25 ounce maraschino; the linked specification uses 0.5 ounce."]
+ingredients = [
+  { ingredient = "mezcal", amount = "1", unit = "fl_oz" },
+  { ingredient = "aperol", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "maraschino-liqueur", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.75", unit = "fl_oz" },
+]
+instructions = ["Shake everything with ice.", "Strain into a chilled cocktail glass."]

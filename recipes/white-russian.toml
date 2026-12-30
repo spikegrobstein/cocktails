@@ -1,0 +1,13 @@
+id = "white-russian"
+name = "White Russian"
+sources = ["https://www.liquor.com/recipes/white-russian/"]
+description = "Creamy coffee and vodka."
+ingredients = [
+  { ingredient = "vodka", amount = "2", unit = "fl_oz" },
+  { ingredient = "coffee-liqueur", amount = "1", unit = "fl_oz" },
+  { ingredient = "heavy-cream", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Add vodka and coffee liqueur to a rocks glass filled with ice.",
+  "Pour in cream and stir to combine.",
+]

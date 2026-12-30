@@ -1,0 +1,9 @@
+id = "death-in-the-afternoon"
+name = "Death in the Afternoon"
+sources = ["https://en.wikipedia.org/wiki/Death_in_the_Afternoon_(cocktail)"]
+notes = ["House serving measures for the referenced absinthe-and-Champagne drink; not a quotation of the historical recipe."]
+ingredients = [
+  { ingredient = "absinthe", amount = "1", unit = "fl_oz" },
+  { ingredient = "champagne", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Pour absinthe into a flute.", "Slowly add chilled Champagne."]

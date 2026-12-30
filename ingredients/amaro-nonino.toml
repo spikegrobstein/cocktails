@@ -1,0 +1,7 @@
+id = "amaro-nonino"
+store_search = true
+name = "Amaro Nonino"
+aliases = ["Amaro Nonino Quintessentia"]
+parents = ["amaro"]
+description = "A bittersweet Italian amaro used in the Paper Plane."
+notes = ["Other amari change the balance of a Paper Plane; Cynar is not an exact replacement."]

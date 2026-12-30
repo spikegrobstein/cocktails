@@ -1,0 +1,4 @@
+id = "egg-yolk"
+name = "Egg yolk"
+description = "The yolk portion of an egg for flips."
+notes = ["Use pasteurized yolk in uncooked drinks. Alcohol does not reliably make raw eggs safe."]

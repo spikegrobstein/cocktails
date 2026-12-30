@@ -1,0 +1,9 @@
+id = "pink-gin"
+name = "Pink Gin"
+sources = ["https://en.wikipedia.org/wiki/Pink_gin"]
+notes = ["House stirred specification; dilution comes from ice instead of a separate water measure. This is not a pink-colored flavored gin product."]
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = ["Stir gin and bitters with ice until well chilled and diluted.", "Strain into a chilled cocktail glass."]

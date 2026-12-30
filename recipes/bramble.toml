@@ -1,0 +1,11 @@
+id = "bramble"
+name = "Bramble"
+sources = ["https://iba-world.com/iba-cocktail/bramble/"]
+description = "A gin sour finished with blackberry liqueur."
+ingredients = [
+  { ingredient = "gin", amount = "2", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "1", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "creme-de-mure", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Shake gin, lemon juice, and syrup with ice.", "Strain into a rocks glass filled with crushed ice.", "Drizzle blackberry liqueur over the top."]

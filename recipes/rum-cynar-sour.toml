@@ -1,0 +1,14 @@
+id = "rum-cynar-sour"
+name = "Jamaican Rum and Cynar Sour"
+description = "A house-style sour: funky, earthy, and citrusy, adapted for Cynar 70."
+notes = ["Start with this smaller Cynar 70 pour so it doesn't dominate the rum; adjust sweetness to taste.", "House recipe developed for this collection; no independently verified published source for this exact specification."]
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "cynar-70", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.5", unit = "fl_oz" },
+]
+instructions = [
+  "Shake everything with ice.",
+  "Strain into a rocks glass over fresh ice.",
+]

@@ -1,0 +1,13 @@
+id = "simple-syrup"
+name = "Simple syrup"
+aliases = ["sugar syrup", "1:1 simple syrup"]
+description = "Equal parts white sugar and water by volume, matching the recipes in this collection."
+instructions = [
+  "Combine 1 part white sugar with 1 part water by volume.",
+  "Stir until dissolved, warming gently if needed.",
+  "Cool before using, then refrigerate in a clean, covered container.",
+]
+notes = ["This is 1:1 syrup, not 2:1 rich syrup. Use the same measuring vessel for the sugar and water."]
+substitutions = [
+  { ingredient = "honey-syrup", notes = "Adds honey flavor in place of neutral sweetness. Start with the same measure in a sour, then adjust to taste; it is a variation, not an exact equivalent." },
+]

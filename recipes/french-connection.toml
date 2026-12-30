@@ -1,0 +1,9 @@
+id = "french-connection"
+name = "French Connection"
+sources = ["https://iba-world.com/iba-cocktail/french-connection/"]
+notes = ["Equal-part specification scaled to convenient ounce measures."]
+ingredients = [
+  { ingredient = "cognac", amount = "1.25", unit = "fl_oz" },
+  { ingredient = "amaretto", amount = "1.25", unit = "fl_oz" },
+]
+instructions = ["Combine over ice in a rocks glass.", "Stir until chilled."]

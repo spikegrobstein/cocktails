@@ -1,0 +1,10 @@
+id = "rabo-de-galo"
+name = "Rabo de Galo"
+sources = ["https://iba-world.com/iba-cocktail/rabo-de-galo/"]
+notes = ["Rounded ounce measures; standard Cynar, not Cynar 70. Optional bitters omitted."]
+ingredients = [
+  { ingredient = "cachaca", amount = "2", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "cynar", amount = "0.5", unit = "fl_oz" },
+]
+instructions = ["Stir the three ingredients with ice.", "Strain into a rocks glass over fresh ice."]

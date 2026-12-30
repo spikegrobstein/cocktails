@@ -1,0 +1,10 @@
+id = "kentucky-mule"
+name = "Kentucky Mule"
+sources = ["https://www.liquor.com/recipes/kentucky-mule/"]
+notes = ["Ginger beer top-up fixed at a house measure of 4 ounces; mint garnish omitted."]
+ingredients = [
+  { ingredient = "bourbon", amount = "2", unit = "fl_oz" },
+  { ingredient = "lime-juice", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "ginger-beer", amount = "4", unit = "fl_oz" },
+]
+instructions = ["Add bourbon and lime to a tall glass or mug with ice.", "Top with ginger beer and stir gently."]

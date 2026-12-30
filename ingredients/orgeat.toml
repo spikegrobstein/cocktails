@@ -1,0 +1,5 @@
+id = "orgeat"
+name = "Orgeat"
+aliases = ["almond orgeat", "orgeat syrup"]
+description = "A sweet almond syrup, often scented with orange blossom."
+notes = ["Usually contains tree nuts. Check the product's ingredients and allergen information."]

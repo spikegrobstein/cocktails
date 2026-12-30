@@ -1,0 +1,14 @@
+id = "rum-old-fashioned"
+name = "Rum Old Fashioned"
+sources = ["https://iba-world.com/iba-cocktail/old-fashioned/"]
+description = "A simple way to show off Jamaican rum."
+notes = ["House rum variation of the whiskey Old Fashioned family; the reference is a structural starting point, not this exact rum specification."]
+ingredients = [
+  { ingredient = "jamaican-rum", amount = "2", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "aromatic-bitters", amount = "2", unit = "dash" },
+]
+instructions = [
+  "Stir everything with ice until chilled.",
+  "Strain into a rocks glass over a large ice cube.",
+]

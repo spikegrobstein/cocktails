@@ -1,0 +1,5 @@
+id = "sugar-cane-juice"
+name = "Sugar cane juice"
+aliases = ["sugarcane juice"]
+description = "Fresh juice pressed from sugarcane."
+notes = ["Not cane syrup or simple syrup."]

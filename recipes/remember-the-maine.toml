@@ -1,0 +1,11 @@
+id = "remember-the-maine"
+name = "Remember the Maine"
+sources = ["https://iba-world.com/iba-cocktail/remember-the-maine/"]
+notes = ["Ounce adaptation; cherry liqueur is distinct from maraschino liqueur."]
+ingredients = [
+  { ingredient = "rye", amount = "2", unit = "fl_oz" },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "cherry-liqueur", amount = "0.5", unit = "fl_oz" },
+  { ingredient = "absinthe", amount = "0.25", unit = "fl_oz" },
+]
+instructions = ["Stir all ingredients with ice until cold.", "Strain into a chilled cocktail glass."]

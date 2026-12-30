@@ -1,0 +1,7 @@
+id = "white-creme-de-cacao"
+store_search = true
+name = "White crème de cacao"
+aliases = ["white creme de cacao", "clear creme de cacao"]
+parents = ["liqueur"]
+description = "A clear, sweet chocolate liqueur."
+notes = ["Distinct from cream liqueur; crème here refers to sweetness, not dairy."]

@@ -1,0 +1,6 @@
+id = "cachaca"
+store_search = true
+name = "Cachaça"
+aliases = ["cachaca"]
+description = "A Brazilian spirit distilled from fermented sugarcane juice."
+notes = ["Distinct from generic white rum; unaged or lightly rested styles suit Caipirinhas."]

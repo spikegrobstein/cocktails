@@ -1,0 +1,9 @@
+id = "kahlua"
+store_search = true
+name = "Kahlúa"
+aliases = ["Kahlua"]
+parents = ["coffee-liqueur"]
+description = "A branded coffee liqueur."
+substitutions = [
+  { ingredient = "coffee-liqueur", notes = "Another coffee liqueur can work in coffee cocktails; sweetness, strength, and coffee intensity may require adjustments." },
+]
