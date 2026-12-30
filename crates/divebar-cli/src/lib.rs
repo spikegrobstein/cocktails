@@ -68,7 +68,16 @@ fn execute(mut cli: cli::Cli) -> Result<ExitCode> {
 
     let response = match command {
         cli::command::Command::Interactive => {
-            divebar_tui::run(catalog, inventory, cli.color.enabled())?;
+            let scheme = divebar_tui::Colorscheme::load(&cli.colorscheme)?;
+            let depth = cli
+                .color_depth
+                .unwrap_or_default()
+                .resolve(cli.color.enabled());
+            divebar_tui::run_with_theme(
+                catalog,
+                inventory,
+                divebar_tui::Theme::new(scheme, depth),
+            )?;
 
             return Ok(ExitCode::SUCCESS);
         }

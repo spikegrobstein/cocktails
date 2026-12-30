@@ -2,11 +2,12 @@
 
 use std::{ffi::OsString, path::PathBuf};
 
-use clap::{CommandFactory, FromArgMatches, Parser};
+use clap::{CommandFactory, FromArgMatches, Parser, ValueEnum};
 
 use crate::output::format::OutputFormat;
 use color_mode::ColorMode;
 use command::Command;
+use terminal_colors::TerminalColors;
 
 /// Terminal color policy shared by help and pretty output.
 pub(crate) mod color_mode;
@@ -28,6 +29,9 @@ mod recipes;
 
 /// Catalog validation reporting.
 pub(crate) mod validate;
+
+/// Interactive RGB/indexed/ANSI capability overrides.
+mod terminal_colors;
 
 /// Divebar's global options and selected subcommand.
 #[derive(Debug, Parser)]
@@ -65,9 +69,22 @@ pub(crate) struct Cli {
     #[arg(long, short = 'o', global = true, value_enum, default_value_t = OutputFormat::Pretty)]
     pub(crate) output: OutputFormat,
 
-    /// Color policy for help and pretty output.
+    /// Color policy for help, pretty output, and the interactive browser.
     #[arg(long, global = true, value_enum, default_value_t = ColorMode::Auto)]
     pub(crate) color: ColorMode,
+
+    /// Interactive colorscheme: tokyonight, catppuccin, or a local TOML file.
+    #[arg(
+        long,
+        global = true,
+        env = "DIVEBAR_COLORSCHEME",
+        default_value = "tokyonight"
+    )]
+    pub(crate) colorscheme: PathBuf,
+
+    /// Interactive color depth (DIVEBAR_COLOR_DEPTH; default: auto).
+    #[arg(long, global = true, value_enum)]
+    pub(crate) color_depth: Option<TerminalColors>,
 
     /// Operation to perform; omitted commands open the interactive browser.
     #[command(subcommand)]
@@ -86,7 +103,32 @@ impl Cli {
         let color = help_color(&args);
         let matches = Self::command().color(color).try_get_matches_from(args)?;
 
-        Self::from_arg_matches(&matches)
+        let mut cli = Self::from_arg_matches(&matches)?;
+
+        // Resolve this fallback after global options have propagated. Otherwise
+        // Clap validates an invalid root env value before a post-subcommand override.
+        if cli.color_depth.is_none() {
+            let depth = match std::env::var_os("DIVEBAR_COLOR_DEPTH") {
+                None => TerminalColors::Auto,
+                Some(value) => {
+                    let value = value.into_string().map_err(|_| {
+                        Self::command().error(
+                            clap::error::ErrorKind::InvalidValue,
+                            "DIVEBAR_COLOR_DEPTH must be UTF-8",
+                        )
+                    })?;
+                    TerminalColors::from_str(&value, false).map_err(|error| {
+                        Self::command().error(
+                            clap::error::ErrorKind::InvalidValue,
+                            format!("invalid DIVEBAR_COLOR_DEPTH: {error}"),
+                        )
+                    })?
+                }
+            };
+            cli.color_depth = Some(depth);
+        }
+
+        Ok(cli)
     }
 }
 

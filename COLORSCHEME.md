@@ -13,6 +13,26 @@ process's current working directory, independently of catalog paths.
 The built-in files live in [`crates/divebar-tui/colorschemes/`](crates/divebar-tui/colorschemes/).
 They are valid examples of the public plugin format.
 
+## Selecting a scheme
+
+```sh
+divebar --colorscheme tokyonight
+divebar interactive --colorscheme catppuccin
+divebar --colorscheme ./my-theme.toml --color-depth truecolor
+```
+
+`--colorscheme NAME_OR_PATH` defaults to `tokyonight`; `DIVEBAR_COLORSCHEME`
+provides an environment default. Explicit CLI values win. Built-in names are
+exact and case-sensitive; other values are treated as local file paths.
+
+`--color-depth auto|truecolor|256|16` (environment: `DIVEBAR_COLOR_DEPTH`) defaults
+to automatic detection. Use an explicit depth when terminal hints are incomplete.
+`--color never` and automatic `NO_COLOR` policy still win over depth settings.
+These two theme options affect only the interactive browser; other commands and
+help/version never load theme files. An invalid selected file fails before raw
+mode, even when colors are disabled. There is no automatic directory scan,
+network fetching, or fallback to another scheme on a plugin error.
+
 ## Version 1 format
 
 Copy this complete example into a UTF-8 file such as `my-theme.toml`:

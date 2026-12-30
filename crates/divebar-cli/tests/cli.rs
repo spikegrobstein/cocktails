@@ -27,6 +27,8 @@ fn command() -> Command {
         "DIVEBAR_INGREDIENTS_DIR",
         "DIVEBAR_RECIPES_DIR",
         "DIVEBAR_INVENTORY_FILE",
+        "DIVEBAR_COLORSCHEME",
+        "DIVEBAR_COLOR_DEPTH",
         "NO_COLOR",
         "CLICOLOR",
         "CLICOLOR_FORCE",

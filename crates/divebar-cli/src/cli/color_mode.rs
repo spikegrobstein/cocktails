@@ -4,7 +4,7 @@ use std::io::{self, IsTerminal};
 
 use clap::ValueEnum;
 
-/// Whether ANSI styling should be enabled for help and pretty output.
+/// Whether colors should be enabled for help, pretty output, and interactive themes.
 #[derive(Debug, Clone, Copy, ValueEnum)]
 pub(crate) enum ColorMode {
     /// Enable styling on a terminal unless NO_COLOR is set.
