@@ -130,6 +130,7 @@ fn preview_focus_and_search_text() {
 #[test]
 fn disabled_store_search_and_empty_catalog() {
     let mut app = app();
+    key(&mut app, KeyCode::Char('f'));
     ingredient(&mut app, "simple-syrup");
     key(&mut app, KeyCode::Char('^'));
     assert!(app.shopping_links().is_empty());

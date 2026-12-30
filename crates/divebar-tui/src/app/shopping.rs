@@ -112,6 +112,8 @@ mod tests {
             None,
             false,
         );
+        // This fixture has no recipes; reveal unused ingredients before shopping.
+        app.handle_key(KeyEvent::new(KeyCode::Char('f'), KeyModifiers::NONE));
         app.handle_key(KeyEvent::new(KeyCode::Char('^'), KeyModifiers::NONE));
         assert!(app.pending_url.is_none());
         app.handle_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));

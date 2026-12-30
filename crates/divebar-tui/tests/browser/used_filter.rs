@@ -2,10 +2,13 @@
 
 use super::*;
 
-/// The toggle starts off, preserves a surviving selection, and restores omitted rows.
+/// The toggle starts on, preserves a surviving selection, and restores omitted rows.
 #[test]
 fn toggle_preserves_search_sort_and_selection() {
     let mut app = app();
+    assert!(app.used_only());
+    assert!(!app.visible_ingredients().any(|i| i.id == "simple-syrup"));
+    key(&mut app, KeyCode::Char('f'));
     let original: Vec<_> = app.visible_ingredients().map(|i| i.id.clone()).collect();
     assert!(original.iter().any(|id| id == "simple-syrup"));
     assert!(!app.used_only());
@@ -34,7 +37,6 @@ fn toggle_preserves_search_sort_and_selection() {
 fn empty_results_and_empty_catalog_are_safe() {
     let mut app = app();
     search(&mut app, "simple-syrup");
-    key(&mut app, KeyCode::Char('f'));
     assert_eq!(app.visible_ingredients().count(), 0);
     assert!(app.selected_ingredient().is_none());
     key(&mut app, KeyCode::Down);
@@ -45,7 +47,6 @@ fn empty_results_and_empty_catalog_are_safe() {
     assert_eq!(app.selected_ingredient().unwrap().id, "simple-syrup");
 
     let mut empty = App::new(Catalog::new(vec![], vec![]).unwrap(), None, false);
-    key(&mut empty, KeyCode::Char('f'));
     assert!(empty.used_only());
     assert_eq!(empty.visible_ingredients().count(), 0);
     screen(&mut empty, 60, 10);
@@ -57,7 +58,7 @@ fn inventory_and_category_settings_recompute_visibility() {
     let catalog = catalog();
     let inventory = Inventory::from_text("gin\ncampari\nbourbon\n", &catalog).unwrap();
     let mut app = App::new(catalog, Some(inventory), false);
-    key(&mut app, KeyCode::Char('f'));
+    assert!(app.used_only());
     assert_eq!(
         app.visible_ingredients()
             .map(|i| i.id.as_str())
@@ -78,6 +79,7 @@ fn inventory_and_category_settings_recompute_visibility() {
 #[test]
 fn toggle_is_context_sensitive_and_press_only() {
     let mut app = app();
+    key(&mut app, KeyCode::Char('f'));
     key(&mut app, KeyCode::Char('/'));
     key(&mut app, KeyCode::Char('f'));
     assert_eq!(app.query(), "f");
@@ -119,7 +121,7 @@ fn explicit_alternatives_are_not_hidden() {
     let mut recipes = catalog.recipes().to_vec();
     recipes[0].ingredients[0].alternatives.push("rye".into());
     let catalog = Catalog::new(catalog.ingredients().to_vec(), recipes).unwrap();
-    let mut app = App::new(catalog, None, false);
-    key(&mut app, KeyCode::Char('f'));
+    let app = App::new(catalog, None, false);
+    assert!(app.used_only());
     assert!(app.visible_ingredients().any(|i| i.id == "rye"));
 }

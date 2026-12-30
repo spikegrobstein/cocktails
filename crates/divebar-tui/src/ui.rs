@@ -797,6 +797,8 @@ mod tests {
         let catalog = divebar::Catalog::new(vec![ingredient], vec![]).unwrap();
         let inventory = divebar::Inventory::from_text("gin", &catalog).unwrap();
         let mut app = App::new(catalog, Some(inventory), false);
+        app.used_only = false;
+        app.refresh();
         for width in 60..=160 {
             let lines = legend_lines(&app, width);
             assert!(

@@ -520,6 +520,7 @@ fn count_sorting_and_reversal() {
 #[test]
 fn ingredient_category_scope() {
     let mut app = app();
+    key(&mut app, KeyCode::Char('f'));
 
     ingredient(&mut app, "whiskey");
     key(&mut app, KeyCode::Char('r'));

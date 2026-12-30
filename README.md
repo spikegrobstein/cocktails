@@ -152,7 +152,7 @@ Link styling and reverse-video selection apply only to the linked name or URL, n
 
 Ingredient sorting cycles between name and drink-use count; recipe sorting cycles between name and ingredient count, since recipes have no usage-history data. Counts sort highest first by default; `S` reverses. Availability and subtype settings affect ingredient use counts. More useful future sorts would be missing-supply count and similarity to a selected drink; preparation time would need additional metadata.
 
-The `f` ingredient filter starts off and combines with fuzzy search. When on, it
+The `f` ingredient filter starts on and combines with fuzzy search. When on, it
 hides ingredients with zero displayed drink uses under the current availability
 and category-descendant settings. The header shows “with drinks only”; toggling
 it off restores unused ingredients without clearing search or sorting. Search

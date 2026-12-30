@@ -114,7 +114,7 @@ pub struct App {
 }
 
 impl App {
-    /// Construct an ingredient-mode browser and build initial filtered/sorted rows.
+    /// Construct an ingredient-mode browser, initially hiding ingredients with no matching drinks.
     pub fn new(catalog: Catalog, inventory: Option<Inventory>, color: bool) -> Self {
         Self::with_theme(
             catalog,
@@ -127,7 +127,7 @@ impl App {
         )
     }
 
-    /// Construct a browser using an explicit built-in or plugin theme and color depth.
+    /// Construct a themed browser, initially hiding ingredients with no matching drinks.
     pub fn with_theme(catalog: Catalog, inventory: Option<Inventory>, theme: crate::Theme) -> Self {
         let available_only = inventory.is_some();
 
@@ -145,7 +145,7 @@ impl App {
             drill_rows: Vec::new(),
             use_counts: Vec::new(),
             include_subtypes: false,
-            used_only: false,
+            used_only: true,
             search: None,
             modal: None,
             details_active: false,
