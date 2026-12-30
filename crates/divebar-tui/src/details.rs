@@ -161,7 +161,7 @@ pub(crate) fn recipe(
             document.link(
                 "• ",
                 item.recipe.name.clone(),
-                &format!(" · {:.3}", item.score),
+                "",
                 LinkTarget::Recipe(item.recipe.id.clone()),
             );
         }
@@ -213,5 +213,42 @@ fn steps(lines: &mut Vec<Line<'static>>, values: &[String], theme: &Theme) {
                 .enumerate()
                 .map(|(index, value)| Line::from(format!("{}. {value}", index + 1))),
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    //! Similarity remains an ordering rule, not extra user-facing metadata.
+
+    use super::*;
+
+    /// Similar drink labels contain only display names, in the library's ranked order.
+    #[test]
+    fn similar_drinks_show_names_without_scores() {
+        let catalog =
+            Catalog::from_directory(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
+                .unwrap();
+        let drink = catalog
+            .recipes()
+            .iter()
+            .find(|drink| drink.id == "negroni")
+            .unwrap();
+        let expected: Vec<_> = catalog
+            .similar_recipes("negroni", 3)
+            .iter()
+            .map(|item| format!("• {}", item.recipe.name))
+            .collect();
+        let document = recipe(&catalog, drink, None, &Theme::default());
+        let start = document
+            .lines
+            .iter()
+            .position(|line| line.to_string() == "Similar drinks")
+            .unwrap()
+            + 1;
+        let actual: Vec<_> = document.lines[start..]
+            .iter()
+            .map(ToString::to_string)
+            .collect();
+        assert_eq!(actual, expected);
     }
 }
