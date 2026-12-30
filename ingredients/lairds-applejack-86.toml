@@ -1,0 +1,7 @@
+id = "lairds-applejack-86"
+name = "Laird's Straight Applejack 86"
+parents = ["applejack", "brandy"]
+inventory_group = "booze"
+store_search = true
+description = "Laird's 86-proof straight apple spirit, made entirely from apple brandy."
+notes = ["Distinct from blended Applejack and the bottled-in-bond Straight Apple Brandy. Recipe alternatives do not make these bottles identical."]

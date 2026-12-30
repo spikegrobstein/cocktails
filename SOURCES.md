@@ -107,3 +107,37 @@ limit were not simplified by dropping required ingredients.
 
 Decorative garnishes are generally omitted. Both egg-white drinks specify
 pasteurized egg white measured by volume.
+
+## Applejack additions
+
+On **2026-12-30**, six recipes were added from Laird & Company's official
+[cocktail collection](https://www.lairdandcompany.com/cocktail-recipes),
+individual recipe pages, and linked beginner/holiday articles. Source URLs
+are retained in each file; descriptions and methods are written in our own words.
+
+These are practical options for **Laird's Blended Applejack**, with **Straight
+Applejack 86** offered as an explicit recipe-level alternative. The products
+remain distinct; neither is silently equated with bottled-in-bond Apple Brandy.
+The broad applejack category is not placed under brandy because blended
+applejack contains neutral spirits as well as apple brandy.
+
+The current website has some incomplete or inconsistent pages:
+
+* **Apple Car** uses the collection's 1.5 oz Applejack, not the individual
+  page's 0.5 oz. **Apple Snap** uses the collection's coherent two-ingredient
+  listing rather than its individual page's corrupted ingredient text.
+* The collection names Applejack while its purchase links sometimes point
+  to specific straight expressions. The recipe notes identify the blended
+  bottling choice and the Straight Applejack 86 alternative.
+* Apple Car, Apple Snap, Applejack Negroni, and Classic Applejack Old Fashioned
+  have no usable written methods on their current reference pages. Their
+  preparation instructions are explicitly identified as conventional house
+  methods, not claimed as transcribed source instructions.
+* **Applejack Sour** uses the beginner article's 0.75 oz syrup; its second
+  reference supports the straight-86 option but uses 0.5 oz syrup.
+* **Applejack Alexander** retains the source's white crème de cacao and omits
+  the decorative nutmeg.
+
+The existing **Jack Rose** keeps its original quantities and primary Calvados
+ingredient. Explicit Laird's alternatives restore its Liquor.com reference's
+applejack option without rewriting that recipe or globally merging identities.

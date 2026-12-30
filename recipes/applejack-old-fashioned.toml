@@ -1,0 +1,15 @@
+id = "applejack-old-fashioned"
+name = "Applejack Old Fashioned"
+description = "Applejack lightly sweetened and seasoned with aromatic and orange bitters."
+sources = ["https://www.lairdandcompany.com/all-cocktails/classic-applejack-old-fashioned", "https://www.lairdandcompany.com/post/applejack-ingredients-explained-what-neutral-spirits-mean-for-your-glass"]
+notes = ["Uses the source's simple-syrup option rather than its alternative dry sugar.", "The recipe names Laird's Applejack without an expression; the brand also recommends blended Applejack for Old Fashioneds. Straight Applejack 86 is a stronger, all-apple option.", "The recipe page leaves instructions blank; stirring with ice and serving over fresh ice is this catalog's method."]
+ingredients = [
+  { ingredient = "lairds-applejack", amount = "2", unit = "fl_oz", alternatives = ["lairds-applejack-86"] },
+  { ingredient = "simple-syrup", amount = "0.25", unit = "fl_oz" },
+  { ingredient = "angostura-bitters", amount = "1", unit = "dash" },
+  { ingredient = "orange-bitters", amount = "1", unit = "dash" },
+]
+instructions = [
+  "Stir all ingredients with ice until cold.",
+  "Strain into a rocks glass over fresh ice.",
+]

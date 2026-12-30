@@ -1,0 +1,8 @@
+id = "lairds-applejack"
+name = "Laird's Blended Applejack"
+aliases = ["Laird's Applejack"]
+parents = ["applejack"]
+inventory_group = "booze"
+store_search = true
+description = "Laird's blended bottling, made with apple brandy and neutral grain spirits."
+notes = ["Distinct from Laird's Straight Applejack 86 and its bottled-in-bond Straight Apple Brandy. Select the entry matching the bottle label."]

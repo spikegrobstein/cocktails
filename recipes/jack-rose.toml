@@ -1,9 +1,9 @@
 id = "jack-rose"
 name = "Jack Rose"
 sources = ["https://www.liquor.com/recipes/jack-rose/"]
-notes = ["Uses Calvados for the reference's apple-brandy option; garnish omitted."]
+notes = ["Uses Calvados for the reference's apple-brandy option; the explicitly supported applejack option is available as Laird's blended or Straight Applejack 86. Garnish omitted.", "The existing 1.5 oz base-spirit measure is retained from Liquor.com; Laird's own Jack Rose versions may use a larger pour."]
 ingredients = [
-  { ingredient = "calvados", amount = "1.5", unit = "fl_oz" },
+  { ingredient = "calvados", amount = "1.5", unit = "fl_oz", alternatives = ["lairds-applejack", "lairds-applejack-86"] },
   { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
   { ingredient = "grenadine", amount = "0.5", unit = "fl_oz" },
 ]

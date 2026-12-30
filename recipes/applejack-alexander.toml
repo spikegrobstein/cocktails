@@ -1,0 +1,14 @@
+id = "applejack-alexander"
+name = "Applejack Alexander"
+description = "A creamy applejack cocktail with white crème de cacao."
+sources = ["https://www.lairdandcompany.com/all-cocktails/laird's-blended-applejack"]
+notes = ["Published as Laird's Apple Brandy Alexander, but its ingredient list specifically calls for Laird's Applejack.", "Blended Applejack is used here; Straight Applejack 86 is a recipe-specific, fuller-bodied alternative. The nutmeg garnish is omitted."]
+ingredients = [
+  { ingredient = "lairds-applejack", amount = "1.5", unit = "fl_oz", alternatives = ["lairds-applejack-86"] },
+  { ingredient = "white-creme-de-cacao", amount = "1", unit = "fl_oz" },
+  { ingredient = "heavy-cream", amount = "1", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice until cold.",
+  "Strain into a chilled cocktail glass.",
+]

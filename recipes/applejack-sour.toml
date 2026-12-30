@@ -1,0 +1,14 @@
+id = "applejack-sour"
+name = "Applejack Sour"
+description = "Applejack, fresh lemon juice, and simple syrup in a straightforward sour."
+sources = ["https://www.lairdandcompany.com/post/best-apple-brandy-for-beginners-why-laird-s-blended-applejack-is-the-perfect-first-pour", "https://www.lairdandcompany.com/post/best-spirits-for-a-holiday-party-why-applejack-belongs-on-your-bar"]
+notes = ["Uses the beginner article's blended-Applejack formula with 0.75 oz syrup. The holiday article supports Straight Applejack 86 too, but uses 0.5 oz syrup and offers optional additions; those additions are omitted here."]
+ingredients = [
+  { ingredient = "lairds-applejack", amount = "2", unit = "fl_oz", alternatives = ["lairds-applejack-86"] },
+  { ingredient = "lemon-juice", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "simple-syrup", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice until chilled.",
+  "Strain into a rocks glass over fresh ice.",
+]

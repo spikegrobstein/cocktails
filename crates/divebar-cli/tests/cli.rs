@@ -143,20 +143,20 @@ fn lists_and_overview() {
             .as_array()
             .unwrap()
             .len(),
-        180
+        183
     );
     assert_eq!(
         json(&["recipes", "list"])["recipes"]
             .as_array()
             .unwrap()
             .len(),
-        240
+        246
     );
     let overview = json(&["overview"]);
     assert_eq!(overview["application"], "divebar");
     assert_eq!(overview["version"], env!("CARGO_PKG_VERSION"));
-    assert_eq!(overview["recipes"], 240);
-    assert_eq!(overview["ingredients"], 180);
+    assert_eq!(overview["recipes"], 246);
+    assert_eq!(overview["ingredients"], 183);
     assert!(overview.get("inventory_items").is_none());
 }
 
@@ -349,7 +349,7 @@ fn ingredient_histogram_columns_are_aligned() {
         ]);
 
         let rows: Vec<_> = text.lines().filter(|line| line.contains(" | ")).collect();
-        assert_eq!(rows.len(), 181, "{text}");
+        assert_eq!(rows.len(), 184, "{text}");
 
         let widths: Vec<_> = rows
             .iter()
@@ -812,7 +812,7 @@ fn path_environment_and_flag_overrides() {
             .output()
             .unwrap(),
     );
-    assert_eq!(value["recipes"], 240);
+    assert_eq!(value["recipes"], 246);
     let value = output_json(
         command()
             .current_dir(directory.path())
@@ -838,7 +838,7 @@ fn path_environment_and_flag_overrides() {
 fn validates_cross_file_references() {
     let report = json(&["validate"]);
     assert_eq!(report["valid"], true);
-    assert_eq!(report["recipes"], 240);
+    assert_eq!(report["recipes"], 246);
     let directory = fixture();
     fs::remove_file(directory.path().join("ingredients/gin.toml")).unwrap();
     validation_failure(
@@ -1017,7 +1017,7 @@ fn missing_default_inventory_is_optional() {
             .output()
             .unwrap(),
     );
-    assert_eq!(value["recipes"].as_array().unwrap().len(), 240);
+    assert_eq!(value["recipes"].as_array().unwrap().len(), 246);
 }
 
 /// Environment inventory paths, CLI overrides, and disable precedence are independent.
@@ -1067,7 +1067,7 @@ fn inventory_overrides_and_disable() {
                 .output()
                 .unwrap(),
         );
-        assert_eq!(value["recipes"].as_array().unwrap().len(), 240);
+        assert_eq!(value["recipes"].as_array().unwrap().len(), 246);
     }
 }
 
@@ -1105,7 +1105,7 @@ fn inventory_applies_to_lists_searches_and_recommendations() {
     );
     assert_eq!(overview["available_recipes"], 0);
     assert_eq!(overview["inventory_items"], 0);
-    assert_eq!(overview["recipes"], 240);
+    assert_eq!(overview["recipes"], 246);
 }
 
 /// Availability filtering happens before result limits so lower-ranked viable matches survive.

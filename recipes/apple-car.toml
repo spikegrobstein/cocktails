@@ -1,0 +1,14 @@
+id = "apple-car"
+name = "Apple Car"
+description = "An applejack Sidecar-style drink with Cointreau and lemon."
+sources = ["https://www.lairdandcompany.com/cocktail-recipes"]
+notes = ["Uses the official collection's 1.5 oz Applejack measure; the individual Apple Car page currently displays 0.5 oz.", "The ingredient list names Laird's Applejack and links Straight Applejack 86; blended Applejack is the lighter-bodied option here.", "The collection supplies quantities but no written method; shaking and straining is this catalog's preparation method."]
+ingredients = [
+  { ingredient = "lairds-applejack", amount = "1.5", unit = "fl_oz", alternatives = ["lairds-applejack-86"] },
+  { ingredient = "cointreau", amount = "1", unit = "fl_oz" },
+  { ingredient = "lemon-juice", amount = "0.5", unit = "fl_oz" },
+]
+instructions = [
+  "Shake all ingredients with ice until chilled.",
+  "Strain into a chilled cocktail glass.",
+]

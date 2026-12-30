@@ -1,0 +1,14 @@
+id = "applejack-negroni"
+name = "Applejack Negroni"
+description = "Applejack, sweet vermouth, and Campari stirred over ice."
+sources = ["https://www.lairdandcompany.com/all-cocktails/applejack-negroni", "https://www.lairdandcompany.com/cocktail-recipes"]
+notes = ["Laird's ingredient list says Applejack without specifying an expression; this version offers blended Applejack and Straight Applejack 86, not a claim that all Laird's products are identical.", "The current individual page leaves instructions blank; the conventional stir-and-strain method is supplied by this catalog."]
+ingredients = [
+  { ingredient = "lairds-applejack", amount = "1", unit = "fl_oz", alternatives = ["lairds-applejack-86"] },
+  { ingredient = "sweet-vermouth", amount = "0.75", unit = "fl_oz" },
+  { ingredient = "campari", amount = "0.75", unit = "fl_oz" },
+]
+instructions = [
+  "Stir all ingredients with ice until chilled.",
+  "Strain into a rocks glass over fresh ice.",
+]

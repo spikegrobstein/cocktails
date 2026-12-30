@@ -1,0 +1,6 @@
+id = "applejack"
+name = "Applejack"
+inventory_group = "booze"
+store_search = true
+description = "An American apple-spirit category encompassing straight apple spirits and blended applejack."
+notes = ["Blended applejack may contain neutral spirits, so this broad category is not a synonym for pure apple brandy or Calvados."]

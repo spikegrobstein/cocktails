@@ -1,6 +1,6 @@
 # Drinks and ingredients
 
-Browse the 240 single-drink recipes and 180 ingredient definitions below. The
+Browse the 246 single-drink recipes and 183 ingredient definitions below. The
 human-readable TOML files in [`recipes/`](recipes/) and [`ingredients/`](ingredients/)
 are the source of truth. See [FORMAT.md](FORMAT.md) for editing conventions,
 [SOURCES.md](SOURCES.md) for provenance, and [README.md](README.md) for using Divebar.
@@ -280,6 +280,18 @@ are the source of truth. See [FORMAT.md](FORMAT.md) for editing conventions,
  * [Ward Eight](recipes/ward-eight.toml)
  * [Whiskey Smash](recipes/whiskey-smash.toml)
 
+### Applejack
+
+ * [Apple Car](recipes/apple-car.toml)
+ * [Apple Snap](recipes/apple-snap.toml)
+ * [Applejack Alexander](recipes/applejack-alexander.toml)
+ * [Applejack Negroni](recipes/applejack-negroni.toml)
+ * [Applejack Old Fashioned](recipes/applejack-old-fashioned.toml)
+ * [Applejack Sour](recipes/applejack-sour.toml)
+
+The existing Jack Rose entry above also explicitly accepts
+Laird's Blended Applejack or Straight Applejack 86 in place of Calvados.
+
 ## Ingredients
 
 Definitions include display names, aliases, categories, substitution notes, and
@@ -299,6 +311,7 @@ consult each definition for its exact meaning.
  * [Aperol](ingredients/aperol.toml)
  * [Apple juice](ingredients/apple-juice.toml)
  * [Apple schnapps](ingredients/apple-schnapps.toml)
+ * [Applejack](ingredients/applejack.toml)
  * [Apricot liqueur](ingredients/apricot-liqueur.toml)
  * [Aromatic bitters](ingredients/aromatic-bitters.toml)
  * [Averna](ingredients/averna.toml)
@@ -389,6 +402,8 @@ consult each definition for its exact meaning.
  * [Kahlúa](ingredients/kahlua.toml)
  * [Kirschwasser](ingredients/kirschwasser.toml)
  * [Lager](ingredients/lager.toml)
+ * [Laird's Blended Applejack](ingredients/lairds-applejack.toml)
+ * [Laird's Straight Applejack 86](ingredients/lairds-applejack-86.toml)
  * [Lemon](ingredients/lemon.toml)
  * [Lemon juice](ingredients/lemon-juice.toml)
  * [Lemon-lime soda](ingredients/lemon-lime-soda.toml)
