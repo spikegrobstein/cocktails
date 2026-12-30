@@ -4,6 +4,9 @@ use divebar::{Catalog, Inventory, Recipe};
 
 use crate::{Result, cli::Cli};
 
+/// Interactive inventory subcommand arguments and launch policy.
+pub(crate) mod editor;
+
 /// Load explicit inventory paths strictly, or discover an optional default file.
 ///
 /// `--no-inventory` wins over both path sources. A missing default file is normal;

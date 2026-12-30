@@ -64,13 +64,17 @@ fn execute(mut cli: cli::Cli) -> Result<ExitCode> {
         Catalog::from_directories(&cli.ingredients_dir, &cli.recipes_dir)?
     };
 
-    let inventory = if catalog_free {
+    let inventory = if catalog_free || matches!(&command, cli::command::Command::Inventory(_)) {
         None
     } else {
         cli::inventory::load(&cli, &catalog)?
     };
 
     let response = match command {
+        cli::command::Command::Inventory(args) => {
+            args.run(&cli, catalog)?;
+            return Ok(ExitCode::SUCCESS);
+        }
         cli::command::Command::Colorschemes => cli::colorschemes::run(),
         cli::command::Command::Interactive => {
             let scheme = divebar_tui::Colorscheme::load(&cli.colorscheme)?;

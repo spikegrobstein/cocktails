@@ -64,7 +64,7 @@ pub(crate) struct Cli {
     #[arg(long, global = true, env = "DIVEBAR_INVENTORY_FILE")]
     pub(crate) inventory_file: Option<PathBuf>,
 
-    /// Ignore inventory files and show the full collection.
+    /// Ignore inventory when browsing (inventory editing still loads its file).
     #[arg(long, global = true, env = "DIVEBAR_NO_INVENTORY")]
     pub(crate) no_inventory: bool,
 

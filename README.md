@@ -65,6 +65,7 @@ Public API documentation is required by the crate's `deny(missing_docs)` lint. T
 ```text
 divebar
 ├── interactive                         keyboard browser; default without a subcommand
+├── inventory [FILENAME]                 edit active/partial ingredient stock interactively
 ├── colorschemes                        aliases: colorscheme, color — list built-in palettes
 ├── ingredients                         alias: ingredient
 │   ├── list                            alias: ls — list known ingredients
@@ -149,6 +150,49 @@ In terminals supporting OSC 8, those hostnames are clickable (often Ctrl/Cmd+cli
 Link styling and reverse-video selection apply only to the linked name or URL, not bullets, quantities, or surrounding notes. Similar drinks show only names, ordered by similarity; scores stay out of the interactive UI.
 
 Ingredient sorting cycles between name and drink-use count; recipe sorting cycles between name and ingredient count, since recipes have no usage-history data. Counts sort highest first by default; `S` reverses. Availability and subtype settings affect ingredient use counts. More useful future sorts would be missing-supply count and similarity to a selected drink; preparation time would need additional metadata.
+
+### Inventory editor
+
+Run `divebar inventory` to edit `Inventory.txt`, or `divebar inventory my-bar.txt`
+to choose another file. The positional filename overrides `--inventory-file` /
+`DIVEBAR_INVENTORY_FILE`; all paths are relative to the current working directory,
+independently of catalog locations. Existing files preload active and partial
+selections; missing files start empty. Invalid active IDs are reported before
+opening the terminal. `--no-inventory` only disables browsing filters, not editor
+loading. Renaming changes the save destination without loading a different draft.
+
+| Key | Action |
+| --- | --- |
+| `↑` / `↓`, Home / End, PgUp / PgDn | Move through the ingredient list |
+| Space / Enter | Toggle checked `[x]` / unchecked `[ ]`; partial becomes checked |
+| `-` | Toggle partial `[-]` / unchecked; checked becomes partial |
+| `/` | Live fuzzy filter; Enter accepts, Escape cancels, Ctrl+u clears |
+| `f` | Choose All, In stock, Not in stock, Partial stock, Booze, or Extras |
+| `i` | Open ingredient information with the browser's detail links and navigation |
+| `^` | Open the ingredient's product/store-search chooser |
+| `r` | Edit the output filename in a modal; Enter accepts, Escape cancels |
+| Escape / `q` | Offer to save, discard, change filename, or keep editing |
+| Ctrl+c | Discard the draft and quit without writing |
+
+Mouse clicks toggle ingredient rows and activate modal choices; scrolling moves
+the cursor. Vim navigation aliases remain available but hidden from the legend.
+The editor shares browser themes, mouse capture, links, and terminal restoration.
+It requires terminal stdin/stdout; `--output` does not turn it into structured output.
+
+Views combine with the fuzzy query and never discard hidden selections. Stock
+views show **explicit** states, not availability inferred from parent categories.
+Not in stock excludes partial items. Booze/Extras use curated `inventory_group`
+metadata in ingredient files, independently of stock and store-search opt-in.
+
+Checked items save as canonical IDs; partial items save as `# ingredient-id` and
+do **not** count as available stock. Blank lines and `#` comments are ignored by
+normal inventory readers. The editor recognizes a known ID alone after `#` as
+partial stock, preserves other comment notes, and writes sorted IDs without
+adding implied categories. Saving requires confirmation; replacing an existing
+file requires a separate explicit `y` (Enter cancels replacement). Failed saves
+retain the editable draft. Writes are atomic, refuse symlinks/directories, and
+use private file permissions on Unix. Keep custom inventory filenames untracked
+as well; the repository already ignores its default `Inventory.txt`.
 
 ### Running commands
 

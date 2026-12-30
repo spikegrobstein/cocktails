@@ -10,6 +10,9 @@ pub(crate) enum Command {
     /// Open the keyboard-driven ingredient and recipe browser (default).
     Interactive,
 
+    /// Edit inventory checkboxes, partial stock, and the output filename interactively.
+    Inventory(super::inventory::editor::Editor),
+
     /// List known built-in colorschemes without loading a catalog.
     #[command(visible_aliases = ["colorscheme", "color"])]
     Colorschemes,
