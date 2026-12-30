@@ -100,28 +100,80 @@ fn syrups_are_documented() {
     }
 }
 
-/// GitHub's recipe index links to each recipe exactly once, with no stale paths.
-#[test]
-fn readme_indexes_every_recipe() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let readme = fs::read_to_string(root.join("README.md")).unwrap();
-    let links: Vec<_> = readme
-        .split("](")
+/// Extract local inline Markdown link paths, ignoring remote URLs and anchor suffixes.
+fn local_links(text: &str) -> Vec<&str> {
+    text.split("](")
         .skip(1)
         .map(|part| part.split(')').next().unwrap())
-        .collect();
+        .filter(|link| !link.contains("://") && !link.starts_with("mailto:"))
+        .map(|link| link.split('#').next().unwrap())
+        .filter(|link| !link.is_empty())
+        .collect()
+}
+
+/// The README points to the dedicated index instead of duplicating entity links.
+#[test]
+fn readme_links_to_drinks_index() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let readme = fs::read_to_string(root.join("README.md")).unwrap();
+    let links = local_links(&readme);
+    assert!(links.contains(&"DRINKS.md"));
+
     for link in &links {
         assert!(root.join(link).exists(), "broken README link: {link}");
     }
-    let recipe_links: Vec<_> = links
-        .into_iter()
-        .filter(|link| link.starts_with("recipes/") && link.ends_with(".toml"))
-        .collect();
-    assert_eq!(recipe_links.len(), 200);
-    let unique: HashSet<_> = recipe_links.into_iter().collect();
-    assert_eq!(unique.len(), 200);
-    for recipe in catalog().recipes() {
-        assert!(unique.contains(format!("recipes/{}.toml", recipe.id).as_str()));
+    assert!(!links.iter().any(|link| {
+        (link.starts_with("recipes/") || link.starts_with("ingredients/"))
+            && link.ends_with(".toml")
+    }));
+}
+
+/// GitHub's dedicated index links to every drink and ingredient exactly once.
+#[test]
+fn drinks_indexes_every_recipe_and_ingredient() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let drinks = fs::read_to_string(root.join("DRINKS.md")).unwrap();
+    let links = local_links(&drinks);
+
+    for link in &links {
+        assert!(root.join(link).exists(), "broken DRINKS.md link: {link}");
+    }
+
+    let catalog = catalog();
+    for (directory, ids) in [
+        (
+            "recipes",
+            catalog
+                .recipes()
+                .iter()
+                .map(|recipe| recipe.id.as_str())
+                .collect::<Vec<_>>(),
+        ),
+        (
+            "ingredients",
+            catalog
+                .ingredients()
+                .iter()
+                .map(|ingredient| ingredient.id.as_str())
+                .collect(),
+        ),
+    ] {
+        let prefix = format!("{directory}/");
+        let entity_links: Vec<_> = links
+            .iter()
+            .copied()
+            .filter(|link| link.starts_with(&prefix) && link.ends_with(".toml"))
+            .collect();
+        assert_eq!(entity_links.len(), ids.len(), "{directory} index count");
+        let unique: HashSet<_> = entity_links.into_iter().collect();
+        assert_eq!(unique.len(), ids.len(), "{directory} duplicate links");
+
+        for id in ids {
+            assert!(
+                unique.contains(format!("{directory}/{id}.toml").as_str()),
+                "missing {directory}/{id}"
+            );
+        }
     }
 }
 

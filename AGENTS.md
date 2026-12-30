@@ -29,7 +29,7 @@ The root is a Cargo workspace. Put each crate under `crates/`; the library is `d
 * Keep display names, spelling aliases, category parents, contextual substitutions, and ingredient preparation instructions in ingredient files.
 * Aliases represent identity; parents represent categories; substitutions are directional suggestions with caveats. Keep Cynar and Cynar 70 distinct.
 * Preserve notes and attribution. Do not guess missing metadata or silently overwrite local recipes with imported data.
-* Update the README recipe index when adding or removing cocktails.
+* Update the drink and ingredient indexes in `DRINKS.md` when adding or removing catalog entities; keep the README linked to that index.
 * Inventory files contain canonical IDs, one per line. Products satisfy broader categories, never the reverse; substitutions do not establish availability. Keep local `Inventory.txt` private and untracked.
 * Resolve default `Inventory.txt`, `ingredients/`, and `recipes/` against the process's current working directory, independently. Support separate command-line and environment overrides for all three paths; never derive inventory location from a catalog path.
 

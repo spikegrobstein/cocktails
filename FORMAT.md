@@ -58,7 +58,7 @@ Use specific product identifiers where the recipe specifies them: `cointreau`, `
 
 Glass types, tags, roles, and other query metadata can be added during data-model work. They have deliberately not been guessed during this conversion, especially where the original instructions only say “glass.”
 
-There is one TOML file per existing recipe and no separately maintained Markdown copy. The root README provides the browsable index.
+There is one TOML file per existing recipe and no separately maintained Markdown copy of recipe specifications. [DRINKS.md](DRINKS.md) provides the browsable drink and ingredient indexes; the root README links to it.
 
 ## Ingredient catalog
 
