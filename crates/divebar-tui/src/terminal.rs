@@ -57,6 +57,19 @@ impl TerminalSession {
         draw_frame(&mut self.terminal, app, &mut self.links)
     }
 
+    /// Draw inventory checkboxes or the shared ingredient/shopping overlay.
+    pub(crate) fn draw_inventory(&mut self, editor: &mut crate::InventoryEditor) -> io::Result<()> {
+        if editor.is_info_open() {
+            return self.draw(&mut editor.detail);
+        }
+        self.terminal.autoresize()?;
+        let area = self.terminal.current_buffer_mut().area;
+        osc8::paint(self.terminal.backend_mut(), &self.links, area, false)?;
+        self.links.clear();
+        self.terminal.draw(|frame| editor.draw(frame))?;
+        Ok(())
+    }
+
     /// Explicitly restore terminal state, reporting restoration failures to the caller.
     pub(crate) fn finish(&mut self) -> io::Result<()> {
         let cursor = self.terminal.show_cursor();

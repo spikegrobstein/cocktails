@@ -507,7 +507,7 @@ impl App {
 }
 
 /// Normalize display names for stable, case/accent-insensitive alphabetical sorting.
-fn name_key(name: &str) -> String {
+pub(crate) fn name_key(name: &str) -> String {
     name.to_lowercase()
         .nfkd()
         .filter(|character| !is_combining_mark(*character))

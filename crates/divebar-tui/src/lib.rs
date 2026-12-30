@@ -3,6 +3,9 @@
 //! [`App`] separates event handling from rendering so navigation can be tested
 //! without a terminal. [`run`] owns raw/alternate-screen lifecycle and rejects
 //! redirected input/output before changing terminal settings.
+//!
+//! [`InventoryEditor`] adds active/partial stock editing with shared ingredient
+//! details, shopping links, themes, and terminal restoration.
 
 #![deny(missing_docs)]
 
@@ -16,6 +19,15 @@ mod app;
 
 /// A list's query, sorting, and table selection.
 mod browser_list;
+
+/// Checkbox-based inventory generation/editing state.
+mod inventory_editor;
+
+/// Inventory editor dialogs and completion states.
+mod inventory_phase;
+
+/// Inventory stock/group visibility choices.
+mod inventory_view;
 
 /// Built-in and local plugin colorschemes.
 mod colorscheme;
@@ -102,6 +114,9 @@ pub use app::App;
 pub use color_depth::ColorDepth;
 pub use colorscheme::Colorscheme;
 pub use colorscheme_error::ColorschemeError;
+pub use inventory_editor::InventoryEditor;
+pub use inventory_phase::InventoryPhase;
+pub use inventory_view::InventoryView;
 pub use link_target::LinkTarget;
 pub use mode::Mode;
 pub use palette::Palette;
@@ -182,5 +197,39 @@ pub fn run_with_theme(
 
     let restoration = terminal.finish();
 
+    result.and(restoration)
+}
+
+/// Run a prepared inventory editor, restoring the terminal on completion or failure.
+///
+/// Draft loading and theme validation belong before this entry point. The editor
+/// never applies inventory availability to the ingredient catalog.
+///
+/// # Errors
+///
+/// Returns errors for redirected stdin/stdout, terminal setup, events, rendering,
+/// or restoration. Save failures remain nonfatal notices inside the editor.
+pub fn run_inventory(mut editor: InventoryEditor) -> io::Result<()> {
+    if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
+        return Err(io::Error::other(
+            "inventory mode requires terminal stdin and stdout",
+        ));
+    }
+    let mut terminal = terminal::TerminalSession::enter()?;
+    let result = (|| {
+        while !editor.should_quit() {
+            terminal.draw_inventory(&mut editor)?;
+            match event::read()? {
+                Event::Key(key) => editor.handle_key(key),
+                Event::Mouse(mouse) => {
+                    editor.handle_mouse(mouse);
+                }
+                _ => {}
+            }
+            editor.detail.open_pending_url_with(webbrowser::open);
+        }
+        Ok(())
+    })();
+    let restoration = terminal.finish();
     result.and(restoration)
 }

@@ -686,7 +686,7 @@ fn legend_lines(app: &App, width: usize) -> Vec<Line<'static>> {
 ///
 /// Width uses terminal cells, not UTF-8 bytes. Items and their key/action pairs
 /// remain indivisible. Returns none when even two rows cannot hold every item.
-fn split_legend(items: &[&str], width: usize) -> Option<Vec<String>> {
+pub(crate) fn split_legend(items: &[&str], width: usize) -> Option<Vec<String>> {
     let joined = items.join(" · ");
 
     if UnicodeWidthStr::width(joined.as_str()) <= width {
