@@ -288,6 +288,23 @@ fn initial_ingredient_layout() {
     assert!(text.lines().last().unwrap().contains("Quit"));
 }
 
+/// Panel titles omit focus state and numeric scroll offsets even while scrolling.
+#[test]
+fn panel_titles_keep_navigation_indicators_out_of_text() {
+    let mut app = app();
+    key(&mut app, KeyCode::Char('2'));
+    let text = screen(&mut app, 100, 14);
+    assert!(text.contains("Recipe details"));
+    assert!(!text.contains("focused") && !text.contains("0/0"));
+    key(&mut app, KeyCode::Enter);
+    let text = screen(&mut app, 100, 14);
+    assert!(!text.lines().next().unwrap().contains('/'));
+    key(&mut app, KeyCode::PageDown);
+    assert!(app.scroll_offset() > 0);
+    let text = screen(&mut app, 100, 14);
+    assert!(!text.lines().next().unwrap().contains('/'));
+}
+
 /// Tabs retain numbered labels, have distinct surfaces, and switch by mouse without clearing state.
 #[test]
 fn numbered_tabs_have_active_and_inactive_styles() {
@@ -383,7 +400,8 @@ fn ingredient_recipe_modal_and_escape_stack() {
 
     let text = screen(&mut app, 140, 30);
 
-    assert!(text.contains("pinned") && text.contains("Recipes for Gin"));
+    assert!(text.contains("Recipes for Gin"));
+    assert!(!text.contains("pinned") && !text.contains("focused") && !text.contains("0/0"));
     assert!(text.contains("Recipe details"));
 
     search(&mut app, "negroni");

@@ -363,11 +363,7 @@ fn draw_ingredients(frame: &mut Frame<'_>, area: Rect, app: &mut App, focused: b
             ])
         })
         .collect();
-    let title = format!(
-        "Ingredients ({}){}",
-        rows.len(),
-        if focused { " · focused" } else { " · pinned" }
-    );
+    let title = format!("Ingredients ({})", rows.len());
     let table = Table::new(rows, [Constraint::Min(4), Constraint::Length(5)])
         .header(Row::new(["Ingredient", "Drinks"]).style(app.theme.accent()))
         .block(panel(&title, focused, &app.theme))
@@ -421,13 +417,13 @@ fn draw_recipes(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
         .collect();
     let title = if app.mode == Mode::IngredientRecipes {
         format!(
-            "Recipes for {} ({}) · focused",
+            "Recipes for {} ({})",
             app.selected_ingredient()
                 .map_or("ingredient", |ingredient| ingredient.name.as_str()),
             rows.len()
         )
     } else {
-        format!("Recipes ({}) · focused", rows.len())
+        format!("Recipes ({})", rows.len())
     };
     let table = Table::new(rows, [Constraint::Min(4), Constraint::Length(5)])
         .header(Row::new(["Recipe", "Items"]).style(app.theme.accent()))
@@ -562,12 +558,7 @@ fn draw_details(
         }
     }
 
-    let title = format!("{title} · {}/{}", app.scroll_offset(), maximum);
-    let block = panel(
-        &title,
-        app.details_active || app.modal.is_some(),
-        &app.theme,
-    );
+    let block = panel(title, app.details_active || app.modal.is_some(), &app.theme);
     let length = document.lines.len();
     let text = Paragraph::new(document.lines)
         .block(block)
