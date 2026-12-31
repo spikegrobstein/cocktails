@@ -107,13 +107,15 @@ Actual app frames in Tokyo Night, with inventory filtering disabled:
 ![Ingredient browsing, matching drinks, and recipe details with side scrollbars](docs/screenshots/browser.png)
 
 <details>
-<summary>Recipe details, keyboard help, and inventory editing</summary>
+<summary>Recipe details, keyboard help, inventory editing, and resize guidance</summary>
 
 ![Full-screen Negroni recipe with ingredient and source links](docs/screenshots/recipe.png)
 
 ![Scrollable keyboard-help modal listing the full browser controls](docs/screenshots/help.png)
 
 ![Inventory editor showing checked, unchecked, and partial stock](docs/screenshots/inventory.png)
+
+![Centered resize guidance with arrows and the minimum 80 columns by 20 rows](docs/screenshots/resize.png)
 
 </details>
 

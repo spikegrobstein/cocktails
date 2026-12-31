@@ -55,6 +55,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Path::new("docs/screenshots/help.svg"),
     )?;
 
+    let mut small = Terminal::new(TestBackend::new(72, 18))?;
+    small.draw(|frame| app.draw(frame))?;
+    save(
+        small.backend().buffer(),
+        Path::new("docs/screenshots/resize.svg"),
+    )?;
+
     let draft = InventoryDraft::from_text(
         "gin\nlicor-43\nskrewball\nlemon-juice\n# half-and-half\n# coffee-liqueur\n",
         &catalog,

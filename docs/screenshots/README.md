@@ -3,7 +3,8 @@
 These PNGs are exported from **real Ratatui frames**, using the same renderer and
 key transitions as the terminal app. They are not interface mockups or generated
 artwork. The inventory capture uses a synthetic draft and never reads or writes
-the user's `Inventory.txt`. Tokyo Night is rendered at 144 × 34 terminal cells.
+the user's `Inventory.txt`. Tokyo Night is rendered at 144 × 34 terminal cells;
+the resize-guidance example uses a deliberately undersized 72 × 18 window.
 
 Regenerate from the workspace root:
 
@@ -18,6 +19,7 @@ ImageMagick and a monospace font. On macOS:
 magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/browser.svg docs/screenshots/browser.png
 magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/recipe.svg docs/screenshots/recipe.png
 magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/help.svg docs/screenshots/help.png
+magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/resize.svg docs/screenshots/resize.png
 magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/inventory.svg docs/screenshots/inventory.png
 ```
 
