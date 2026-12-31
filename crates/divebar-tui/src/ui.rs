@@ -268,12 +268,7 @@ fn draw_recent(frame: &mut Frame<'_>, area: Rect, footer_height: u16, app: &mut 
 }
 
 /// Render mode shortcuts and the active filter/order/inventory status.
-fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &App) {
-    let current = if app.mode == Mode::Recipes {
-        "Recipes"
-    } else {
-        "Ingredients"
-    };
+fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &mut App) {
     let order = match (app.sort_order(), app.mode) {
         (SortOrder::Name, _) => "name",
         (SortOrder::Count, Mode::Ingredients) => "drink uses",
@@ -290,9 +285,9 @@ fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &App) {
         "all supplies"
     };
     let scope = if app.include_subtypes {
-        "subtypes on"
+        " · subtypes on"
     } else {
-        "exact uses"
+        ""
     };
     let query = if app.query().is_empty() {
         String::new()
@@ -305,17 +300,42 @@ fn draw_header(frame: &mut Frame<'_>, area: Rect, app: &App) {
         ""
     };
 
-    let header = vec![
-        Line::from(vec![
-            Span::styled(" DIVEBAR ", app.theme.accent()),
-            Span::raw(format!(" 1 Ingredients   2 Recipes   · {current}")),
-        ]),
-        Line::from(app.notice.clone().unwrap_or_else(|| {
-            format!(" Sort: {order} ({direction}) · {inventory} · {scope}{used}{query}")
-        })),
-    ];
-
-    frame.render_widget(Paragraph::new(header), area);
+    let top = Rect::new(area.x, area.y, area.width, area.height.min(1));
+    frame.render_widget(Block::default().style(app.theme.chrome()), top);
+    frame.render_widget(
+        Paragraph::new(Line::from(vec![
+            Span::styled(" DIVEBAR ", app.theme.chrome().patch(app.theme.accent())),
+            Span::raw(" "),
+            Span::styled(" 1 Ingredients ", app.theme.tab(app.mode != Mode::Recipes)),
+            Span::raw(" "),
+            Span::styled(" 2 Recipes ", app.theme.tab(app.mode == Mode::Recipes)),
+        ]))
+        .style(app.theme.chrome()),
+        top,
+    );
+    let mut x = area.x.saturating_add(10);
+    for (label, mode) in [
+        (" 1 Ingredients ", Mode::Ingredients),
+        (" 2 Recipes ", Mode::Recipes),
+    ] {
+        let width = UnicodeWidthStr::width(label) as u16;
+        let hit = Rect::new(x, area.y, width, top.height).intersection(top);
+        if !hit.is_empty() {
+            app.mouse_regions.push(crate::mouse_region::MouseRegion {
+                area: hit,
+                action: crate::mouse_action::MouseAction::Tab(mode),
+            });
+        }
+        x = x.saturating_add(width + 1);
+    }
+    if area.height > 1 {
+        frame.render_widget(
+            Paragraph::new(app.notice.clone().unwrap_or_else(|| {
+                format!(" Sort: {order} ({direction}) · {inventory}{scope}{used}{query}")
+            })),
+            Rect::new(area.x, area.y + 1, area.width, 1),
+        );
+    }
 }
 
 /// Render a scrollable ingredient/count table with explicit focus styling.

@@ -13,14 +13,9 @@ pub(crate) fn ingredient(
     include_subtypes: bool,
     theme: &Theme,
 ) -> DetailDocument {
-    let scope = if include_subtypes {
-        "including subtypes"
-    } else {
-        "exact uses"
-    };
     let mut lines = vec![
         Line::styled(ingredient.name.clone(), theme.title()),
-        Line::from(format!("Drinks: {count} ({scope})")),
+        Line::from(format!("Drinks: {count}")),
     ];
 
     if let Some(description) = &ingredient.description {

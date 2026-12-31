@@ -120,6 +120,11 @@ The inventory image uses a synthetic example, not a private inventory file.
 
 Start with ingredients on the left and ingredient information on the right. Press `r` to open a third column: recipes for the selected ingredient in the center, recipe details on the right. Press Enter on a recipe to open its full-screen modal. Escape closes the modal; another Escape returns from recipe selection to ingredients.
 
+Ingredients and Recipes are numbered tabs: click a tab or press `1` / `2` to
+switch. The active tab shares the content background; the inactive tab is dimmed.
+The app name and unused tab-strip space sit on black, while `--color never`
+distinguishes tabs using emphasis alone.
+
 | Key | Action |
 | --- | --- |
 | Left click on an ingredient/recipe list row | Select that item and update its details |

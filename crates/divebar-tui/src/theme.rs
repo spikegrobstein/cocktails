@@ -52,6 +52,32 @@ impl Theme {
         }
     }
 
+    /// Black header space outside the tabs, with no explicit colors in monochrome mode.
+    pub fn chrome(&self) -> Style {
+        if self.depth == ColorDepth::Monochrome {
+            Style::default()
+        } else {
+            self.muted().bg(ratatui::style::Color::Black)
+        }
+    }
+
+    /// Active tabs share the content background; inactive tabs use a dimmed contrasting surface.
+    pub fn tab(&self, active: bool) -> Style {
+        if self.depth == ColorDepth::Monochrome {
+            if active {
+                self.accent().add_modifier(Modifier::REVERSED)
+            } else {
+                Style::default().add_modifier(Modifier::DIM)
+            }
+        } else if active {
+            self.base().patch(self.accent())
+        } else {
+            self.muted()
+                .bg(self.depth.color(self.scheme.colors().selection_background))
+                .add_modifier(Modifier::DIM)
+        }
+    }
+
     /// Focused borders, section headings, and keyboard legend.
     pub fn accent(&self) -> Style {
         self.foreground(self.scheme.colors().accent)

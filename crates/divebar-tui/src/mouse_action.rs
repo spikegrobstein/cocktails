@@ -3,6 +3,9 @@
 /// An action on an immutable catalog index, never inferred from rendered text.
 #[derive(Debug, Clone)]
 pub(crate) enum MouseAction {
+    /// Switch the top-level tab without clearing its filters or selection.
+    Tab(crate::Mode),
+
     /// Select an ingredient row, including the pinned list in a drill-down.
     Ingredient(usize),
 

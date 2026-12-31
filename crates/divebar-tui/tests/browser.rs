@@ -283,8 +283,64 @@ fn initial_ingredient_layout() {
     assert_eq!(app.mode(), Mode::Ingredients);
     assert!(app.selected_ingredient().is_some());
     assert!(text.contains("Ingredient details") && text.contains("Drinks:"));
+    assert!(!text.contains("exact uses") && !text.contains("including subtypes"));
     assert!(text.contains("1 Ingredients") && text.contains("2 Recipes"));
     assert!(text.lines().last().unwrap().contains("Quit"));
+}
+
+/// Tabs retain numbered labels, have distinct surfaces, and switch by mouse without clearing state.
+#[test]
+fn numbered_tabs_have_active_and_inactive_styles() {
+    use crossterm::event::{MouseButton, MouseEvent, MouseEventKind};
+
+    for depth in [
+        divebar_tui::ColorDepth::Truecolor,
+        divebar_tui::ColorDepth::Ansi256,
+        divebar_tui::ColorDepth::Ansi16,
+        divebar_tui::ColorDepth::Monochrome,
+    ] {
+        let theme = Theme::new(divebar_tui::Colorscheme::tokyonight(), depth);
+        let mut app = App::with_theme(catalog(), None, theme.clone());
+        let mut terminal = Terminal::new(TestBackend::new(120, 30)).unwrap();
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        let buffer = terminal.backend().buffer();
+        assert_cell_style(&buffer[(12, 0)], theme.chrome().patch(theme.tab(true)));
+        assert_cell_style(&buffer[(28, 0)], theme.chrome().patch(theme.tab(false)));
+        if depth == divebar_tui::ColorDepth::Monochrome {
+            assert_eq!(buffer[(0, 0)].bg, Color::Reset);
+            assert!(buffer[(12, 0)].modifier.contains(Modifier::REVERSED));
+        } else {
+            assert_eq!(buffer[(0, 0)].bg, Color::Black);
+            assert_eq!(buffer[(100, 0)].bg, Color::Black);
+            assert_ne!(buffer[(12, 0)].bg, buffer[(28, 0)].bg);
+        }
+        assert!(app.handle_mouse(MouseEvent {
+            kind: MouseEventKind::Down(MouseButton::Left),
+            column: 28,
+            row: 0,
+            modifiers: KeyModifiers::NONE
+        }));
+        assert_eq!(app.mode(), Mode::Recipes);
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        assert_cell_style(
+            &terminal.backend().buffer()[(28, 0)],
+            theme.chrome().patch(theme.tab(true)),
+        );
+        key(&mut app, KeyCode::Char('1'));
+        key(&mut app, KeyCode::Char('r'));
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        assert_cell_style(
+            &terminal.backend().buffer()[(12, 0)],
+            theme.chrome().patch(theme.tab(true)),
+        );
+    }
+}
+
+/// Compare resolved cell colors and emphasis with a semantic style's unset-color defaults.
+fn assert_cell_style(cell: &ratatui::buffer::Cell, style: ratatui::style::Style) {
+    assert_eq!(cell.fg, style.fg.unwrap_or(Color::Reset));
+    assert_eq!(cell.bg, style.bg.unwrap_or(Color::Reset));
+    assert_eq!(cell.modifier, style.add_modifier);
 }
 
 /// The footer is centered on each row and never separates a key from its action.

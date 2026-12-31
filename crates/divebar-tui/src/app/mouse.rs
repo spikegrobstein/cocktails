@@ -52,6 +52,16 @@ impl App {
         };
 
         match action {
+            MouseAction::Tab(mode) => {
+                if self.modal.is_some()
+                    || self.shopping.is_some()
+                    || self.recent_modal.is_some()
+                    || self.search.is_some()
+                {
+                    return false;
+                }
+                self.switch_mode(mode);
+            }
             MouseAction::Ingredient(index) => {
                 if self.modal.is_some() || self.shopping.is_some() || self.recent_modal.is_some() {
                     return false;

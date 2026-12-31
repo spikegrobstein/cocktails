@@ -218,7 +218,7 @@ impl App {
     }
 
     /// Change modes, preserving each mode's independent query/sort/selection.
-    fn switch_mode(&mut self, mode: Mode) {
+    pub(crate) fn switch_mode(&mut self, mode: Mode) {
         self.mode = mode;
         self.reset_details();
     }
