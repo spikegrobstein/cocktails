@@ -13,6 +13,9 @@ impl App {
     /// The wheel scrolls three rows in the pane under the pointer, not keyboard focus.
     /// Overlay state is checked again so a stale map cannot click through a modal.
     pub fn handle_mouse(&mut self, event: MouseEvent) -> bool {
+        if self.needs_resize {
+            return false;
+        }
         if let Some(help) = &mut self.help {
             return help.handle_mouse(event);
         }
@@ -171,7 +174,7 @@ mod tests {
 
     /// Fixture whose long ingredient name wraps even in a full-screen viewport.
     fn app() -> App {
-        let ingredient = toml::from_str("id='gin'\nname='界界 A Very Long Botanical Gin Name With Several Words'\nstore_search=true").unwrap();
+        let ingredient = toml::from_str("id='gin'\nname='界界 A Very Long Botanical Gin Name With Several Words And More Words To Ensure Wrapping Even In Eighty Columns'\nstore_search=true").unwrap();
         let recipe = toml::from_str("id='sipper'\nname='Sipper'\ningredients=[{ingredient='gin',amount='1',unit='fl_oz'}]\ninstructions=['Stir.']\nsources=['https://example.com/a?q=1']").unwrap();
         let mut app = App::new(
             divebar::Catalog::new(vec![ingredient], vec![recipe]).unwrap(),
@@ -185,7 +188,7 @@ mod tests {
     /// Draw a small real frame to populate clipped/Unicode-aware hit regions.
     fn draw(app: &mut App) {
         let mut terminal =
-            ratatui::Terminal::new(ratatui::backend::TestBackend::new(40, 24)).unwrap();
+            ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24)).unwrap();
         terminal.draw(|frame| app.draw(frame)).unwrap();
     }
 
@@ -272,7 +275,7 @@ mod tests {
             assert_eq!(parsed.host_str(), Some("curiada.com"));
             assert_eq!(
                 parsed.query_pairs().next().unwrap().1,
-                "界界 A Very Long Botanical Gin Name With Several Words"
+                "界界 A Very Long Botanical Gin Name With Several Words And More Words To Ensure Wrapping Even In Eighty Columns"
             );
             Ok(())
         });

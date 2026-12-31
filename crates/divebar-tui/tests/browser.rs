@@ -293,15 +293,15 @@ fn initial_ingredient_layout() {
 fn panel_titles_keep_navigation_indicators_out_of_text() {
     let mut app = app();
     key(&mut app, KeyCode::Char('2'));
-    let text = screen(&mut app, 100, 14);
+    let text = screen(&mut app, 100, 20);
     assert!(text.contains("Recipe details"));
     assert!(!text.contains("focused") && !text.contains("0/0"));
     key(&mut app, KeyCode::Enter);
-    let text = screen(&mut app, 100, 14);
+    let text = screen(&mut app, 100, 20);
     assert!(!text.lines().next().unwrap().contains('/'));
     key(&mut app, KeyCode::PageDown);
     assert!(app.scroll_offset() > 0);
-    let text = screen(&mut app, 100, 14);
+    let text = screen(&mut app, 100, 20);
     assert!(!text.lines().next().unwrap().contains('/'));
 }
 
@@ -365,7 +365,7 @@ fn assert_cell_style(cell: &ratatui::buffer::Cell, style: ratatui::style::Style)
 fn centered_legend_keeps_whole_hints() {
     let mut app = app();
 
-    for width in [60, 80, 100, 120, 200] {
+    for width in [80, 100, 120, 200] {
         let text = screen(&mut app, width, 30);
         let rows: Vec<_> = text.lines().collect();
         let footer = &rows[28..];
@@ -684,8 +684,8 @@ fn scrolling_and_resizing_modals() {
     key(&mut app, KeyCode::PageUp);
     assert!(app.scroll_offset() < app.max_scroll_offset());
 
-    let narrow = screen(&mut app, 60, 15);
-    assert!(!narrow.contains("Terminal too small"));
+    let narrow = screen(&mut app, 80, 20);
+    assert!(!narrow.contains("Make the window larger"));
 
     key(&mut app, KeyCode::Home);
     assert_eq!(app.scroll_offset(), 0);
@@ -712,13 +712,15 @@ fn side_scrolling_and_small_viewports() {
         screen(&mut app, width, height);
     }
 
-    assert!(screen(&mut app, 50, 20).contains("Terminal too small"));
+    assert!(screen(&mut app, 50, 20).contains("Make the window larger"));
+    screen(&mut app, 100, 20);
 
     key(&mut app, KeyCode::Esc);
     key(&mut app, KeyCode::Char('1'));
     ingredient(&mut app, "gin");
     key(&mut app, KeyCode::Char('r'));
-    assert!(screen(&mut app, 80, 20).contains("Terminal too small"));
+    assert!(!screen(&mut app, 80, 20).contains("Make the window larger"));
+    assert!(screen(&mut app, 80, 19).contains("Make the window larger"));
 }
 
 /// No-color rendering uses modifiers rather than explicit foreground/background colors.

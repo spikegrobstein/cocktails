@@ -28,6 +28,10 @@ impl App {
         self.scroll_regions.clear();
         let area = frame.area();
         frame.render_widget(Block::default().style(self.theme.base()), area);
+        self.needs_resize = crate::viewport::draw_resize(frame, &self.theme);
+        if self.needs_resize {
+            return;
+        }
         if self.help.is_some() {
             draw_header(
                 frame,
@@ -66,24 +70,6 @@ impl App {
                 Paragraph::new(notice.as_str()).style(self.theme.error()),
                 sections[3],
             );
-        }
-
-        let minimum_width = if self.modal.is_some() {
-            40
-        } else if self.mode == Mode::IngredientRecipes {
-            90
-        } else {
-            60
-        };
-
-        if area.width < minimum_width || area.height < 10 {
-            frame.render_widget(Paragraph::new(format!(
-                "Terminal too small. Resize to at least {minimum_width} × 10. Esc goes back; q quits."
-            )), sections[1]);
-            draw_recent(frame, area, bottom_height, self);
-            draw_shopping(frame, area, bottom_height, self);
-
-            return;
         }
 
         if self.modal.is_some() {

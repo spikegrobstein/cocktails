@@ -100,6 +100,9 @@ pub struct App {
     /// Topmost read-only help, independent of navigation and other modal state.
     pub(crate) help: Option<crate::help_modal::HelpModal>,
 
+    /// Last frame showed resize guidance; only exit shortcuts are accepted until it fits.
+    pub(crate) needs_resize: bool,
+
     /// Deliberate detail visits, independent of list selection and filters.
     pub(crate) history: crate::navigation_history::NavigationHistory,
 
@@ -165,6 +168,7 @@ impl App {
             mouse_regions: Vec::new(),
             scroll_regions: Vec::new(),
             help: None,
+            needs_resize: false,
             history: Default::default(),
             recent_items: Vec::new(),
             recent_modal: None,

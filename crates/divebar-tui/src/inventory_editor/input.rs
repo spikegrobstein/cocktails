@@ -24,6 +24,9 @@ impl InventoryEditor {
             self.phase = InventoryPhase::Finished;
             return;
         }
+        if self.needs_resize {
+            return;
+        }
         if let Some(help) = &mut self.help {
             if help.handle_key(key) {
                 self.help = None;
@@ -171,7 +174,7 @@ impl InventoryEditor {
         use crossterm::event::{MouseButton, MouseEventKind};
         use ratatui::layout::Position;
 
-        if !mouse.modifiers.is_empty() || self.should_quit() {
+        if !mouse.modifiers.is_empty() || self.should_quit() || self.needs_resize {
             return false;
         }
         if let Some(help) = &mut self.help {
@@ -504,7 +507,7 @@ mod tests {
         mouse.row = 0;
         assert!(!editor.handle_mouse(mouse));
         editor.handle_key(KeyEvent::new(KeyCode::Char('/'), KeyModifiers::NONE));
-        let mut small = Terminal::new(TestBackend::new(100, 10)).unwrap();
+        let mut small = Terminal::new(TestBackend::new(80, 20)).unwrap();
         small.draw(|frame| editor.draw(frame)).unwrap();
         let rows = usize::from(editor.list_area.height.saturating_sub(2).max(1));
         editor.handle_key(KeyEvent::new(KeyCode::PageDown, KeyModifiers::NONE));
@@ -514,7 +517,7 @@ mod tests {
         small.draw(|frame| editor.draw(frame)).unwrap();
         editor.handle_key(KeyEvent::new(KeyCode::End, KeyModifiers::NONE));
         small.draw(|frame| editor.draw(frame)).unwrap();
-        assert!(editor.view_offset > 0);
+        assert_eq!(editor.view_offset, 0);
         assert!(
             editor
                 .mouse_keys

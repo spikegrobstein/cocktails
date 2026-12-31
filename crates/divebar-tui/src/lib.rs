@@ -107,6 +107,9 @@ mod help_modal;
 /// Structured shortcut/description content for keyboard help.
 mod help_section;
 
+/// Shared minimum dimensions and centered resize guidance.
+mod viewport;
+
 /// Shared bounded list movement and themed scrollbars.
 mod scrolling;
 

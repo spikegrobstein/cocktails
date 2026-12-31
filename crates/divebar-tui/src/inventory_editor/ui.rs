@@ -18,6 +18,10 @@ impl InventoryEditor {
         self.mouse_keys.clear();
         self.list_area = Rect::default();
         self.view_area = Rect::default();
+        self.needs_resize = crate::viewport::draw_resize(frame, &self.detail.theme);
+        if self.needs_resize {
+            return;
+        }
         if let Some(help) = &mut self.help {
             frame.render_widget(
                 Block::default().style(self.detail.theme.base()),
@@ -111,15 +115,6 @@ impl InventoryEditor {
                 sections[3],
             );
         }
-        if area.width < 40 || area.height < 10 {
-            frame.render_widget(
-                Paragraph::new("Terminal too small. Resize to at least 40 × 10.")
-                    .style(theme.muted()),
-                sections[1],
-            );
-            return;
-        }
-
         let block = Block::bordered()
             .border_type(BorderType::Rounded)
             .title(format!("Ingredients · {} shown", self.rows.len()))

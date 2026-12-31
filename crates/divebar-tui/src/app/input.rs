@@ -19,6 +19,17 @@ impl App {
             return;
         }
 
+        if self.needs_resize {
+            if key.code == KeyCode::Char('q')
+                && !key
+                    .modifiers
+                    .intersects(KeyModifiers::CONTROL | KeyModifiers::ALT)
+            {
+                self.quit = true;
+            }
+            return;
+        }
+
         if let Some(help) = &mut self.help {
             if help.handle_key(key) {
                 self.help = None;

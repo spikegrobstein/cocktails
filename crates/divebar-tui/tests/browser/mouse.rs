@@ -46,9 +46,24 @@ fn click_ingredient_and_recipe_rows() {
 /// A scrolled table's first screen row maps to its catalog item, not absolute row zero.
 #[test]
 fn mouse_respects_scrolled_list_offsets() {
-    let mut app = app();
+    let catalog = catalog();
+    let mut ingredients = catalog.ingredients().to_vec();
+    let mut recipes = catalog.recipes().to_vec();
+    for index in 0..30 {
+        let mut ingredient = ingredients[0].clone();
+        ingredient.id = format!("extra-{index}");
+        ingredient.name = format!("Extra {index:02}");
+        ingredient.aliases.clear();
+        let mut recipe = recipes[0].clone();
+        recipe.id = format!("extra-{index}");
+        recipe.name = format!("Extra {index:02}");
+        recipe.ingredients[0].ingredient = ingredient.id.clone();
+        ingredients.push(ingredient);
+        recipes.push(recipe);
+    }
+    let mut app = App::new(Catalog::new(ingredients, recipes).unwrap(), None, false);
     key(&mut app, KeyCode::End);
-    let text = screen(&mut app, 120, 10);
+    let text = screen(&mut app, 120, 20);
     let (id, x, y) = app
         .visible_ingredients()
         .filter_map(|ingredient| {

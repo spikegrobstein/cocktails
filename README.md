@@ -127,6 +127,11 @@ switch. The active tab shares the content background; the inactive tab is dimmed
 The app name and unused tab-strip space sit on black, while `--color never`
 distinguishes tabs using emphasis alone.
 
+Both interactive views need at least **80 columns × 20 rows**. Smaller windows
+show centered resize guidance instead of clipped panels. Resizing back restores
+the current view; edits and navigation are paused while it is too small, and
+Ctrl+c remains available to exit.
+
 The footer shows just the essential contextual actions: selection, Enter,
 search, sorting, stores when available, quit, and `?` help. Less frequent
 shortcuts still work but live in the help reference instead of crowding the

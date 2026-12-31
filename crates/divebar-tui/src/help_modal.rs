@@ -340,7 +340,7 @@ mod tests {
     fn help_scrolls_pages_wheel_and_tiny_viewports() {
         let mut app = App::new(catalog(), None, false);
         app.handle_key(key(KeyCode::Char('?')));
-        draw(&mut app, 60, 14);
+        draw(&mut app, 80, 20);
         let rows = app.help.as_ref().unwrap().rows;
         app.handle_key(key(KeyCode::PageDown));
         assert_eq!(app.help.as_ref().unwrap().scroll, rows);
@@ -411,7 +411,7 @@ mod tests {
         editor.handle_key(key(KeyCode::Char('f')));
         editor.handle_key(key(KeyCode::Char('?')));
         assert!(editor.is_help_open());
-        let mut terminal = Terminal::new(TestBackend::new(80, 16)).unwrap();
+        let mut terminal = Terminal::new(TestBackend::new(80, 20)).unwrap();
         terminal.draw(|frame| editor.draw(frame)).unwrap();
         for code in [
             KeyCode::Char(' '),

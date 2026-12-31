@@ -60,7 +60,9 @@ impl TerminalSession {
     /// Draw inventory checkboxes or the shared ingredient/shopping overlay.
     pub(crate) fn draw_inventory(&mut self, editor: &mut crate::InventoryEditor) -> io::Result<()> {
         if editor.is_info_open() && !editor.is_help_open() {
-            return self.draw(&mut editor.detail);
+            let result = self.draw(&mut editor.detail);
+            editor.needs_resize = editor.detail.needs_resize;
+            return result;
         }
         self.terminal.autoresize()?;
         let area = self.terminal.current_buffer_mut().area;

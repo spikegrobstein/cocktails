@@ -78,7 +78,7 @@ fn paging_lists_search_and_resizes() {
     assert_eq!(app.ingredients.state.selected(), Some(0));
     assert_eq!(app.ingredients.state.offset(), 0);
     key(&mut app, KeyCode::Char('/'));
-    draw(&mut app, 120, 12);
+    draw(&mut app, 120, 20);
     let rows = region(&app, ScrollTarget::Ingredients).rows;
     key(&mut app, KeyCode::PageDown);
     assert_eq!(app.ingredients.state.selected(), Some(rows));
@@ -122,7 +122,7 @@ fn detail_paging_and_resize_clamping() {
     key(&mut app, KeyCode::PageUp);
     assert_eq!(app.scroll_offset(), start);
     app.visit(DetailTarget::Recipe(0));
-    draw(&mut app, 60, 15);
+    draw(&mut app, 80, 20);
     let rows = app.scroll_regions[0].rows;
     key(&mut app, KeyCode::PageDown);
     assert_eq!(usize::from(app.scroll_offset()), rows);

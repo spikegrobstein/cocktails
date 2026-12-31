@@ -51,6 +51,9 @@ pub struct InventoryEditor {
     /// Read-only inventory controls displayed above any current editor dialog.
     pub(crate) help: Option<crate::help_modal::HelpModal>,
 
+    /// Last frame showed resize guidance, suspending draft and modal edits.
+    pub(crate) needs_resize: bool,
+
     /// Current checkbox-list query, selection, and viewport.
     pub(crate) browser: BrowserList,
 
@@ -142,6 +145,7 @@ impl InventoryEditor {
             view_area: Default::default(),
             view_offset: 0,
             help: None,
+            needs_resize: false,
             path,
             browser: BrowserList::default(),
             rows: Vec::new(),
