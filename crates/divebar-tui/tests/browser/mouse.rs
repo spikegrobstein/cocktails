@@ -48,7 +48,7 @@ fn click_ingredient_and_recipe_rows() {
 fn mouse_respects_scrolled_list_offsets() {
     let mut app = app();
     key(&mut app, KeyCode::End);
-    let text = screen(&mut app, 120, 12);
+    let text = screen(&mut app, 120, 10);
     let (id, x, y) = app
         .visible_ingredients()
         .filter_map(|ingredient| {

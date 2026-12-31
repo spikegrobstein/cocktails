@@ -125,6 +125,14 @@ switch. The active tab shares the content background; the inactive tab is dimmed
 The app name and unused tab-strip space sit on black, while `--color never`
 distinguishes tabs using emphasis alone.
 
+The footer shows just the essential contextual actions: selection, Enter,
+search, sorting, stores when available, quit, and `?` help. Less frequent
+shortcuts still work but live in the help reference instead of crowding the
+legend. The help modal supports arrows, Page Up/Down, Home/End, and the mouse
+wheel, and preserves the underlying tab, search, selection, scroll, and dialogs.
+While typing a search or filename, `?` remains literal text. Ctrl+c still exits
+immediately, including from help.
+
 | Key | Action |
 | --- | --- |
 | Left click on an ingredient/recipe list row | Select that item and update its details |
@@ -150,6 +158,7 @@ distinguishes tabs using emphasis alone.
 | Shift+[ / Shift+] (`{` / `}` on a US keyboard) | Back / forward through explicitly opened ingredients and recipes |
 | Shift+H | Open / close the centered recently viewed chooser |
 | `^` on an ingredient view or focused recipe ingredient | Open its product/store-search links |
+| `?` outside text entry | Open the scrollable keyboard-help modal; Esc, `?`, Enter, or `q` closes it |
 
 Navigation history lasts for the current session, saves ingredient/recipe scroll positions and link focus, and does not record passive list selection or URL opening. Opening a different item after going back discards the forward branch. Search editing keeps priority over history shortcuts.
 
@@ -207,6 +216,7 @@ loading. Renaming changes the save destination without loading a different draft
 | `i` | Open ingredient information with the browser's detail links and navigation |
 | `^` | Open the ingredient's product/store-search chooser |
 | `r` | Edit the output filename in a modal; Enter accepts, Escape cancels |
+| `?` outside text entry | Open inventory help without changing the current dialog or draft |
 | Escape / `q` | Offer to save, discard, change filename, or keep editing |
 | Ctrl+c | Discard the draft and quit without writing |
 

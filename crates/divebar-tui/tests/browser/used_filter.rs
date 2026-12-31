@@ -12,7 +12,7 @@ fn toggle_preserves_search_sort_and_selection() {
     let original: Vec<_> = app.visible_ingredients().map(|i| i.id.clone()).collect();
     assert!(original.iter().any(|id| id == "simple-syrup"));
     assert!(!app.used_only());
-    assert!(screen(&mut app, 160, 30).contains("f With drinks"));
+    assert!(screen(&mut app, 160, 30).contains("? Help"));
     ingredient(&mut app, "gin");
     let query = app.query().to_owned();
     key(&mut app, KeyCode::Char('s'));

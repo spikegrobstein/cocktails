@@ -97,6 +97,9 @@ pub struct App {
     /// Scrollable pane geometry from the latest frame.
     pub(crate) scroll_regions: Vec<crate::scroll_region::ScrollRegion>,
 
+    /// Topmost read-only help, independent of navigation and other modal state.
+    pub(crate) help: Option<crate::help_modal::HelpModal>,
+
     /// Deliberate detail visits, independent of list selection and filters.
     pub(crate) history: crate::navigation_history::NavigationHistory,
 
@@ -161,6 +164,7 @@ impl App {
             screen_links: Vec::new(),
             mouse_regions: Vec::new(),
             scroll_regions: Vec::new(),
+            help: None,
             history: Default::default(),
             recent_items: Vec::new(),
             recent_modal: None,
@@ -183,6 +187,11 @@ impl App {
     /// Whether quit was requested.
     pub fn should_quit(&self) -> bool {
         self.quit
+    }
+
+    /// Whether the read-only keyboard-help overlay is open.
+    pub fn is_help_open(&self) -> bool {
+        self.help.is_some()
     }
 
     /// Whether a live search is being edited.

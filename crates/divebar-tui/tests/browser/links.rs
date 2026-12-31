@@ -133,7 +133,9 @@ fn shifted_bracket_history_bindings() {
     app.handle_key(KeyEvent::new(KeyCode::Char('}'), KeyModifiers::SHIFT));
     assert_eq!(app.modal_ingredient().unwrap().id, "gin");
 
-    assert!(screen(&mut app, 100, 30).contains("Shift+[/]"));
+    let text = screen(&mut app, 100, 30);
+    assert!(text.contains("? Help"));
+    assert!(!text.contains("Shift+[/]"));
     key(&mut app, KeyCode::Esc);
     assert!(app.modal_ingredient().is_none() && app.modal_recipe().is_none());
 }

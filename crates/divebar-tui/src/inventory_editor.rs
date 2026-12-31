@@ -48,6 +48,9 @@ pub struct InventoryEditor {
     /// First visible option in a short view chooser.
     pub(crate) view_offset: usize,
 
+    /// Read-only inventory controls displayed above any current editor dialog.
+    pub(crate) help: Option<crate::help_modal::HelpModal>,
+
     /// Current checkbox-list query, selection, and viewport.
     pub(crate) browser: BrowserList,
 
@@ -138,6 +141,7 @@ impl InventoryEditor {
             list_area: Default::default(),
             view_area: Default::default(),
             view_offset: 0,
+            help: None,
             path,
             browser: BrowserList::default(),
             rows: Vec::new(),
@@ -222,6 +226,11 @@ impl InventoryEditor {
     /// Whether a shared ingredient detail/shopping overlay is open.
     pub fn is_info_open(&self) -> bool {
         self.detail.modal.is_some() || self.detail.is_shopping_open()
+    }
+
+    /// Whether the inventory keyboard-help overlay is open.
+    pub fn is_help_open(&self) -> bool {
+        self.help.is_some()
     }
 
     /// Visible records in name order, not fuzzy relevance order.

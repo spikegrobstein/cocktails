@@ -19,6 +19,24 @@ impl App {
             return;
         }
 
+        if let Some(help) = &mut self.help {
+            if help.handle_key(key) {
+                self.help = None;
+            }
+            return;
+        }
+        if self.search.is_none()
+            && key.code == KeyCode::Char('?')
+            && !key
+                .modifiers
+                .intersects(KeyModifiers::CONTROL | KeyModifiers::ALT)
+        {
+            if key.kind == KeyEventKind::Press {
+                self.help = Some(crate::help_modal::HelpModal::new(false));
+            }
+            return;
+        }
+
         if !key
             .modifiers
             .intersects(KeyModifiers::CONTROL | KeyModifiers::ALT)

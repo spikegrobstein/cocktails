@@ -24,6 +24,23 @@ impl InventoryEditor {
             self.phase = InventoryPhase::Finished;
             return;
         }
+        if let Some(help) = &mut self.help {
+            if help.handle_key(key) {
+                self.help = None;
+            }
+            return;
+        }
+        if !matches!(self.phase, InventoryPhase::Search | InventoryPhase::Rename)
+            && key.code == KeyCode::Char('?')
+            && !key
+                .modifiers
+                .intersects(KeyModifiers::CONTROL | KeyModifiers::ALT)
+        {
+            if key.kind == KeyEventKind::Press {
+                self.help = Some(crate::help_modal::HelpModal::new(true));
+            }
+            return;
+        }
         if self.is_info_open() {
             // Keep all browser navigation within the overlay, never in the stock list.
             self.detail.handle_key(key);
@@ -156,6 +173,9 @@ impl InventoryEditor {
 
         if !mouse.modifiers.is_empty() || self.should_quit() {
             return false;
+        }
+        if let Some(help) = &mut self.help {
+            return help.handle_mouse(mouse);
         }
         if self.is_info_open() {
             return self.detail.handle_mouse(mouse);

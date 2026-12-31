@@ -363,7 +363,7 @@ fn rendering_themes_legends_and_tiny_terminals() {
             "Space/Enter toggle",
             "- partial",
             "^ stores",
-            "i info",
+            "? Help",
         ] {
             assert!(text.contains(expected), "{expected}");
         }

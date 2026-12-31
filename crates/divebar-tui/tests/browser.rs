@@ -353,10 +353,10 @@ fn centered_legend_keeps_whole_hints() {
         let rows: Vec<_> = text.lines().collect();
         let footer = &rows[28..];
 
-        assert!(
-            footer.iter().any(|row| row.contains("c Subtypes")),
-            "{width}"
-        );
+        assert!(footer.iter().any(|row| row.contains("? Help")), "{width}");
+        assert!(!footer.iter().any(|row| row.contains("Subtypes")
+            || row.contains("Recent")
+            || row.contains("Reverse")));
         assert!(footer[1].contains("q Quit"));
 
         for row in footer.iter().filter(|row| row.contains(" · ")) {
@@ -611,7 +611,7 @@ fn inventory_filter_toggle() {
 
     key(&mut app, KeyCode::Char('a'));
     assert_eq!(app.visible_recipes().count(), 2);
-    assert!(screen(&mut app, 120, 30).contains("a Inventory"));
+    assert!(screen(&mut app, 120, 30).contains("? Help"));
 }
 
 /// Empty catalogs and no-match searches have safe navigation and visible empty-state guidance.

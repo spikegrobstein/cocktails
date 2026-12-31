@@ -18,6 +18,14 @@ impl InventoryEditor {
         self.mouse_keys.clear();
         self.list_area = Rect::default();
         self.view_area = Rect::default();
+        if let Some(help) = &mut self.help {
+            frame.render_widget(
+                Block::default().style(self.detail.theme.base()),
+                frame.area(),
+            );
+            help.draw(frame, frame.area(), &self.detail.theme);
+            return;
+        }
         if self.is_info_open() {
             self.detail.draw(frame);
             return;
@@ -29,19 +37,23 @@ impl InventoryEditor {
         let items: &[&str] = match self.phase {
             InventoryPhase::Search => &["Type to filter", "↑/↓ move", "Enter accept", "Esc cancel"],
             InventoryPhase::Rename => &["Enter accept", "Esc cancel", "Ctrl+U clear"],
-            InventoryPhase::ChooseView => &["↑/↓ choose", "Enter select", "Esc cancel"],
-            InventoryPhase::ConfirmSave => &["Enter save", "n discard", "r filename", "Esc edit"],
-            InventoryPhase::ConfirmReplace => &["y replace", "n cancel", "r filename"],
+            InventoryPhase::ChooseView => &["↑/↓ choose", "Enter select", "Esc cancel", "? Help"],
+            InventoryPhase::ConfirmSave => &[
+                "Enter save",
+                "n discard",
+                "r filename",
+                "Esc edit",
+                "? Help",
+            ],
+            InventoryPhase::ConfirmReplace => &["y replace", "n cancel", "r filename", "? Help"],
             _ => &[
                 "↑/↓ move",
                 "Space/Enter toggle",
                 "- partial",
                 "/ filter",
-                "f view",
-                "i info",
                 "^ stores",
-                "r filename",
                 "Esc/q finish",
+                "? Help",
             ],
         };
         let compact = [
@@ -49,11 +61,9 @@ impl InventoryEditor {
             "Space/Enter check",
             "- partial",
             "/ filter",
-            "f view",
-            "i info",
             "^ stores",
-            "r file",
             "Esc/q save",
+            "? Help",
         ];
         let legend = crate::ui::split_legend(items, usize::from(area.width))
             .or_else(|| {

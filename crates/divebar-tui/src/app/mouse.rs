@@ -13,6 +13,9 @@ impl App {
     /// The wheel scrolls three rows in the pane under the pointer, not keyboard focus.
     /// Overlay state is checked again so a stale map cannot click through a modal.
     pub fn handle_mouse(&mut self, event: MouseEvent) -> bool {
+        if let Some(help) = &mut self.help {
+            return help.handle_mouse(event);
+        }
         if event.modifiers.is_empty()
             && matches!(
                 event.kind,

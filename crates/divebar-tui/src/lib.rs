@@ -101,6 +101,9 @@ mod scroll_target;
 /// Last-rendered pane geometry for wheel routing and paging.
 mod scroll_region;
 
+/// Read-only scrollable browser/inventory control reference.
+mod help_modal;
+
 /// Shared bounded list movement and themed scrollbars.
 mod scrolling;
 

@@ -28,6 +28,19 @@ impl App {
         self.scroll_regions.clear();
         let area = frame.area();
         frame.render_widget(Block::default().style(self.theme.base()), area);
+        if self.help.is_some() {
+            draw_header(
+                frame,
+                Rect::new(area.x, area.y, area.width, area.height.min(2)),
+                self,
+            );
+            self.mouse_regions.clear();
+            self.help
+                .as_mut()
+                .expect("help is open")
+                .draw(frame, area, &self.theme);
+            return;
+        }
         let footer_lines = legend_lines(self, usize::from(area.width));
         let footer_height = footer_lines.len() as u16;
         let notice_height = u16::from(self.notice.is_some());
@@ -613,22 +626,10 @@ fn draw_search(frame: &mut Frame<'_>, area: Rect, app: &App) {
     }
 }
 
-/// Return complete key/action items, with shorter wording for narrow viewports.
-///
-/// Compact hints omit redundant alternate bindings; no action is omitted.
+/// Return only contextually essential actions; the full control reference lives in help.
 fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
-    if app.shopping.is_some() {
-        return vec!["↑↓/Tab Select", "Enter Open", "Esc Close", "q Quit"];
-    }
-
-    if app.recent_modal.is_some() {
-        return vec![
-            "↑↓/Tab Select",
-            "Enter Open",
-            "Esc Close",
-            "H Close",
-            "q Quit",
-        ];
+    if app.shopping.is_some() || app.recent_modal.is_some() {
+        return vec!["↑↓ Select", "Enter Open", "Esc Close", "q Quit", "? Help"];
     }
 
     if app.search.is_some() {
@@ -638,7 +639,6 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "↑↓ Move",
                 "Enter Apply",
                 "Esc Cancel",
-                "Ctrl+u Clear",
                 "Ctrl+c Quit",
             ]
         } else {
@@ -647,7 +647,6 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
                 "↑↓ Select",
                 "Enter Apply",
                 "Esc Cancel",
-                "Ctrl+u Clear",
                 "Ctrl+c Quit",
             ]
         };
@@ -655,100 +654,32 @@ fn legend_items(app: &App, compact: bool) -> Vec<&'static str> {
 
     if app.modal.is_some() || app.details_active {
         let mut items = if compact {
-            vec![
-                "Tab Link", "↵ Open", "Pg Page", "Esc Back", "{} Nav", "H Recent", "q Quit",
-            ]
+            vec!["↑↓ Select", "↵ Open", "Esc Back"]
         } else {
-            vec![
-                "↑↓/Tab Links",
-                "Shift+Tab Previous",
-                "Enter Open",
-                "PgUp/PgDn Page",
-                "Home/End Jump",
-                "Esc Close recipe",
-                "Shift+[/] Back/Forward",
-                "H Recently viewed",
-                "q Quit",
-            ]
+            vec!["↑↓ Select link", "Enter Open", "Esc Close"]
         };
         if app.shopping_context().is_some() {
             items.push("^ Stores");
         }
+        items.extend(["q Quit", "? Help"]);
         return items;
     }
 
     let mut items = match (app.mode, compact) {
-        (Mode::Ingredients, false) => vec![
-            "↑↓ Select",
-            "r/→/Enter Recipes",
-            "/ Search",
-            "s Sort",
-            "S Reverse",
-            "2 Recipes mode",
-        ],
+        (Mode::Ingredients, false) => vec!["↑↓ Select", "Enter Recipes", "/ Search", "s Sort"],
         (Mode::Ingredients, true) => {
-            vec!["↑↓ Move", "r Open", "/ Find", "s Sort", "S Rev", "2 Mode"]
+            vec!["↑↓ Move", "↵ Recipes", "/ Find", "s Sort"]
         }
-        (Mode::IngredientRecipes, false) => vec![
-            "↑↓ Select recipe",
-            "Enter Open",
-            "Esc/← Ingredients",
-            "/ Search",
-            "s Sort",
-            "S Reverse",
-        ],
-        (Mode::IngredientRecipes, true) => vec![
-            "↑↓ Move",
-            "Enter Open",
-            "Esc Back",
-            "/ Find",
-            "s Sort",
-            "S Rev",
-        ],
-        (Mode::Recipes, false) => vec![
-            "↑↓ Select",
-            "Enter Open",
-            "/ Search",
-            "s Sort",
-            "S Reverse",
-            "1 Ingredients mode",
-        ],
-        (Mode::Recipes, true) => vec![
-            "↑↓ Move",
-            "Enter Open",
-            "/ Find",
-            "s Sort",
-            "S Rev",
-            "1 Mode",
-        ],
+        (Mode::IngredientRecipes, false) => vec!["↑↓ Select", "Enter Open", "/ Search", "s Sort"],
+        (Mode::IngredientRecipes, true) => vec!["↑↓ Move", "Enter Open", "/ Find", "s Sort"],
+        (Mode::Recipes, false) => vec!["↑↓ Select", "Enter Open", "/ Search", "s Sort"],
+        (Mode::Recipes, true) => vec!["↑↓ Move", "Enter Open", "/ Find", "s Sort"],
     };
-
-    if app.mode == Mode::Ingredients {
-        items.push(if compact { "f Used" } else { "f With drinks" });
-    }
-
-    items.push(if compact {
-        "Tab Link"
-    } else {
-        "Tab Detail links"
-    });
-
-    if app.mode != Mode::Recipes {
-        items.push("c Subtypes");
-    }
-    if app.inventory.is_some() {
-        items.push(if compact { "a Inv" } else { "a Inventory" });
-    }
 
     if app.shopping_context().is_some() {
         items.push("^ Stores");
     }
-    items.push(if compact {
-        "H Recent"
-    } else {
-        "H Recently viewed"
-    });
-    items.push("q Quit");
+    items.extend(["q Quit", "? Help"]);
 
     items
 }
