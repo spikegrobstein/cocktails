@@ -104,6 +104,9 @@ mod scroll_region;
 /// Read-only scrollable browser/inventory control reference.
 mod help_modal;
 
+/// Structured shortcut/description content for keyboard help.
+mod help_section;
+
 /// Shared bounded list movement and themed scrollbars.
 mod scrolling;
 

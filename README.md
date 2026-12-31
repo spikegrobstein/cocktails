@@ -135,6 +135,11 @@ wheel, and preserves the underlying tab, search, selection, scroll, and dialogs.
 While typing a search or filename, `?` remains literal text. Ctrl+c still exits
 immediately, including from help.
 
+Help uses aligned **Key** and **Action** columns, with bold, accented shortcuts
+and normally styled descriptions. Each column wraps independently on narrower
+screens. The reference covers keyboard controls and exit behavior without
+displaying mouse instructions.
+
 | Key | Action |
 | --- | --- |
 | Left click on an ingredient/recipe list row | Select that item and update its details |

@@ -4,11 +4,15 @@ use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers, MouseEvent
 use ratatui::{
     Frame,
     layout::{Position, Rect},
-    text::Line,
+    text::{Line, Span},
     widgets::{Block, BorderType, Clear, Paragraph},
 };
 
-use crate::{Theme, detail_document::DetailDocument};
+use crate::{
+    Theme,
+    help_section::{BROWSER, INVENTORY},
+};
+use unicode_width::UnicodeWidthStr;
 
 /// A read-only help overlay, independent of navigation history and stock editing.
 #[derive(Debug)]
@@ -110,17 +114,15 @@ impl HelpModal {
             .style(theme.base())
             .border_style(theme.border(true));
         let inner = block.inner(self.area);
-        let lines = self.lines(theme);
-        let document = DetailDocument::plain(lines).wrap(usize::from(inner.width.max(1)), theme);
+        let lines = self.lines(usize::from(inner.width.max(1)), theme);
         self.rows = usize::from(inner.height);
-        self.maximum = document.lines.len().saturating_sub(self.rows);
+        self.maximum = lines.len().saturating_sub(self.rows);
         self.scroll = self.scroll.min(self.maximum);
         frame.render_widget(Clear, self.area);
         frame.render_widget(block, self.area);
         frame.render_widget(
             Paragraph::new(
-                document
-                    .lines
+                lines
                     .into_iter()
                     .skip(self.scroll)
                     .take(self.rows)
@@ -149,119 +151,101 @@ impl HelpModal {
         }
     }
 
-    /// Build the full control reference, including intentionally hidden Vim aliases.
-    fn lines(&self, theme: &Theme) -> Vec<Line<'static>> {
-        let sections: &[(&str, &[&str])] = if self.inventory {
-            &[
-                (
-                    "Inventory selection",
-                    &[
-                        "↑ / ↓ or k / j  Move between ingredients",
-                        "Home / End  First / last ingredient",
-                        "PgUp / PgDn  Move one visible screen of rows",
-                        "Space / Enter  Toggle checked / unchecked; partial becomes checked",
-                        "-  Toggle partial / unchecked; checked becomes partial",
-                        "f  Choose All, In stock, Not in stock, Partial, Booze, or Extras",
-                        "Stock-view membership stays fixed until you apply a view again.",
-                    ],
-                ),
-                (
-                    "Search and ingredient information",
-                    &[
-                        "/  Edit a live fuzzy query; Enter applies, Esc restores the previous query",
-                        "Ctrl+u  Clear query; Ctrl+j / Ctrl+k or arrows move while searching",
-                        "i  Open ingredient information; ^ opens product/store-search links",
-                        "In details: arrows or Tab cycle links; Enter follows; Esc closes",
-                        "PgUp/PgDn scroll details; { / } go back/forward; H opens recent items",
-                    ],
-                ),
-                (
-                    "Filename and saving",
-                    &[
-                        "r  Change the output filename; Enter accepts, Esc cancels, Ctrl+u clears",
-                        "Esc / q  Offer save, discard, rename, or keep editing",
-                        "Save prompt: Enter / s / y save; n / d discard; r rename; Esc / q edit",
-                        "Replacement prompt: y replaces; Enter / n / Esc cancels; r renames",
-                        "Partial items save as # ingredient-id and do not count as available stock.",
-                        "Renaming changes the destination, not the inventory draft.",
-                        "Ctrl+c  Quit without saving",
-                    ],
-                ),
-                (
-                    "Mouse and help",
-                    &[
-                        "Click a checkbox row to toggle; click a modal choice to activate it",
-                        "Wheel scrolls the panel under the pointer without changing stock",
-                        "?  Open help outside text entry; ? in search/filename input is literal",
-                        "In help: arrows/j/k, PgUp/PgDn, Home/End, and wheel scroll",
-                        "Esc / ? / Enter / q close help without changing the underlying view",
-                    ],
-                ),
-            ]
-        } else {
-            &[
-                (
-                    "Tabs and selection",
-                    &[
-                        "1 / i  Ingredients tab; 2 / b  Recipes tab; or click a numbered tab",
-                        "↑ / ↓ or k / j  Select an item",
-                        "Home / End  First / last item; PgUp / PgDn move one visible screen",
-                        "Enter / r / → / l on an ingredient  Browse its recipes",
-                        "Enter on a recipe  Open its full-screen details",
-                        "Esc / ← / h in the recipe drill-down  Return to ingredients",
-                    ],
-                ),
-                (
-                    "Search, sorting, and filters",
-                    &[
-                        "/  Edit a live fuzzy query; Enter applies; Esc restores the previous query",
-                        "Ctrl+u clears the query; Ctrl+j / Ctrl+k or arrows move while searching",
-                        "Esc in a list clears its query",
-                        "s  Cycle sorting; S reverses the current order",
-                        "f  Hide/show ingredients with zero matching drinks (hidden by default)",
-                        "c  Include/exclude category descendants in drink counts and matches",
-                        "a  Toggle availability filtering when an inventory is loaded",
-                        "The f filter uses the current availability and category settings.",
-                    ],
-                ),
-                (
-                    "Details, stores, and history",
-                    &[
-                        "Tab / Shift+Tab  Focus links and cycle forward/backward",
-                        "↑ / ↓ or k / j in details  Cycle links; Enter follows the selected link",
-                        "PgUp / PgDn  Scroll a visible screen; Home/End jump within full-screen details",
-                        "Esc closes details or returns focus to the list",
-                        "^  Open store links for the current or focused ingredient",
-                        "In choosers: arrows/Tab select; Enter / → / l opens; Esc / ← / h closes",
-                        "PgUp/PgDn and the wheel also scroll choosers",
-                        "Shift+[ / Shift+] ({ / })  Back / forward through deliberate visits",
-                        "Shift+H  Open/close recently viewed items; plain h remains Left",
-                    ],
-                ),
-                (
-                    "Mouse, help, and exit",
-                    &[
-                        "Click rows to select, linked text to follow, or tabs to switch",
-                        "Wheel scrolls the pane under the pointer, not the keyboard-focused pane",
-                        "Modals block clicks and wheel events to the panes underneath",
-                        "?  Open help outside text entry; ? in a search is literal",
-                        "In help: arrows/j/k, PgUp/PgDn, Home/End, and wheel scroll",
-                        "Esc / ? / Enter / q close help without changing the underlying view",
-                        "q / Ctrl+c  Quit the browser (q is literal while typing a search)",
-                    ],
-                ),
-            ]
-        };
+    /// Lay out shortcut and description columns before scrolling so wrapped rows stay aligned.
+    ///
+    /// Keys remain bold/accented on every continuation line. Small terminals
+    /// wrap each column independently; extremely narrow layouts stack the cells.
+    fn lines(&self, width: usize, theme: &Theme) -> Vec<Line<'static>> {
+        let sections = if self.inventory { INVENTORY } else { BROWSER };
+        let width = width.max(1);
+        let longest_key = sections
+            .iter()
+            .flat_map(|section| section.bindings.iter())
+            .map(|(key, _)| UnicodeWidthStr::width(*key))
+            .max()
+            .unwrap_or(3);
+        let key_width = longest_key.min(width.saturating_sub(3) / 3).max(1);
+        let description_width = width.saturating_sub(key_width + 3).max(1);
         let mut lines = Vec::new();
-        for (heading, entries) in sections {
-            if !lines.is_empty() {
+
+        for (index, section) in sections.iter().enumerate() {
+            if index > 0 {
                 lines.push(Line::from(""));
             }
-            lines.push(Line::styled(*heading, theme.accent()));
-            lines.extend(entries.iter().map(|entry| Line::from(*entry)));
+            lines.extend(
+                wrapped(section.title, width)
+                    .into_iter()
+                    .map(|text| Line::styled(text, theme.title())),
+            );
+            if index == 0 && width >= 12 {
+                lines.push(table_line("Key", "Action", key_width, theme, true));
+            }
+            for (key, description) in section.bindings {
+                if width < 12 {
+                    lines.extend(
+                        wrapped(key, width)
+                            .into_iter()
+                            .filter(|line| !line.is_empty())
+                            .map(|text| Line::styled(text, theme.accent())),
+                    );
+                    lines.extend(
+                        wrapped(description, width)
+                            .into_iter()
+                            .map(|text| Line::styled(text, theme.base())),
+                    );
+                    continue;
+                }
+                let keys = wrapped(key, key_width);
+                let descriptions = wrapped(description, description_width);
+                for row in 0..keys.len().max(descriptions.len()) {
+                    lines.push(table_line(
+                        keys.get(row).map_or("", String::as_str),
+                        descriptions.get(row).map_or("", String::as_str),
+                        key_width,
+                        theme,
+                        false,
+                    ));
+                }
+            }
         }
         lines
     }
+}
+
+/// Wrap one cell without inserting hyphens or counting UTF-8 bytes as terminal columns.
+fn wrapped(text: &str, width: usize) -> Vec<String> {
+    let options =
+        textwrap::Options::new(width.max(1)).word_splitter(textwrap::WordSplitter::NoHyphenation);
+    textwrap::wrap(text, options)
+        .into_iter()
+        .map(|line| line.into_owned())
+        .collect()
+}
+
+/// Build an aligned table row with a highlighted key, muted separator, and plain description.
+fn table_line(
+    key: &str,
+    description: &str,
+    key_width: usize,
+    theme: &Theme,
+    heading: bool,
+) -> Line<'static> {
+    let padding = " ".repeat(key_width.saturating_sub(UnicodeWidthStr::width(key)));
+    Line::from(vec![
+        Span::styled(
+            format!("{key}{padding}"),
+            if heading {
+                theme.title()
+            } else {
+                theme.accent()
+            },
+        ),
+        Span::styled(" │ ", theme.muted()),
+        Span::styled(
+            description.to_owned(),
+            if heading { theme.title() } else { theme.base() },
+        ),
+    ])
 }
 
 #[cfg(test)]
@@ -459,12 +443,17 @@ mod tests {
         for inventory in [false, true] {
             let help = HelpModal::new(inventory);
             let text = help
-                .lines(&Theme::monochrome())
+                .lines(102, &Theme::monochrome())
                 .iter()
                 .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join("\n");
-            for label in ["PgUp", "Home/End", "Ctrl+u", "Ctrl+j", "^", "Ctrl+c"] {
+            let lower = text.to_lowercase();
+            for instruction in ["mouse", "click", "wheel", "pointer"] {
+                assert!(!lower.contains(instruction), "{instruction}");
+            }
+            assert!(text.contains("Help") && text.contains("Exit"));
+            for label in ["PgUp", "Home / End", "Ctrl+u", "Ctrl+j", "^", "Ctrl+c"] {
                 assert!(text.contains(label), "{label}");
             }
             if !inventory {
@@ -505,6 +494,57 @@ mod tests {
                         .any(|cell| cell.fg != Color::Reset)
                 );
             }
+        }
+    }
+
+    /// Every key/description row and wrapped continuation uses the same terminal-column boundary.
+    #[test]
+    fn help_columns_align_and_wrap_without_losing_key_emphasis() {
+        for inventory in [false, true] {
+            for width in [1, 5, 11, 12, 34, 54, 74, 102] {
+                let help = HelpModal::new(inventory);
+                let theme = Theme::default();
+                let lines = help.lines(width, &theme);
+                assert!(
+                    lines.iter().all(|line| line.width() <= width),
+                    "width {width}"
+                );
+                let table: Vec<_> = lines.iter().filter(|line| line.spans.len() == 3).collect();
+                if width < 12 {
+                    continue;
+                }
+                assert!(!table.is_empty());
+                let key_width = table[0].spans[0].width();
+                for line in table {
+                    assert_eq!(line.spans[0].width(), key_width);
+                    assert_eq!(line.spans[1].content, " │ ");
+                    assert!(
+                        line.spans[0]
+                            .style
+                            .add_modifier
+                            .contains(ratatui::style::Modifier::BOLD)
+                    );
+                }
+            }
+        }
+        for theme in [Theme::default(), Theme::monochrome()] {
+            let lines = HelpModal::new(false).lines(102, &theme);
+            let binding = lines
+                .iter()
+                .find(|line| {
+                    line.spans
+                        .first()
+                        .is_some_and(|span| span.content.trim() == "1 / i")
+                })
+                .unwrap();
+            assert_eq!(binding.spans[0].style, theme.accent());
+            assert_eq!(binding.spans[2].style, theme.base());
+            assert!(
+                !binding.spans[2]
+                    .style
+                    .add_modifier
+                    .contains(ratatui::style::Modifier::BOLD)
+            );
         }
     }
 }
