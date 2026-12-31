@@ -31,7 +31,7 @@ Browse the complete [drink and ingredient index in DRINKS.md](DRINKS.md).
 
 ## Rust library
 
-The root Cargo workspace contains [`divebar`](crates/divebar/), a library for loading, validating, and querying the TOML catalog, and [`divebar-cli`](crates/divebar-cli/), which builds the `divebar` executable. Each type has its own source file.
+The root Cargo workspace contains [`divebar`](crates/divebar/), a library for loading, validating, and querying the TOML catalog; [`divebar-cli`](crates/divebar-cli/), which builds the `divebar` executable; and [`divebar-tui`](crates/divebar-tui/), which provides the Ratatui browser and inventory editor. Each type has its own source file.
 
 ```rust
 use divebar::Catalog;

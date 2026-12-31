@@ -1,5 +1,10 @@
 # Cocktail database and browsing tools
 
+> **Roadmap, not a description of every current feature.** README.md documents
+> shipped commands and interactions; FORMAT.md defines the implemented schema.
+> Sections below describing glass queries, combined filters, richer similarity,
+> imports, or web interfaces are proposals, not supported capabilities.
+
 ## Goal
 
 Build a personal cocktail database with a normalized ingredient model and shared Rust query logic, delivered in this order:
@@ -11,7 +16,7 @@ Build a personal cocktail database with a normalized ingredient model and shared
 
 Support searching by ingredient, keyword, and glass type, plus explainable recommendations for similar drinks. The collection is a recipe box; optional local inventory files filter availability without changing recipe definitions or tracking quantities.
 
-The Rust workspace lives in this repository alongside the recipe data. There are 200 recipes in `recipes/` and 154 ingredient definitions in `ingredients/`; see `FORMAT.md` for the current format and `SOURCES.md` for provenance.
+The Rust workspace lives in this repository alongside the recipe data. There are 246 recipes in `recipes/` and 183 ingredient definitions in `ingredients/`; see `FORMAT.md` for the current format and `SOURCES.md` for provenance.
 
 ### Implemented foundation
 
@@ -22,8 +27,11 @@ The Rust workspace lives in this repository alongside the recipe data. There are
 * Shared ingredient text search and alias resolution, optional subtype expansion, fuzzy recipe-name search, and explainable weighted-overlap similarity.
 * A `divebar-cli` workspace member with the `divebar` executable, Clap derive subcommands, four output formats, full-catalog validation, overview stats, and optional inventory filtering.
 * Independent cwd-relative ingredient, recipe, and inventory paths with separate flags/environment overrides.
+* The `divebar-tui` Ratatui browser with fuzzy discovery, ingredient drill-down, detail links, similarity, session history, themes, mouse support, viewport paging, and aligned keyboard help.
+* An inventory editor with checked/partial states, snapshot views, filename editing, and confirmed atomic saving.
+* Shared 80 × 20 minimum viewport guidance and reproducible synthetic-data screenshots.
 
-Glass metadata/search, richer flavor/structure/proportion similarity, the Ratatui interface, and the web interface remain planned work.
+Glass metadata/search, combined ingredient filters, richer flavor/structure/proportion similarity, and the web interface remain planned work.
 
 ## Design principles
 
@@ -48,8 +56,8 @@ Cargo.toml
 crates/
   divebar/               # Existing types, validation, TOML loading, and indexed catalog
   divebar-cli/           # Existing Clap CLI and executable named divebar
-  cocktail-tui/          # Ratatui application
-  cocktail-web/          # Axum server and server-rendered pages
+  divebar-tui/           # Existing Ratatui browser and inventory editor
+  divebar-web/           # Proposed Axum server and server-rendered pages
 ingredients/
   gin.toml
   triple-sec.toml
@@ -213,7 +221,7 @@ The implemented CLI uses independently configured `--ingredients-dir` and `--rec
 
 ## Data acquisition and editing
 
-Use the 200 recipes already in this repository. They are small enough to curate carefully and provide useful test cases.
+Use the existing curated recipes in this repository. They are small enough to review carefully and provide useful test cases.
 
 The Markdown-to-TOML conversion preserves recipe names, ingredient amounts and choices, instructions, descriptions, notes, and source links. TOML replaces the recipe Markdown files; the README links directly to the new files. Glasses and other metadata not explicitly captured in the originals still need curation rather than silent guesses.
 
@@ -228,14 +236,16 @@ Evaluate TheCocktailDB as an optional import source, not the internal data model
 * Stage upstream updates for review so imports don't overwrite local edits.
 * Defer images until permissions, storage, and attribution are addressed.
 
-Keep canonical data editing file-based initially. The CLI, TUI, and web are read-only browsers in the first release; interactive editing and synchronization can come later.
+Keep canonical recipe/ingredient editing file-based. The existing TUI edits local
+inventory, not catalog definitions. A web browser, catalog editor, and synchronization
+remain future work.
 
 ## Delivery phases and acceptance criteria
 
 ### 1. Data format and query library
 
 * Establish workspace, data format, TOML loading, validation, and an in-memory catalog.
-* Use the 200 recipes, with representative tests for Negroni, Boulevardier, Kingston Negroni, Sin Cyn, coffee drinks, and Cynar 70 adaptations.
+* Use the curated collection, with representative tests for Negroni, Boulevardier, Kingston Negroni, Sin Cyn, coffee drinks, and Cynar 70 adaptations.
 * Build ingredient taxonomy, aliases, glasses, and quantity handling.
 * Validate unique IDs, ingredient references, taxonomy cycles, ingredient order, amounts, and preferred specifications.
 * Implement ingredient, keyword, and glass queries as library functions before introducing an interface.
@@ -305,12 +315,12 @@ Keep canonical data editing file-based initially. The CLI, TUI, and web are read
 * Each ingredient has its own TOML file under `ingredients/`, with display names, aliases, parent categories, contextual substitutions, and optional preparation instructions.
 * Delivery proceeds from data/query library to CLI, then Ratatui, then web.
 
-## Remaining decisions before implementation
+## Defaults for future work
 
 Recommended defaults:
 
 1. **TOML source → in-memory Rust catalog**, with SQLite deferred unless needed.
-2. **Local-first, single-user, read-only interfaces** initially.
+2. **Local-first, single-user catalog browsing**, with local inventory editing already implemented.
 3. **Curated taxonomy and explicit matching modes**, not automatic equivalence between related spirits.
 4. **Existing recipes first; optional external import later.**
 5. **Server-rendered Rust web frontend first**, rather than a full client-side application.

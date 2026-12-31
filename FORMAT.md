@@ -85,8 +85,14 @@ substitutions = [
 | `substitutions` | Optional array of records | Directed, contextual alternatives; each record has `ingredient` and `notes` |
 | `instructions` | Optional array of strings | Ordered steps for preparing the ingredient itself |
 | `inventory_group` | Optional `"booze"` or `"extra"` | Curated inventory-browser grouping; defaults to `"extra"` and is not inferred from store-search flags or stock |
+| `store_search` | Optional boolean | Opt in to generic retailer searches; defaults to false and is not inherited from parents |
+| `store_links` | Optional array of records | Direct product links, each with a nonblank single-line `name` and absolute HTTP(S) `url`; offered independently of `store_search` |
 
 Omit unused optional fields. A prepared ingredient such as simple syrup or honey syrup can include its own instructions, independent of any cocktail recipe. These instructions describe ingredient preparation, not a one-drink serving; use explicit ratios and units in the text.
+
+Store URLs must not contain credentials or control characters. Direct links retain
+file order and precede generated retailer searches. Neither kind of link changes
+ingredient identity or availability. See the README's store-link section for an example.
 
 ### Mapping rules
 

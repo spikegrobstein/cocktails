@@ -74,7 +74,7 @@ not supported. Comments are welcome for author credits and attribution.
 
 | Role | Used for |
 | --- | --- |
-| `background` | Entire application and overlay backgrounds |
+| `background` | Content and overlay backgrounds; tab-strip chrome is an exception described below |
 | `foreground` | Main text |
 | `muted` | Secondary metadata/status text |
 | `border` | Unfocused panel borders |
@@ -85,6 +85,12 @@ not supported. Comments are welcome for author credits and attribution.
 | `selection_foreground` | Selected list-row text |
 | `success` | Positive inventory status |
 | `error` | Missing supplies and nonfatal errors |
+
+The app name and unused tab-strip space deliberately use black rather than the
+palette background. Active tabs use the content background; inactive tabs use
+the selection surface with dimmed text. These reuse existing palette roles, not
+additional plugin fields. Monochrome uses emphasis without explicit colors.
+Help shortcut cells use bold `accent`; descriptions use normal foreground text.
 
 Choose readable foreground/background pairs and a `link` color distinct from
 `accent` (section headers). Both built-ins do this. Links use bold rather than underlining, and

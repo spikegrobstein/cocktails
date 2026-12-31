@@ -2,9 +2,19 @@
 
 ## Project
 
-Divebar is a local-first cocktail recipe box and Rust application. Keep shared data, search, similarity, and availability behavior in the `divebar` library so the CLI, future Ratatui interface, and web frontend can reuse it. Optional local inventory files filter results; do not turn recipe definitions into mutable stock records or add shopping-list behavior without a request.
+Divebar is a local-first cocktail recipe box and Rust application. Keep shared data, search, similarity, and availability behavior in the `divebar` library so the CLI, Ratatui interface, and future web frontend can reuse it. Optional local inventory files filter results; do not turn recipe definitions into mutable stock records or add shopping-list behavior without a request.
 
-The root is a Cargo workspace. Put each crate under `crates/`; the library is `divebar` and the command-line crate is `divebar-cli`, providing the `divebar` executable.
+The root is a Cargo workspace. Put each crate under `crates/`; the library is `divebar`, the command-line crate is `divebar-cli`, providing the `divebar` executable, and `divebar-tui` owns Ratatui rendering, input, and terminal lifecycle.
+
+## Interactive interfaces
+
+* Preserve underlying selection, queries, scroll, history, and drafts across help overlays and undersized viewports. Modals must block input to underlying panes.
+* Both interactive views require 80 columns × 20 rows; smaller frames show centered resize guidance and suspend edits/navigation while retaining an exit shortcut.
+* Keep paging, wheel routing, and scrollbar geometry shared and tested. A thumb represents the visible viewport and reaches the track end at maximum scroll.
+* Inventory stock-view membership is a snapshot until a view is reapplied, including reapplying the same view. Editing stock or search must not silently refresh it.
+* Keep footer hints concise and whole; put complete keyboard controls in aligned, highlighted help columns. Do not add mouse instructions to the help modal.
+* Restore terminal state and mouse capture on exit and error. Respect monochrome and terminal color-depth fallbacks.
+* Regenerate affected README screenshots using `crates/divebar-tui/examples/screenshots.rs` and `docs/screenshots/README.md`. Use synthetic inventory only; never read or expose private inventory in captures.
 
 ## Rust structure and documentation
 
