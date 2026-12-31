@@ -17,6 +17,7 @@ ImageMagick and a monospace font. On macOS:
 ```sh
 magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/browser.svg docs/screenshots/browser.png
 magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/recipe.svg docs/screenshots/recipe.png
+magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/help.svg docs/screenshots/help.png
 magick -font /System/Library/Fonts/Menlo.ttc docs/screenshots/inventory.svg docs/screenshots/inventory.png
 ```
 

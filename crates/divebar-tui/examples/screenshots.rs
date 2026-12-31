@@ -16,7 +16,7 @@ use ratatui::{
 };
 use unicode_width::UnicodeWidthStr;
 
-/// Capture the browser, a recipe modal, and a deliberately synthetic inventory draft.
+/// Capture the browser, recipe/help modals, and a deliberately synthetic inventory draft.
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let catalog = Catalog::from_directory(".")?;
     let theme = Theme::new(Colorscheme::tokyonight(), ColorDepth::Truecolor);
@@ -46,6 +46,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     save(
         terminal.backend().buffer(),
         Path::new("docs/screenshots/recipe.svg"),
+    )?;
+
+    app.handle_key(key(KeyCode::Char('?')));
+    terminal.draw(|frame| app.draw(frame))?;
+    save(
+        terminal.backend().buffer(),
+        Path::new("docs/screenshots/help.svg"),
     )?;
 
     let draft = InventoryDraft::from_text(
@@ -87,6 +94,7 @@ fn escape(text: &str) -> String {
 fn color(value: Color, fallback: &str) -> String {
     match value {
         Color::Rgb(r, g, b) => format!("#{r:02x}{g:02x}{b:02x}"),
+        Color::Black => "#000000".to_owned(),
         _ => fallback.to_owned(),
     }
 }
@@ -162,5 +170,6 @@ mod tests {
         assert!(text.contains("fill=\"#040506\""));
         assert!(text.contains("width=\"44\" height=\"44\""));
         assert_eq!(escape("<\">"), "&lt;&quot;&gt;");
+        assert_eq!(color(Color::Black, "#1a1b26"), "#000000");
     }
 }
